@@ -1,9 +1,42 @@
+export const servicesMenuGroups = [
+  {
+    heading: "Build",
+    links: [
+      ["Custom Software Development", "Systems built to your process", "code"],
+      ["Web Application Development", "React, Next.js, Rails, Django", "browser"],
+      ["Mobile App Development", "iOS, Android, React Native", "mobile"],
+      ["App Development", "Web and mobile apps, end to end", "apps"],
+      ["SaaS Product Development", "Multi-tenant from day one", "layers"],
+      ["MVP Development", "First release in 6–10 weeks", "launch"],
+      ["Enterprise Software", "SSO, audit trails, scale", "building"],
+    ],
+  },
+  {
+    heading: "Connect & operate",
+    links: [
+      ["API Development & Integration", "REST, GraphQL, webhooks", "link"],
+      ["Cloud & DevOps Engineering", "AWS, GCP, Azure, Terraform", "cloud"],
+      ["QA & Software Testing", "Automated suites, load, E2E", "check"],
+      ["Legacy Modernization", "Strangler-fig migrations", "refresh"],
+      ["Cybersecurity Engineering", "Hardening and remediation", "shield"],
+      ["Data Engineering", "Pipelines, warehouses, reporting", "database"],
+    ],
+  },
+  {
+    heading: "Design & teams",
+    links: [
+      ["UI/UX Design", "Interfaces people finish tasks in", "cursor"],
+      ["Prototyping & Discovery", "Scope before you spend", "compass"],
+      ["Staff Augmentation", "Senior engineers on your team", "person"],
+      ["Dedicated Dev Teams", "A full pod, one contract", "team"],
+      ["White-Label Development", "Engineering under your brand", "tag"],
+      ["Technology Architecture", "Decide once, correctly", "blueprint"],
+      ["Project Management", "Delivery you can audit", "checklist"],
+    ],
+  },
+] as const;
+
 export const menuGroups = {
-  Services: [
-    { heading: "Build", links: ["Custom Software Development", "Web Application Development", "Mobile App Development", "App Development", "SaaS Product Development", "MVP Development", "Enterprise Software"] },
-    { heading: "Connect & operate", links: ["API Development & Integration", "Cloud & DevOps Engineering", "QA & Software Testing", "Legacy Modernization", "Cybersecurity Engineering", "Data Engineering"] },
-    { heading: "Design & teams", links: ["UI/UX Design", "Prototyping & Discovery", "Staff Augmentation", "Dedicated Dev Teams", "White-Label Development", "Technology Architecture", "Project Management"] },
-  ],
   "AI Development": [
     { heading: "AI software", links: ["AI Application Development", "AI Agent Development", "AI SaaS Development", "Workflow Automation", "Custom LLM Apps"] },
     { heading: "LLM & data systems", links: ["Private LLM Development", "RAG Development", "MCP & WebMCP", "Vector Database Setup", "Document Intelligence"] },

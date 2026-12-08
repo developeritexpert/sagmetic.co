@@ -28,7 +28,7 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html className={`${grotesk.variable} ${plexMono.variable}`} lang="en">
-      <body className="m-0 bg-white font-sans antialiased dark:bg-[#111719]">{children}</body>
+      <body className="m-0 bg-white font-sans antialiased dark:bg-[var(--surface-dark)]">{children}</body>
     </html>
   );
 }

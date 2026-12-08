@@ -1,9 +1,9 @@
 "use client";
 
-import { useState } from "react";
-import { menuGroups, pageHref } from "@/lib/site-navigation";
+import { useState, type ReactNode } from "react";
+import { menuGroups, pageHref, servicesMenuGroups } from "@/lib/site-navigation";
 
-type MenuName = keyof typeof menuGroups;
+type MenuName = keyof typeof menuGroups | "Services";
 
 function ThemeButton() {
   const [dark, setDark] = useState(false);
@@ -16,7 +16,7 @@ function ThemeButton() {
 
   return (
     <button
-      className="grid h-10 w-10 cursor-pointer place-items-center border border-[#d8dadd] bg-white text-[15px] text-[#666e70] hover:bg-[#f5f5f5] dark:border-[#394245] dark:bg-[#1a2225] dark:text-[#e1e6e5] dark:hover:bg-[#273236] max-[1050px]:h-9 max-[1050px]:w-9"
+      className="grid h-10 w-10 cursor-pointer place-items-center border border-[var(--border-light)] bg-white text-[15px] text-[var(--text-muted)] hover:bg-[var(--tone-f5f5f5)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] dark:text-[var(--text-light-muted)] dark:hover:bg-[var(--surface-hover-dark)] max-[1050px]:h-9 max-[1050px]:w-9"
       type="button"
       onClick={toggleTheme}
       aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
@@ -26,27 +26,116 @@ function ThemeButton() {
   );
 }
 
-function MegaMenu({ name }: { name: MenuName }) {
+function MegaMenu({ name }: { name: keyof typeof menuGroups }) {
   return (
-    <div className="absolute left-0 top-full z-40 hidden w-screen border-b border-[#e5e7e6] bg-white/[.98] bg-[linear-gradient(to_right,rgba(24,30,32,.055)_1px,transparent_1px)] bg-[length:20%_100%] px-[max(6vw,calc((100vw-1160px)/2))] py-[34px] shadow-[0_16px_28px_rgba(21,25,27,.07)] group-hover/nav:block group-focus-within/nav:block dark:border-[#30393b] dark:bg-[#111719] dark:bg-none max-[760px]:fixed max-[760px]:top-[96px] max-[760px]:max-h-[calc(100vh-110px)] max-[760px]:overflow-y-auto max-[760px]:bg-white max-[760px]:px-[6vw] max-[760px]:py-6 dark:max-[760px]:bg-[#111719]">
+    <div className="absolute left-0 top-full z-40 hidden w-screen border-b border-[var(--border-light)] bg-white/[.98] bg-[linear-gradient(to_right,var(--grid-line-strong)_1px,transparent_1px)] bg-[length:20%_100%] px-[max(6vw,calc((100vw-1160px)/2))] py-[34px] shadow-[0_16px_28px_var(--shadow-menu)] group-hover/nav:block group-focus-within/nav:block dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] dark:bg-none max-[760px]:fixed max-[760px]:top-[96px] max-[760px]:max-h-[calc(100vh-110px)] max-[760px]:overflow-y-auto max-[760px]:bg-white max-[760px]:px-[6vw] max-[760px]:py-6 dark:max-[760px]:bg-[var(--surface-dark)]">
       <div className="mx-auto grid max-w-[1160px] grid-cols-3 gap-8 max-[760px]:grid-cols-2 max-[760px]:gap-x-5 max-[760px]:gap-y-[26px]">
         {menuGroups[name].map((group) => (
           <div className="flex flex-col items-start gap-[9px]" key={group.heading}>
-            <h2 className="mb-1.5 font-mono text-[9px] font-bold tracking-[.16em] text-[#777e80] uppercase dark:text-[#aab4b6]">
+            <h2 className="mb-1.5 font-mono text-[9px] font-bold tracking-[.16em] text-[var(--text-muted)] uppercase dark:text-[var(--text-muted-light)]">
               {group.heading}
             </h2>
             {group.links.map((label) => (
-              <a className="text-[11px] leading-[1.4] text-[#5e6568] hover:text-[#4c45f5] dark:text-[#adb6b7]" href={pageHref(label)} key={label}>
+              <a className="text-[11px] leading-[1.4] text-[var(--text-muted)] hover:text-[var(--accent)] dark:text-[var(--text-muted-light)]" href={pageHref(label)} key={label}>
                 {label}
               </a>
             ))}
           </div>
         ))}
       </div>
-      <a className="mx-auto mt-7 flex max-w-[1160px] items-center justify-between border-t border-[#e5e7e6] pt-4 text-[10px] text-[#737a7c] dark:border-[#30393b] dark:text-[#adb6b7]" href="/contact">
+      <a className="mx-auto mt-7 flex max-w-[1160px] items-center justify-between border-t border-[var(--border-light)] pt-4 text-[10px] text-[var(--text-muted)] dark:border-[var(--border-dark)] dark:text-[var(--text-muted-light)]" href="/contact">
         <span>Bring us the problem, not the spec</span>
-        <b className="font-semibold text-[#16191b] dark:text-white">Talk to an engineer <i className="ml-2 text-sm text-[#4c45f5] not-italic">↗</i></b>
+        <b className="font-semibold text-[var(--text-primary)] dark:text-white">Talk to an engineer <i className="ml-2 text-sm text-[var(--accent)] not-italic">↗</i></b>
       </a>
+    </div>
+  );
+}
+
+function ArrowIcon({ diagonal = false }: { diagonal?: boolean }) {
+  return diagonal ? (
+    <svg aria-hidden="true" className="h-3 w-3" viewBox="0 0 16 16" fill="none">
+      <path d="M4 12 12 4M5 4h7v7" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" />
+    </svg>
+  ) : (
+    <svg aria-hidden="true" className="h-3 w-3" viewBox="0 0 16 16" fill="none">
+      <path d="M2.5 8h10m-4-4 4 4-4 4" stroke="currentColor" strokeWidth="1.4" strokeLinecap="square" strokeLinejoin="miter" />
+    </svg>
+  );
+}
+
+const serviceIconShapes: Record<string, ReactNode> = {
+  code: <><path d="m7 6-4 6 4 6M17 6l4 6-4 6M14 4l-4 16" /></>,
+  browser: <><rect x="3" y="4" width="18" height="16" rx="1" /><path d="M3 8h18M6 6h.01M9 6h.01" /></>,
+  mobile: <><rect x="7" y="2.5" width="10" height="19" rx="1.5" /><path d="M10 5h4M11 18.5h2" /></>,
+  apps: <><rect x="4" y="4" width="6" height="6" rx=".5" /><rect x="14" y="4" width="6" height="6" rx=".5" /><rect x="4" y="14" width="6" height="6" rx=".5" /><rect x="14" y="14" width="6" height="6" rx=".5" /></>,
+  layers: <><path d="m12 3 9 5-9 5-9-5 9-5Z" /><path d="m3 12 9 5 9-5M3 16l9 5 9-5" /></>,
+  launch: <><path d="M12 20c4-2 6-6 6-12-6 0-10 2-12 6l6 6Z" /><path d="m9 15-4 1-2 4 5-1M14 9h.01M7 18l-2 2" /></>,
+  building: <><path d="M4 21V4l8-2v19M12 8h8v13M2 21h20M7 7h2M7 11h2M7 15h2M15 12h2M15 16h2" /></>,
+  link: <><path d="M9.5 14.5 14.5 9.5" /><path d="M7.5 16.5H6a4 4 0 0 1 0-8h4M16.5 7.5H18a4 4 0 0 1 0 8h-4" /></>,
+  cloud: <><path d="M6 18h12a4 4 0 0 0 .5-8A6.5 6.5 0 0 0 6 9a4.5 4.5 0 0 0 0 9Z" /><path d="m9 14 3 3 3-3M12 17v-6" /></>,
+  check: <><path d="M5 3h14v18H5zM8 8l1.5 1.5L12 7M14 9h2M8 14l1.5 1.5L12 13M14 15h2" /></>,
+  refresh: <><path d="M20 7v5h-5M4 17v-5h5" /><path d="M5.5 9A7 7 0 0 1 18 6l2 2M4 16l2 2a7 7 0 0 0 12.5-3" /></>,
+  shield: <><path d="M12 22s8-4 8-11V5l-8-3-8 3v6c0 7 8 11 8 11Z" /><path d="m9 12 2 2 4-4" /></>,
+  database: <><ellipse cx="12" cy="5" rx="8" ry="3" /><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3" /></>,
+  cursor: <><path d="m5 3 14 10-7 1-3 7L5 3Z" /><path d="m12 14 5 6" /></>,
+  compass: <><circle cx="12" cy="12" r="9" /><path d="m15.5 8.5-2 5-5 2 2-5 5-2Z" /></>,
+  person: <><circle cx="12" cy="7" r="4" /><path d="M4 21a8 8 0 0 1 16 0" /></>,
+  team: <><circle cx="9" cy="8" r="3" /><path d="M3 20a6 6 0 0 1 12 0M16 5a3 3 0 0 1 0 6M17 14a5 5 0 0 1 4 5" /></>,
+  tag: <><path d="M3 12V4h8l10 10-7 7L3 12Z" /><circle cx="8" cy="8" r="1" /></>,
+  blueprint: <><path d="M4 3h12l4 4v14H4zM16 3v5h4M8 12h8M8 16h8M8 8h2" /></>,
+  checklist: <><path d="M13 4h7v17H4V4h3M9 4h4v3H9zM8 12l1.5 1.5L12 11M14 13h3M8 17l1.5 1.5L12 16M14 18h3" /></>,
+};
+
+function ServiceIcon({ name }: { name: string }) {
+  return (
+    <span className="grid h-5 w-5 shrink-0 place-items-center text-[var(--text-muted)] transition-colors group-hover/service:text-[var(--accent)] dark:text-[var(--text-muted-light)]" aria-hidden="true">
+      <svg className="h-[18px] w-[18px]" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.4" strokeLinecap="round" strokeLinejoin="round">
+        {serviceIconShapes[name]}
+      </svg>
+    </span>
+  );
+}
+
+function ServicesMenu() {
+  return (
+    <div className="fixed left-0 right-0 top-[60px] z-40 hidden border-b border-[var(--border-light)] bg-white/[.98] bg-[linear-gradient(to_right,var(--grid-line-strong)_1px,transparent_1px)] bg-[length:8.333%_100%] px-[max(6vw,calc((100vw-1160px)/2))] pt-7 pb-5 shadow-[0_16px_28px_var(--shadow-menu)] group-hover/nav:block group-focus-within/nav:block dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] dark:bg-none max-[760px]:top-[96px] max-[760px]:max-h-[calc(100vh-110px)] max-[760px]:overflow-y-auto max-[760px]:px-[6vw] max-[760px]:py-6">
+      <div className="mx-auto grid max-w-[1160px] grid-cols-[1fr_1fr_1fr_.86fr] gap-x-7 max-[900px]:grid-cols-3 max-[760px]:grid-cols-2 max-[760px]:gap-x-5 max-[760px]:gap-y-7">
+        {servicesMenuGroups.map((group) => (
+          <section className="flex flex-col items-start gap-[8px]" key={group.heading}>
+            <h2 className="mb-2 font-mono text-[9px] font-semibold tracking-[.15em] text-[var(--text-muted)] uppercase dark:text-[var(--text-muted-light)]">
+              {group.heading}
+            </h2>
+            {group.links.map(([label, description, icon]) => (
+              <a className="group/service grid grid-cols-[20px_1fr] items-start gap-x-[9px] text-left" href={pageHref(label)} key={label}>
+                <ServiceIcon name={icon} />
+                <span className="pt-px text-[10px] leading-[1.25] font-semibold tracking-[-.01em] text-[var(--text-primary)] transition-colors group-hover/service:text-[var(--accent)] dark:text-[var(--text-light)]">
+                  {label}
+                </span>
+                <span className="col-start-2 mt-0.5 text-[9px] leading-[1.3] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]">
+                  {description}
+                </span>
+              </a>
+            ))}
+          </section>
+        ))}
+
+        <aside className="flex flex-col items-start border border-[var(--border-light)] bg-[var(--surface-hover)]/70 p-[17px] dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] max-[900px]:col-span-3 max-[900px]:grid max-[900px]:grid-cols-[1fr_auto] max-[900px]:items-center max-[760px]:col-span-2 max-[760px]:grid-cols-1 max-[760px]:items-start">
+          <span className="mb-3 font-mono text-[8px] font-semibold tracking-[.14em] text-[var(--accent)] uppercase max-[900px]:mb-1">Start here</span>
+          <h2 className="mb-2 text-[17px] leading-[1.15] font-semibold tracking-[-.035em] text-[var(--text-primary)] dark:text-[var(--text-light)] max-[900px]:mb-1">Scope a build in one call</h2>
+          <p className="mb-4 text-[10px] leading-[1.5] text-[var(--text-muted)] dark:text-[var(--text-muted-light)] max-[900px]:mb-0 max-[900px]:max-w-[460px]">
+            Bring a spec, a wireframe, or a paragraph. You leave with an architecture, a timeline, and a number.
+          </p>
+          <a className="inline-flex min-h-[34px] items-center justify-between gap-5 bg-[var(--accent)] px-3 text-[9px] font-semibold tracking-[.04em] text-white uppercase transition-colors hover:bg-[var(--accent-hover)] max-[900px]:row-span-3 max-[900px]:row-start-1 max-[900px]:col-start-2" href="/contact">
+            Request a scoping call <ArrowIcon diagonal />
+          </a>
+        </aside>
+      </div>
+
+      <nav className="mx-auto mt-6 flex max-w-[1160px] items-center justify-between border-t border-[var(--border-light)] pt-4 dark:border-[var(--border-dark)] max-[760px]:mt-5 max-[760px]:flex-wrap max-[760px]:gap-x-5 max-[760px]:gap-y-3" aria-label="Service links">
+        <a className="inline-flex items-center gap-2 text-[9px] font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--accent)] dark:text-[var(--text-muted-light)]" href="/services">All software development services <ArrowIcon /></a>
+        <a className="inline-flex items-center gap-2 text-[9px] font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--accent)] dark:text-[var(--text-muted-light)]" href="/software-cost-calculator">How we price work <ArrowIcon /></a>
+        <a className="inline-flex items-center gap-2 text-[9px] font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--accent)] dark:text-[var(--text-muted-light)]" href="/contact">Talk to an engineer <ArrowIcon /></a>
+      </nav>
     </div>
   );
 }
@@ -54,32 +143,38 @@ function MegaMenu({ name }: { name: MenuName }) {
 function MenuItem({ label }: { label: MenuName }) {
   return (
     <div className="group/nav relative flex h-full items-center">
-      <a className="inline-flex items-center gap-[7px] whitespace-nowrap text-[12px] font-semibold text-[#24282a] hover:text-[#4c45f5] dark:text-[#f4f5f4] max-[1050px]:gap-1 max-[1050px]:text-[10px]" href={pageHref(label)}>
-        {label}<span className="translate-y-[-2px] text-sm font-normal text-[#757b7d]" aria-hidden="true">⌄</span>
+      <a className="inline-flex items-center gap-[7px] whitespace-nowrap text-[12px] font-semibold text-[var(--text-nav)] hover:text-[var(--accent)] dark:text-[var(--text-light)] max-[1050px]:gap-1 max-[1050px]:text-[10px]" href={pageHref(label)}>
+        {label}<span className="translate-y-[-2px] text-sm font-normal text-[var(--text-muted)]" aria-hidden="true">⌄</span>
       </a>
-      <MegaMenu name={label} />
+      {label === "Services" ? <ServicesMenu /> : <MegaMenu name={label} />}
     </div>
   );
 }
 
 export function SiteHeader() {
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[#dedfdf] bg-white/[.97] backdrop-blur dark:border-[#30393b] dark:bg-[#111719]/[.97]">
+    <header className="sticky top-0 z-50 w-full border-b border-[var(--border-light)] bg-white/[.88] backdrop-blur-sm dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)]/[.88]">
       <div className="mx-auto flex h-[60px] w-[min(1160px,calc(100%-48px))] items-center gap-[clamp(20px,3vw,44px)] max-[1050px]:w-[calc(100%-32px)] max-[1050px]:gap-5 max-[760px]:h-auto max-[760px]:min-h-[59px] max-[760px]:w-[calc(100%-28px)] max-[760px]:flex-wrap max-[760px]:gap-3 max-[760px]:py-[9px]">
-        <a className="grid h-[38px] w-[38px] flex-none place-items-center rounded-[3px] bg-[#101214] font-mono text-xs font-bold tracking-[-.1em] text-white max-[760px]:h-[34px] max-[760px]:w-[34px]" href="/" aria-label="DEV.co home">&lt;/&gt;</a>
+        <a className="flex h-15 w-[138px] flex-none items-center overflow-hidden max-[1050px]:w-[120px] max-[760px]:order-1 max-[760px]:w-[132px]" href="/" aria-label="Sagmetic home">
+          <img
+            className="block h-auto max-h-14 w-full object-contain object-left"
+            src="https://sagmetic.com/v2/public/website_frontend/images/sagmetic.svg"
+            alt="Sagmetic"
+          />
+        </a>
         <nav className="flex h-full flex-1 items-center justify-start gap-[21px] max-[1050px]:gap-[10px] max-[760px]:order-3 max-[760px]:min-h-7 max-[760px]:w-full max-[760px]:flex-none max-[760px]:justify-start max-[760px]:gap-[23px] max-[760px]:overflow-x-auto max-[760px]:scrollbar-none">
           <MenuItem label="Services" />
           <MenuItem label="AI Development" />
           <MenuItem label="Technologies" />
           <MenuItem label="Industries" />
-          <a className="whitespace-nowrap text-xs font-semibold text-[#24282a] hover:text-[#4c45f5] dark:text-[#f4f5f4] max-[1050px]:text-[10px]" href={pageHref("Work")}>Work</a>
+          <a className="whitespace-nowrap text-xs font-semibold text-[var(--text-nav)] hover:text-[var(--accent)] dark:text-[var(--text-light)] max-[1050px]:text-[10px]" href={pageHref("Work")}>Work</a>
           <MenuItem label="About" />
-          <a className="whitespace-nowrap text-xs font-semibold text-[#24282a] hover:text-[#4c45f5] dark:text-[#f4f5f4] max-[1050px]:text-[10px]" href={pageHref("Contact")}>Contact</a>
+          <a className="whitespace-nowrap text-xs font-semibold text-[var(--text-nav)] hover:text-[var(--accent)] dark:text-[var(--text-light)] max-[1050px]:text-[10px]" href={pageHref("Contact")}>Contact</a>
         </nav>
         <div className="ml-auto flex items-center gap-2 max-[760px]:ml-auto">
           <ThemeButton />
-          <a className="inline-flex min-h-10 items-center justify-center border border-[#d8dadd] bg-white px-[17px] text-[10px] whitespace-nowrap text-[#33383a] hover:bg-[#f5f5f5] dark:border-[#394245] dark:bg-[#1a2225] dark:text-[#e1e6e5] dark:hover:bg-[#273236] max-[1050px]:min-h-9 max-[1050px]:px-[11px] max-[1050px]:text-[9px] max-[760px]:hidden" href="https://account.dev.co/p">Client login</a>
-          <a className="inline-flex min-h-10 items-center justify-center gap-3 border border-[#4c45f5] bg-[#4c45f5] px-[18px] text-[10px] font-semibold whitespace-nowrap text-white hover:bg-[#3933de] max-[1050px]:min-h-9 max-[1050px]:px-[11px] max-[1050px]:text-[9px] max-[760px]:min-h-[34px]" href="/contact">Request a call</a>
+          <a className="inline-flex min-h-10 items-center justify-center border border-[var(--border-light)] bg-white px-[17px] text-[10px] whitespace-nowrap text-[var(--tone-33383a)] hover:bg-[var(--tone-f5f5f5)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] dark:text-[var(--text-light-muted)] dark:hover:bg-[var(--surface-hover-dark)] max-[1050px]:min-h-9 max-[1050px]:px-[11px] max-[1050px]:text-[9px] max-[760px]:hidden" href="https://account.dev.co/p">Client login</a>
+          <a className="inline-flex min-h-10 items-center justify-center gap-3 border border-[var(--accent)] bg-[var(--accent)] px-[18px] text-[10px] font-semibold whitespace-nowrap text-white hover:bg-[var(--accent-hover)] max-[1050px]:min-h-9 max-[1050px]:px-[11px] max-[1050px]:text-[9px] max-[760px]:min-h-[34px]" href="/contact">Request a call</a>
         </div>
       </div>
     </header>
