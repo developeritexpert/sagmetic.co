@@ -102,11 +102,11 @@ function ServicesMenu() {
       <div className="mx-auto grid max-w-[1160px] grid-cols-[1fr_1fr_1fr_.86fr] gap-x-7 max-[900px]:grid-cols-3 max-[760px]:grid-cols-2 max-[760px]:gap-x-5 max-[760px]:gap-y-7">
         {servicesMenuGroups.map((group) => (
           <section className="flex flex-col items-start gap-[8px]" key={group.heading}>
-            <h2 className="mb-2 font-mono text-[9px] font-semibold tracking-[.15em] text-[var(--text-muted)] uppercase dark:text-[var(--text-muted-light)]">
+            <h2 className="mb-2 font-mono text-[9px] font-semibold tracking-[.15em] text-[var(--text-muted)] uppercase dark:text-[var(--text-muted-light)]"> 
               {group.heading}
             </h2>
             {group.links.map(([label, description, icon]) => (
-              <a className="group/service grid grid-cols-[20px_1fr] items-start gap-x-[9px] text-left" href={pageHref(label)} key={label}>
+              <a className="group/service grid grid-cols-[20px_1fr] items-start gap-x-[9px] text-left" href={'web'} key={label}>
                 <ServiceIcon name={icon} />
                 <span className="pt-px text-[10px] leading-[1.25] font-semibold tracking-[-.01em] text-[var(--text-primary)] transition-colors group-hover/service:text-[var(--accent)] dark:text-[var(--text-light)]">
                   {label}
