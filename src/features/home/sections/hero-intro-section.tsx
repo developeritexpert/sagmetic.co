@@ -15,7 +15,7 @@ export function HeroIntroSection() {
           style={{ filter: "grayscale(1) contrast(0.72) brightness(1.32)" }}
         />
         <div className="absolute inset-0 bg-gradient-to-tr from-white/100 via-white/70 to-transparent dark:bg-[var(--surface-dark-hero)]/80" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--grid-line-hero)_1px,transparent_0px),linear-gradient(to_bottom,var(--grid-line-hero)_1px,transparent_0px)] bg-[length:5vw_50px] opacity-[.43] max-[760px]:bg-[length:25px_25px]" />
+        <div className="hero-grid-overlay absolute -inset-[20%] bg-[linear-gradient(to_right,var(--grid-line-hero)_1px,transparent_0px),linear-gradient(to_bottom,var(--grid-line-hero)_1px,transparent_0px)] bg-[length:5vw_50px] opacity-[.43] max-[760px]:bg-[length:25px_25px]" />
       </div>
 
       <div className="mx-auto w-full max-w-[1160px]">
