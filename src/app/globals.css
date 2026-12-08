@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-schibsted-grotesk);
+  --font-mono: var(--font-ibm-plex-mono);
+}
+
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));

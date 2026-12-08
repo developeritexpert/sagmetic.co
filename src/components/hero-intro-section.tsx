@@ -1,0 +1,48 @@
+export function HeroIntroSection() {
+  return (
+    <section className="relative isolate min-h-[530px] overflow-hidden bg-[#f7f7f5] px-[max(7vw,calc((100vw-1160px)/2))] pt-7 pb-[45px] font-sans dark:bg-[#111719] max-[760px]:min-h-0 max-[760px]:px-[6vw] max-[760px]:pt-6 max-[760px]:pb-12">
+      <div className="absolute inset-0 -z-10 bg-[url('/dev-hero-poster.jpg')] bg-cover bg-[center_43%] grayscale max-[760px]:bg-[58%_center]" aria-hidden="true" />
+      <div className="absolute inset-0 -z-10 bg-gradient-to-r from-white/92 via-white/83 to-white/66 dark:from-[#101618]/72 dark:via-[#101618]/58 dark:to-[#101618]/38" aria-hidden="true" />
+      <div className="absolute inset-0 -z-10 bg-[linear-gradient(to_right,rgba(20,27,30,.1)_1px,transparent_1px),linear-gradient(to_bottom,rgba(20,27,30,.1)_1px,transparent_1px)] bg-[length:6.25vw_56px] opacity-[.43] max-[760px]:bg-[length:50px_50px]" aria-hidden="true" />
+
+      <div className="mx-auto w-full max-w-[1160px]">
+        <div className="flex items-center justify-between font-mono text-[9px] font-semibold tracking-[.14em] text-[#252b2e] max-[760px]:items-start max-[760px]:gap-4 max-[760px]:text-[7px] max-[760px]:tracking-[.1em] dark:text-[#f6f7f5]">
+          <span className="inline-flex items-center gap-[9px] max-[760px]:gap-[7px]"><i className="h-[9px] w-[9px] bg-[#4c45f5] max-[760px]:h-[7px] max-[760px]:w-[7px]" />ACCEPTING Q4 BUILDS · 10-DAY START</span>
+          <span>DOC. 00 / OVERVIEW</span>
+        </div>
+
+        <h1 id="hero-title" className="-ml-[3.6px] mt-[34px] mb-7 w-[calc(100%+4px)] text-[clamp(54px,6.68vw,90.156px)] font-semibold leading-[.92] tracking-[-.05em] text-[#080b0c] max-[760px]:mt-[39px] max-[760px]:mb-[21px] max-[760px]:text-[clamp(45px,10.5vw,70px)] max-[760px]:leading-none max-[760px]:tracking-[-.065em] dark:text-[#f6f7f5]">
+          Your Software Development Company <span className="text-[#4c45f5]">for AI</span>
+        </h1>
+
+        <div className="h-px bg-[rgba(15,20,21,.76)] dark:bg-white/35" />
+
+        <div className="grid grid-cols-[.72fr_1.28fr] gap-[9vw] pt-[18px] max-[760px]:grid-cols-1 max-[760px]:gap-6 max-[760px]:pt-3">
+          <ol className="m-0 list-none p-0">
+            {[
+              "Fixed-price scopes",
+              "You own the code",
+              "US-based senior team",
+              "12+ years shipping",
+            ].map((promise, index) => (
+              <li className="grid min-h-[51px] grid-cols-[44px_1fr] items-center border-b border-[rgba(28,34,37,.34)] max-[760px]:min-h-[45px] dark:border-white/30" key={promise}>
+                <span className="font-mono text-[9px] font-semibold text-[#343b3e] dark:text-[#f6f7f5]">{String(index + 1).padStart(2, "0")}</span>
+                <strong className="text-sm font-semibold tracking-[-.025em] max-[760px]:text-[13px]">{promise}</strong>
+              </li>
+            ))}
+          </ol>
+
+          <div>
+            <p className="m-0 max-w-[552px] text-[clamp(16px,1.517vw,20.49px)] leading-[1.4] tracking-[-.012em] text-[#202629] max-[760px]:max-w-none max-[760px]:text-sm max-[760px]:leading-[1.6] dark:text-[#f6f7f5]">
+              DEV.co is a US software development company that builds custom software, web and mobile applications, SaaS platforms, and AI systems for businesses that have outgrown the tools they can buy. Senior US engineers, a fixed scope and price agreed before the first commit, and a codebase that belongs to you on day one.
+            </p>
+            <div className="mt-[25px] flex flex-wrap items-center gap-3 max-[760px]:flex-col max-[760px]:items-stretch">
+              <a className="inline-flex min-h-11 min-w-[220px] items-center justify-center gap-[17px] border border-[#4c45f5] bg-[#4c45f5] px-[18px] text-[9px] font-semibold tracking-[.035em] text-white uppercase hover:bg-[#3933de] max-[760px]:min-h-[47px] max-[760px]:justify-between" href="/contact">Scope your project <span aria-hidden="true">→</span></a>
+              <a className="inline-flex min-h-11 min-w-[260px] items-center justify-center gap-[17px] border border-[#4c45f5] bg-white/75 px-[18px] text-[9px] font-semibold tracking-[.035em] text-[#1c2224] uppercase hover:bg-white max-[760px]:min-h-[47px] max-[760px]:justify-between dark:bg-[#12181acc] dark:text-white dark:hover:bg-[#12181a]" href="/services">Software development services</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
