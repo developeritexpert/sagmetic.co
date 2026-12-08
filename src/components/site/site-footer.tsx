@@ -24,7 +24,8 @@ export function SiteFooter() {
       </div>
       <div className="mx-auto flex max-w-[1160px] items-center justify-between gap-[30px] border-t border-[var(--border-light)] py-[22px] pb-[25px] dark:border-[var(--border-dark)] max-[760px]:items-start max-[760px]:flex-col max-[760px]:gap-[17px] max-[760px]:py-[19px]">
         <div className="flex max-w-[440px] items-center gap-[13px]">
-          <a className="grid h-[30px] w-[30px] flex-none place-items-center rounded-[3px] bg-[var(--surface-logo)] font-mono text-[10px] font-bold tracking-[-.1em] text-white" href="/" aria-label="Sagmetic.co home">&lt;/&gt;</a>
+          <a className="" href="/" aria-label="Sagmetic.co home">
+          <img src="https://sagmetic.com/v2/public/website_frontend/images/sagmetic.svg" alt="" /></a>
           <p className="m-0 text-[10px] leading-[1.55] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]">Sagmetic.co is a US-based software development company. Senior engineers, fixed scope, code you own.</p>
         </div>
         <div className="flex gap-2 max-[760px]:w-full">
