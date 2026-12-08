@@ -19,10 +19,10 @@ const clients = [
 ];
 
 const companyStats = [
-  { value: "12+", label: "Years building software", note: "Founded 2013" },
-  { value: "390+", label: "Projects shipped", note: "Web, mobile, SaaS, AI" },
-  { value: "3M+", label: "App downloads delivered", note: "Across client apps" },
-  { value: "$1B+", label: "Client revenue powered", note: "Systems in production" },
+  { value: "10+", label: "Years building software", note: "Founded 2017" },
+  { value: "300+", label: "Projects shipped", note: "Web, mobile, SaaS, AI" },
+  { value: "2M+", label: "App downloads delivered", note: "Across client apps" },
+  { value: "$10M+", label: "Client revenue powered", note: "Systems in production" },
   { value: "100%", label: "Code ownership to you", note: "From the first commit" },
 ];
 

@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, type ReactNode } from "react";
-import { menuGroups, pageHref, servicesMenuGroups } from "@/lib/site-navigation";
+import { useEffect, useState, type ReactNode } from "react";
+import { menuGroups, pageHref, servicesMenuGroups } from "@/lib/navigation/site-navigation";
 
 type MenuName = keyof typeof menuGroups | "Services";
 
@@ -152,13 +152,27 @@ function MenuItem({ label }: { label: MenuName }) {
 }
 
 export function SiteHeader() {
+  const [hasScrolled, setHasScrolled] = useState(false);
+
+  useEffect(() => {
+    const updateScrollState = () => setHasScrolled(window.scrollY > 24);
+    updateScrollState();
+    window.addEventListener("scroll", updateScrollState, { passive: true });
+
+    return () => window.removeEventListener("scroll", updateScrollState);
+  }, []);
+
+  const backgroundClass = hasScrolled
+    ? "bg-white/[.94] dark:bg-[var(--surface-dark)]/[.94]"
+    : "bg-white/[.48] dark:bg-[var(--surface-dark)]/[.52]";
+
   return (
-    <header className="sticky top-0 z-50 w-full border-b border-[var(--border-light)] bg-white/[.88] backdrop-blur-sm dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)]/[.88]">
+    <header className={`sticky top-0 z-50 w-full border-b border-[var(--border-light)] backdrop-blur-sm transition-colors duration-200 dark:border-[var(--border-dark)] ${backgroundClass}`}>
       <div className="mx-auto flex h-[60px] w-[min(1160px,calc(100%-48px))] items-center gap-[clamp(20px,3vw,44px)] max-[1050px]:w-[calc(100%-32px)] max-[1050px]:gap-5 max-[760px]:h-auto max-[760px]:min-h-[59px] max-[760px]:w-[calc(100%-28px)] max-[760px]:flex-wrap max-[760px]:gap-3 max-[760px]:py-[9px]">
         <a className="flex h-15 w-[138px] flex-none items-center overflow-hidden max-[1050px]:w-[120px] max-[760px]:order-1 max-[760px]:w-[132px]" href="/" aria-label="Sagmetic home">
           <img
             className="block h-auto max-h-14 w-full object-contain object-left"
-            src="https://sagmetic.com/v2/public/website_frontend/images/sagmetic.svg"
+            src="https://Sagmetic.com/v2/public/website_frontend/images/sagmetic.svg"
             alt="Sagmetic"
           />
         </a>
@@ -173,7 +187,7 @@ export function SiteHeader() {
         </nav>
         <div className="ml-auto flex items-center gap-2 max-[760px]:ml-auto">
           <ThemeButton />
-          <a className="inline-flex min-h-10 items-center justify-center border border-[var(--border-light)] bg-white px-[17px] text-[10px] whitespace-nowrap text-[var(--tone-33383a)] hover:bg-[var(--tone-f5f5f5)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] dark:text-[var(--text-light-muted)] dark:hover:bg-[var(--surface-hover-dark)] max-[1050px]:min-h-9 max-[1050px]:px-[11px] max-[1050px]:text-[9px] max-[760px]:hidden" href="https://account.dev.co/p">Client login</a>
+          <a className="inline-flex min-h-10 items-center justify-center border border-[var(--border-light)] bg-white px-[17px] text-[10px] whitespace-nowrap text-[var(--tone-33383a)] hover:bg-[var(--tone-f5f5f5)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] dark:text-[var(--text-light-muted)] dark:hover:bg-[var(--surface-hover-dark)] max-[1050px]:min-h-9 max-[1050px]:px-[11px] max-[1050px]:text-[9px] max-[760px]:hidden" href="https://account.Sagmetic.co/p">Client login</a>
           <a className="inline-flex min-h-10 items-center justify-center gap-3 border border-[var(--accent)] bg-[var(--accent)] px-[18px] text-[10px] font-semibold whitespace-nowrap text-white hover:bg-[var(--accent-hover)] max-[1050px]:min-h-9 max-[1050px]:px-[11px] max-[1050px]:text-[9px] max-[760px]:min-h-[34px]" href="/contact">Request a call</a>
         </div>
       </div>

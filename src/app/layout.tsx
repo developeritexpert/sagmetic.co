@@ -20,9 +20,9 @@ const plexMono = localFont({
 });
 
 export const metadata: Metadata = {
-  title: "AI Software Development Company & Agency | DEV.co",
+  title: "AI Software Development Company & Agency | Sagmetic.co",
   description:
-    "DEV.co is a US-based software development company. Senior engineers, fixed scope, and code you own.",
+    "Sagmetic.co is a US-based software development company. Senior engineers, fixed scope, and code you own.",
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

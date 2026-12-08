@@ -51,7 +51,7 @@ export const menuGroups = {
     { heading: "Regulated", links: ["Healthcare & HIPAA", "Legal", "Government", "Education", "Banking"] },
   ],
   About: [
-    { heading: "DEV.co", links: ["About", "Work Portfolio", "Careers", "Locations", "Contact"] },
+    { heading: "Sagmetic.co", links: ["About", "Work Portfolio", "Careers", "Locations", "Contact"] },
     { heading: "Tools & reading", links: ["Software Cost Calculator", "Project Scope Template", "Engineering Blog", "Graphics", "Open Source"] },
     { heading: "Compare", links: ["Custom Software vs. SaaS", "In-House vs. Outsourced", "MVP vs. Full Product", "AI vs. Traditional Development"] },
   ],

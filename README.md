@@ -1,5 +1,13 @@
 This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
 
+## Project structure
+
+- `src/app/` contains Next.js routes, the root layout, and global styles.
+- `src/components/site/` contains shared site chrome such as the header and footer.
+- `src/features/home/sections/` contains sections specific to the homepage.
+- `src/lib/navigation/` contains shared navigation data and URL helpers.
+- `public/` contains static assets served directly by Next.js.
+
 ## Getting Started
 
 First, run the development server:
