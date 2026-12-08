@@ -4,7 +4,7 @@ export function HeroIntroSection() {
       <div className="pointer-events-none absolute inset-x-0 -top-[60px] bottom-0 -z-10 overflow-hidden max-[760px]:-top-[119px]" aria-hidden="true">
         <div className="absolute inset-0 bg-[url('/dev-hero-poster.jpg')] bg-cover bg-[center_43%] grayscale max-[760px]:bg-[58%_center]" />
         <video
-          className="absolute inset-0 h-full w-full object-cover grayscale max-[760px]:object-[58%_center] motion-reduce:hidden"
+          className="absolute inset-0 h-full w-full object-cover opacity-80 max-[760px]:object-[58%_center] motion-reduce:hidden"
           src="/videos/sagmatic-header.mp4"
           autoPlay
           muted
@@ -12,10 +12,10 @@ export function HeroIntroSection() {
           playsInline
           preload="metadata"
           poster="/dev-hero-poster.jpg"
+          style={{ filter: "grayscale(1) contrast(0.72) brightness(1.32)" }}
         />
-        <div className="absolute inset-0 bg-black/20" />
-        <div className="absolute inset-0 bg-gradient-to-r from-white/92 via-white/83 to-white/66 dark:from-[var(--surface-dark-hero)]/72 dark:via-[var(--surface-dark-hero)]/58 dark:to-[var(--surface-dark-hero)]/38" />
-        <div className="absolute inset-0 bg-[linear-gradient(to_right,var(--grid-line-hero)_1px,transparent_1px),linear-gradient(to_bottom,var(--grid-line-hero)_1px,transparent_1px)] bg-[length:6.25vw_56px] opacity-[.43] max-[760px]:bg-[length:50px_50px]" />
+        <div className="absolute inset-0 bg-gradient-to-tr from-white/100 via-white/70 to-transparent dark:bg-[var(--surface-dark-hero)]/80" />
+        <div className="hero-grid-overlay absolute -inset-[20%] bg-[linear-gradient(to_right,var(--grid-line-hero)_1px,transparent_0px),linear-gradient(to_bottom,var(--grid-line-hero)_1px,transparent_0px)] bg-[length:5vw_50px] opacity-[.43] max-[760px]:bg-[length:25px_25px]" />
       </div>
 
       <div className="mx-auto w-full max-w-[1160px]">
@@ -46,7 +46,7 @@ export function HeroIntroSection() {
           </ol>
 
           <div>
-            <p className="m-0 max-w-[552px] text-[clamp(16px,1.517vw,20.49px)] leading-[1.4] tracking-[-.012em] text-[var(--text-body)] max-[760px]:max-w-none max-[760px]:text-sm max-[760px]:leading-[1.6] dark:text-[var(--text-light-hero)]">
+            <p className="m-0 max-w-[552px] text-[clamp(16px,1.517vw,20.49px)] leading-[1.4] tracking-[-.012em]  max-[760px]:max-w-none max-[760px]:text-sm max-[760px]:leading-[1.6] dark:text-[var(--text-light-hero)]">
               Sagmetic.co is a US software development company that builds custom software, web and mobile applications, SaaS platforms, and AI systems for businesses that have outgrown the tools they can buy. Senior US engineers, a fixed scope and price agreed before the first commit, and a codebase that belongs to you on day one.
             </p>
             <div className="mt-[25px] flex flex-wrap items-center gap-3 max-[760px]:flex-col max-[760px]:items-stretch">

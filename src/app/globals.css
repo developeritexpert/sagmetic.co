@@ -42,7 +42,7 @@
   --shadow-accent: rgba(49,74,230,.08);
   --shadow-menu: rgba(21,25,27,.07);
   --line-hero: rgba(15,20,21,.76);
-  --grid-line-hero: rgba(20,27,30,.1);
+  --grid-line-hero: rgba(255, 255, 255, 0.719);
   --line-hero-soft: rgba(28,34,37,.34);
 }
 
