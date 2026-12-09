@@ -50,13 +50,24 @@ export function BuildNeedsSection() {
 
         <div className="mt-[17px] border-y border-[var(--tone-171b1d)] dark:border-[var(--border-dark)]">
           <div className="px-[11px] pt-[10px] pb-2 font-mono text-[8px] font-medium tracking-[.12em] text-[var(--text-muted)] uppercase dark:text-[var(--text-muted-light)]">Software delivered for</div>
-          <ul className="m-0 grid list-none grid-cols-8 border-t border-[var(--border-light)] p-0 max-[850px]:grid-cols-4 max-[560px]:grid-cols-2 dark:border-[var(--border-dark)]">
-            {clients.map((client, index) => (
-              <li className={`grid min-h-[63px] min-w-0 place-items-center border-r border-[var(--border-light)] p-2 last:border-r-0 dark:border-[var(--border-dark)] max-[850px]:nth-[4]:border-r-0 max-[850px]:nth-[n+5]:border-t max-[850px]:nth-[n+5]:border-[var(--border-light)] max-[560px]:nth-[2n]:border-r-0 max-[560px]:nth-[n+3]:border-t max-[560px]:nth-[n+3]:border-[var(--border-light)] dark:max-[560px]:nth-[n+3]:border-[var(--border-dark)]`} key={client.name}>
-                <Image className="h-[25px] w-auto max-w-[94%] object-contain brightness-0 opacity-[.82] dark:invert" src={client.src} alt={client.name} width={160} height={50} />
-              </li>
-            ))}
-          </ul>
+          <div className="clients-marquee overflow-hidden border-t border-[var(--border-light)] dark:border-[var(--border-dark)]">
+            <div className="clients-marquee-track flex w-max">
+              {[false, true].map((isDuplicate) => (
+                <ul
+                  aria-hidden={isDuplicate || undefined}
+                  aria-label={isDuplicate ? undefined : "Client logos"}
+                  className="clients-marquee-group m-0 flex list-none p-0"
+                  key={String(isDuplicate)}
+                >
+                  {clients.map((client) => (
+                    <li className="clients-marquee-item grid min-h-[63px] shrink-0 place-items-center border-r border-[var(--border-light)] p-2 dark:border-[var(--border-dark)]" key={client.name}>
+                      <Image className="h-[25px] w-auto max-w-[94%] object-contain brightness-0 opacity-[.82] dark:invert" src={client.src} alt={isDuplicate ? "" : client.name} width={160} height={50} />
+                    </li>
+                  ))}
+                </ul>
+              ))}
+            </div>
+          </div>
         </div>
 
         <div className="grid grid-cols-5 border-b border-[var(--tone-171b1d)] py-[25px] pt-[50px] pb-[35px] max-[850px]:grid-cols-3 max-[850px]:gap-y-[23px] max-[560px]:grid-cols-2 max-[560px]:gap-y-[21px] dark:border-[var(--border-dark)]">
