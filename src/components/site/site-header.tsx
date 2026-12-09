@@ -1,9 +1,10 @@
 "use client";
 
+import Link from "next/link";
 import { useEffect, useState, type ReactNode } from "react";
-import { menuGroups, pageHref, servicesMenuGroups } from "@/lib/navigation/site-navigation";
+import { aiMenuGroups, menuGroups, pageHref, servicesMenuGroups } from "@/lib/navigation/site-navigation";
 
-type MenuName = keyof typeof menuGroups | "Services";
+type MenuName = keyof typeof menuGroups | "Services" | "AI Development";
 
 function MegaMenu({ name }: { name: keyof typeof menuGroups }) {
   return (
@@ -85,7 +86,7 @@ function ServicesMenu() {
               {group.heading}
             </h2>
             {group.links.map(([label, description, icon]) => (
-              <a className="group/service grid grid-cols-[20px_1fr] items-start gap-x-[9px] text-left" href={'web'} key={label}>
+              <a className="group/service grid grid-cols-[20px_1fr] items-start gap-x-[9px] text-left" href={pageHref(label)} key={label}>
                 <ServiceIcon name={icon} />
                 <span className="pt-px text-[10px] leading-[1.25] font-semibold tracking-[-.01em] text-[var(--text-primary)] transition-colors group-hover/service:text-[var(--accent)] dark:text-[var(--text-light)]">
                   {label}
@@ -119,13 +120,77 @@ function ServicesMenu() {
   );
 }
 
+function AIMegaMenu() {
+  return (
+    <div
+      aria-label="AI Development menu"
+      className="fixed top-[60px] right-0 left-0 z-40 hidden max-h-[calc(100vh-60px)] overflow-y-auto border-b border-[var(--border-light)] bg-white/[.98] bg-[linear-gradient(to_right,var(--grid-line-strong)_1px,transparent_1px)] bg-[length:8.333%_100%] px-[max(6vw,calc((100vw-1160px)/2))] pt-7 pb-5 shadow-[0_16px_28px_var(--shadow-menu)] group-hover/nav:block group-focus-within/nav:block dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] dark:bg-none max-[760px]:top-[96px] max-[760px]:max-h-[calc(100vh-110px)] max-[760px]:px-[6vw] max-[760px]:py-6"
+      role="region"
+    >
+      <div className="mx-auto grid max-w-[1160px] grid-cols-[1fr_1fr_1fr_.86fr] gap-x-7 max-[900px]:grid-cols-3 max-[760px]:grid-cols-2 max-[760px]:gap-x-5 max-[760px]:gap-y-7">
+        {aiMenuGroups.map((group) => (
+          <section className="flex flex-col items-start gap-[8px]" key={group.heading}>
+            <h2 className="mb-2 font-mono text-[9px] font-semibold tracking-[.15em] text-[var(--text-muted)] uppercase dark:text-[var(--text-muted-light)]">
+              {group.heading}
+            </h2>
+            {group.links.map(([label, description, icon]) => (
+              <a className="group/service grid grid-cols-[20px_1fr] items-start gap-x-[9px] text-left" href={pageHref(label)} key={label}>
+                <ServiceIcon name={icon} />
+                <span className="pt-px text-[10px] leading-[1.25] font-semibold tracking-[-.01em] text-[var(--text-primary)] transition-colors group-hover/service:text-[var(--accent)] dark:text-[var(--text-light)]">
+                  {label}
+                </span>
+                <span className="col-start-2 mt-0.5 text-[9px] leading-[1.3] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]">
+                  {description}
+                </span>
+              </a>
+            ))}
+          </section>
+        ))}
+
+        <aside className="flex flex-col items-start border border-[var(--border-light)] bg-[var(--surface-hover)]/70 p-[17px] dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] max-[900px]:col-span-3 max-[900px]:grid max-[900px]:grid-cols-[1fr_auto] max-[900px]:items-center max-[760px]:col-span-2 max-[760px]:grid-cols-1 max-[760px]:items-start">
+          <span className="mb-3 font-mono text-[8px] font-semibold tracking-[.14em] text-[var(--accent)] uppercase max-[900px]:mb-1">
+            Ready to build?
+          </span>
+          <h2 className="mb-2 text-[17px] leading-[1.15] font-semibold tracking-[-.035em] text-[var(--text-primary)] dark:text-[var(--text-light)] max-[900px]:mb-1">
+            AI that fits your work
+          </h2>
+          <p className="mb-4 text-[10px] leading-[1.5] text-[var(--text-muted)] dark:text-[var(--text-muted-light)] max-[900px]:mb-0 max-[900px]:max-w-[460px]">
+            Bring AI agents, retrieval, and private models into the systems your team already relies on.
+          </p>
+          <Link className="inline-flex min-h-[34px] items-center justify-between gap-5 bg-[var(--accent)] px-3 text-[9px] font-semibold tracking-[.04em] text-white uppercase transition-colors hover:bg-[var(--accent-hover)] max-[900px]:row-span-3 max-[900px]:row-start-1 max-[900px]:col-start-2" href="/contact?topic=ai">
+            Plan an AI project <ArrowIcon diagonal />
+          </Link>
+        </aside>
+      </div>
+
+      <nav className="mx-auto mt-6 flex max-w-[1160px] items-center justify-between border-t border-[var(--border-light)] pt-4 dark:border-[var(--border-dark)] max-[760px]:mt-5 max-[760px]:flex-wrap max-[760px]:gap-x-5 max-[760px]:gap-y-3">
+        <a className="inline-flex items-center gap-2 text-[9px] font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--accent)] dark:text-[var(--text-muted-light)]" href={pageHref("AI Development")}>
+          AI development services <ArrowIcon />
+        </a>
+        <Link className="inline-flex items-center gap-2 text-[9px] font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--accent)] dark:text-[var(--text-muted-light)]" href="/contact?topic=ai">
+          Scope an AI project <ArrowIcon />
+        </Link>
+        <a className="inline-flex items-center gap-2 text-[9px] font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--accent)] dark:text-[var(--text-muted-light)]" href={pageHref("AI vs. Traditional Development")}>
+          AI vs. traditional development <ArrowIcon />
+        </a>
+      </nav>
+    </div>
+  );
+}
+
 function MenuItem({ label }: { label: MenuName }) {
   return (
     <div className="group/nav relative flex h-full items-center">
       <a className="inline-flex items-center gap-[7px] whitespace-nowrap text-[12px] font-semibold text-[var(--text-nav)] hover:text-[var(--accent)] dark:text-[var(--text-light)] max-[1050px]:gap-1 max-[1050px]:text-[10px]" href={pageHref(label)}>
         {label}<span className="translate-y-[-2px] text-sm font-normal text-[var(--text-muted)]" aria-hidden="true">⌄</span>
       </a>
-      {label === "Services" ? <ServicesMenu /> : <MegaMenu name={label} />}
+      {label === "Services" ? (
+        <ServicesMenu />
+      ) : label === "AI Development" ? (
+        <AIMegaMenu />
+      ) : (
+        <MegaMenu name={label} />
+      )}
     </div>
   );
 }

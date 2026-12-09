@@ -36,12 +36,40 @@ export const servicesMenuGroups = [
   },
 ] as const;
 
+export const aiMenuGroups = [
+  {
+    heading: "AI software",
+    links: [
+      ["AI Application Development", "Purpose-built AI products", "apps"],
+      ["AI Agent Development", "Agents for multi-step work", "launch"],
+      ["AI SaaS Development", "SaaS products with AI built in", "layers"],
+      ["Workflow Automation", "Reduce repetitive operations", "refresh"],
+      ["Custom LLM Apps", "Assistants tailored to your team", "cursor"],
+    ],
+  },
+  {
+    heading: "LLM & data systems",
+    links: [
+      ["Private LLM Development", "Models hosted in your environment", "shield"],
+      ["RAG Development", "Ground answers in your data", "database"],
+      ["MCP & WebMCP", "Connect models to your tools", "link"],
+      ["Vector Database Setup", "Build search and retrieval systems", "database"],
+      ["Document Intelligence", "Extract useful data from documents", "blueprint"],
+    ],
+  },
+  {
+    heading: "Vibe coding",
+    links: [
+      ["AI-Assisted Builds", "Ship faster with engineer oversight", "code"],
+      ["Rapid Prototyping", "Test ideas with working prototypes", "compass"],
+      ["Concept to Code", "Move from idea to product", "launch"],
+      ["Code Review & Cleanup", "Refine and strengthen your code", "check"],
+      ["Fractional AI Team", "Add AI expertise as you need it", "team"],
+    ],
+  },
+] as const;
+
 export const menuGroups = {
-  "AI Development": [
-    { heading: "AI software", links: ["AI Application Development", "AI Agent Development", "AI SaaS Development", "Workflow Automation", "Custom LLM Apps"] },
-    { heading: "LLM & data systems", links: ["Private LLM Development", "RAG Development", "MCP & WebMCP", "Vector Database Setup", "Document Intelligence"] },
-    { heading: "Vibe coding", links: ["AI-Assisted Builds", "Rapid Prototyping", "Concept to Code", "Code Review & Cleanup", "Fractional AI Team"] },
-  ],
   Technologies: [
     { heading: "Languages & frameworks", links: ["Python", "C# / .NET", "Java", "Node.js", "PHP", "Laravel", "JavaScript", "SQL", "React", "Next.js", "Vue.js"] },
     { heading: "Cloud & platforms", links: ["AWS", "Azure", "Google Cloud", "OpenAI", "Anthropic Claude", "Google Gemini", "Meta Llama", "Mistral"] },
