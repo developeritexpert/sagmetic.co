@@ -1,4 +1,5 @@
 import { LazyVideo } from "@/components/media/lazy-video";
+import { HeroTypewriter } from "./hero-typewriter";
 
 export function HeroIntroSection() {
   return (
@@ -48,9 +49,7 @@ export function HeroIntroSection() {
           </ol>
 
           <div>
-            <p className="m-0 max-w-[552px] text-[clamp(16px,1.517vw,20.49px)] leading-[1.4] tracking-[-.012em]  max-[760px]:max-w-none max-[760px]:text-sm max-[760px]:leading-[1.6] dark:text-[var(--text-light-hero)]">
-              Sagmetic.co is a US software development company that builds custom software, web and mobile applications, SaaS platforms, and AI systems for businesses that have outgrown the tools they can buy. Senior US engineers, a fixed scope and price agreed before the first commit, and a codebase that belongs to you on day one.
-            </p>
+            <HeroTypewriter />
             <div className="mt-[25px] flex flex-wrap items-center gap-3 max-[760px]:flex-col max-[760px]:items-stretch">
               <a className="inline-flex min-h-11 min-w-[220px] items-center justify-center gap-[17px] border border-[var(--accent)] bg-[var(--accent)] px-[18px] text-[9px] font-semibold tracking-[.035em] text-white uppercase hover:bg-[var(--accent-hover)] max-[760px]:min-h-[47px] max-[760px]:justify-between" href="/contact">Scope your project <span aria-hidden="true">→</span></a>
               <a className="inline-flex min-h-11 min-w-[260px] items-center justify-center gap-[17px] border border-[var(--accent)] bg-white/75 px-[18px] text-[9px] font-semibold tracking-[.035em] text-[var(--text-body)] uppercase hover:bg-white max-[760px]:min-h-[47px] max-[760px]:justify-between dark:bg-[var(--surface-dark-translucent)] dark:text-white dark:hover:bg-[var(--surface-dark-button)]" href="/services">Software development services</a>

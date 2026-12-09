@@ -168,6 +168,27 @@
   }
 }
 
+.hero-typewriter-cursor {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin-left: 3px;
+  vertical-align: -0.12em;
+  background: var(--accent);
+  animation: hero-typewriter-cursor 0.72s steps(1, end) infinite;
+}
+
+@keyframes hero-typewriter-cursor {
+  0%,
+  48% {
+    opacity: 1;
+  }
+  49%,
+  100% {
+    opacity: 0;
+  }
+}
+
 .clients-marquee-track {
   animation: hero-marquee-left 38s linear infinite;
   will-change: transform;
