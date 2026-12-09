@@ -104,79 +104,132 @@ const pricing: NonNullable<ServicePageData["pricing"]> = {
     "Ranges assume US-based senior engineers and include QA, DevOps and project management rather than quoting them separately. A quote below these bands usually means one of those three was left out of the scope.",
 };
 
+const modelIcons = [
+  // Fixed-scope: crisp target / spec icon
+  "M9 5H7a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2h-2M9 5a2 2 0 0 0 2 2h2a2 2 0 0 0 2-2M9 5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2m-6 9 2 2 4-4",
+  // Dedicated pod: integrated squad / layers icon
+  "M12 3 3 7.5 12 12l9-4.5L12 3ZM3 12l9 4.5 9-4.5M3 16.5l9 4.5 9-4.5",
+  // Embedded engineers: bolt / capacity icon
+  "M13 2 4 14h7l-1 8 9-12h-7l1-8Z",
+];
+
 export function ServicesEngagementsPricingSection() {
   return (
     <>
       <section className="border-t border-[var(--border-light)] bg-white py-20 dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] max-[560px]:py-12">
         <div className="mx-auto w-[min(1160px,calc(100%-48px))] max-[560px]:w-[calc(100%-32px)]">
-          <div className="max-w-[580px]">
-            <span className="font-mono text-[10px] font-semibold tracking-[.14em] text-[var(--text-muted)] uppercase dark:text-[var(--text-muted-light)]">
-              {engagements.eyebrow}
-            </span>
-            <h2 className="mt-2.5 mb-3 font-sans text-[clamp(28px,3.2vw,36px)] font-semibold leading-[1.12] tracking-[-.035em] text-[var(--text-heading)] dark:text-[var(--text-light)]">
-              {engagements.heading}
-            </h2>
-            <p className="m-0 text-[13.5px] leading-[1.65] text-[var(--text-body)] dark:text-[var(--text-muted-light)]">
-              {engagements.description}
-            </p>
+          <div className="flex flex-wrap items-end justify-between gap-6">
+            <div className="max-w-[580px]">
+              <span className="font-mono text-[10px] font-semibold tracking-[.14em] text-[var(--accent)] uppercase">
+                {engagements.eyebrow}
+              </span>
+              <h2 className="mt-2.5 mb-3 font-sans text-[clamp(28px,3.2vw,36px)] font-semibold leading-[1.12] tracking-[-.035em] text-[var(--text-heading)] dark:text-[var(--text-light)]">
+                {engagements.heading}
+              </h2>
+              <p className="m-0 text-[13.5px] leading-[1.65] text-[var(--text-body)] dark:text-[var(--text-muted-light)]">
+                {engagements.description}
+              </p>
+            </div>
+
+            <div className="font-mono text-[10px] tracking-[.1em] text-[var(--text-muted)] uppercase dark:text-[var(--text-muted-light)]">
+              Month-to-month · Zero exit penalty
+            </div>
           </div>
 
-          <div className="mt-12 grid grid-cols-3 gap-10 max-[900px]:grid-cols-1 max-[900px]:gap-12">
-            {engagements.models.map((model, index) => (
-              <div
-                key={model.title}
-                className={`flex flex-col border-t-2 pt-6 ${
-                  model.featured
-                    ? "border-[var(--accent)]"
-                    : "border-[var(--border-light)] dark:border-[var(--border-dark)]"
-                }`}
-              >
-                <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[10px] font-semibold tracking-[.12em] text-[var(--text-muted)] uppercase">
-                    0{index + 1} · {model.eyebrow}
-                  </span>
-                  {model.badge ? (
-                    <span className="font-mono text-[9px] font-semibold tracking-[.12em] text-[var(--accent)] uppercase">
-                      {model.badge}
-                    </span>
-                  ) : null}
-                </div>
-
-                <h3 className="mt-4 mb-0.5 font-sans text-[20px] font-semibold tracking-[-.025em] text-[var(--text-heading)] dark:text-[var(--text-light)]">
-                  {model.title}
-                </h3>
-                <div className="font-sans text-[13px] font-medium text-[var(--accent)]">
-                  {model.subtitle}
-                </div>
-
-                <p className="mt-4 mb-0 text-[12.5px] leading-[1.7] text-[var(--text-body)] dark:text-[var(--text-muted-light)]">
-                  {model.description}
-                </p>
-
-                <ul className="mt-5 mb-7 list-none space-y-2 border-t border-[var(--border-light)] pt-4 p-0 text-[12px] text-[var(--text-muted)] dark:border-[var(--border-dark)] dark:text-[var(--text-muted-light)]">
-                  {model.bullets.map((bullet) => (
-                    <li className="flex items-center gap-2" key={bullet}>
-                      <span className="text-[var(--accent)]" aria-hidden="true">
-                        —
-                      </span>
-                      <span>{bullet}</span>
-                    </li>
-                  ))}
-                </ul>
-
-                <Link
-                  href={model.ctaHref}
-                  className={`mt-auto inline-flex items-center gap-2 font-sans text-[12.5px] font-semibold transition-colors ${
-                    model.featured
-                      ? "text-[var(--accent)] hover:text-[var(--accent-hover)]"
-                      : "text-[var(--text-primary)] hover:text-[var(--accent)] dark:text-[var(--text-light)]"
+          <div className="mt-11 grid grid-cols-3 items-stretch gap-5 max-[900px]:grid-cols-1">
+            {engagements.models.map((model, index) => {
+              const isFeatured = Boolean(model.featured);
+              return (
+                <div
+                  key={model.title}
+                  className={`flex flex-col rounded-[10px] border p-7 transition duration-200 ${
+                    isFeatured
+                      ? "border-[var(--accent)]/45 border-t-2 border-t-[var(--accent)] bg-gradient-to-b from-[#fff7f8] to-[#f9ebed] text-[var(--text-primary)] shadow-[0_14px_34px_rgba(212,109,123,0.12)] dark:border-[var(--accent)]/60 dark:from-[#23191c] dark:to-[#1b1517] dark:text-white"
+                      : "border-[var(--border-light)] bg-white text-[var(--text-primary)] hover:border-[var(--accent-soft)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] dark:text-[var(--text-light)]"
                   }`}
                 >
-                  <span>{model.ctaLabel}</span>
-                  <span aria-hidden="true">→</span>
-                </Link>
-              </div>
-            ))}
+                  <div className="flex items-center justify-between gap-2">
+                    <span
+                      className={`inline-flex h-8 w-8 items-center justify-center rounded-[7px] border ${
+                        isFeatured
+                          ? "border-[var(--accent)]/30 bg-white text-[var(--accent)] dark:border-[var(--accent)]/40 dark:bg-[#2c1f23]"
+                          : "border-[var(--border-light)] bg-[var(--surface-hero)]/60 text-[var(--accent)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)]"
+                      }`}
+                    >
+                      <svg
+                        viewBox="0 0 24 24"
+                        fill="none"
+                        stroke="currentColor"
+                        strokeWidth={1.65}
+                        strokeLinecap="round"
+                        strokeLinejoin="round"
+                        className="h-4 w-4"
+                        aria-hidden="true"
+                      >
+                        <path d={modelIcons[index % modelIcons.length]} />
+                      </svg>
+                    </span>
+
+                    {model.badge ? (
+                      <span className="rounded-full bg-[var(--accent)] px-2.5 py-0.5 font-mono text-[8.5px] font-semibold tracking-[.1em] text-white uppercase">
+                        {model.badge}
+                      </span>
+                    ) : (
+                      <span className="font-mono text-[10px] font-semibold tracking-[.12em] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]">
+                        0{index + 1}
+                      </span>
+                    )}
+                  </div>
+
+                  <div className="mt-5 font-mono text-[9.5px] font-semibold tracking-[.12em] text-[var(--text-muted)] uppercase dark:text-[var(--text-muted-light)]">
+                    {model.eyebrow}
+                  </div>
+
+                  <h3 className="mt-2 mb-0.5 font-sans text-[20px] font-semibold tracking-[-.025em] text-[var(--text-heading)] dark:text-[var(--text-light)]">
+                    {model.title}
+                  </h3>
+                  <div className="font-sans text-[13px] font-medium text-[var(--accent)]">
+                    {model.subtitle}
+                  </div>
+
+                  <p className="mt-4 mb-0 text-[12.5px] leading-[1.68] text-[var(--text-body)] dark:text-[var(--text-muted-light)]">
+                    {model.description}
+                  </p>
+
+                  <ul
+                    className={`mt-6 mb-7 list-none space-y-2 border-t pt-5 p-0 text-[12px] ${
+                      isFeatured
+                        ? "border-[var(--accent)]/20 text-[var(--text-body)] dark:border-white/15 dark:text-[var(--text-light-muted)]"
+                        : "border-[var(--border-light)] text-[var(--text-body)] dark:border-[var(--border-dark)] dark:text-[var(--text-light-muted)]"
+                    }`}
+                  >
+                    {model.bullets.map((bullet) => (
+                      <li className="flex items-center gap-2.5" key={bullet}>
+                        <span
+                          className="font-mono text-[11px] font-bold text-[var(--accent)]"
+                          aria-hidden="true"
+                        >
+                          ✓
+                        </span>
+                        <span>{bullet}</span>
+                      </li>
+                    ))}
+                  </ul>
+
+                  <Link
+                    href={model.ctaHref}
+                    className={`mt-auto inline-flex min-h-9 items-center justify-center gap-2 rounded-[6px] border px-4 font-sans text-[12px] font-semibold transition-colors ${
+                      isFeatured
+                        ? "border-[var(--accent)] bg-[var(--accent)] text-white hover:bg-[var(--accent-hover)]"
+                        : "border-[var(--border-light)] bg-white text-[var(--text-primary)] hover:border-[var(--accent-soft)] hover:bg-[var(--surface-hover)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] dark:text-[var(--text-light)]"
+                    }`}
+                  >
+                    <span>{model.ctaLabel}</span>
+                    <span aria-hidden="true">→</span>
+                  </Link>
+                </div>
+              );
+            })}
           </div>
         </div>
       </section>

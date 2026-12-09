@@ -7,6 +7,7 @@ export interface HeroTechTile {
   label: string;
   short: string;
   accent?: string;
+  iconSrc?: string;
 }
 
 export interface StatItem {
@@ -146,6 +147,7 @@ export interface FeaturedProjectItem {
   description: string;
   accentBg: string;
   href: string;
+  imageSrc?: string;
 }
 
 export interface FeaturedProjectsSectionData {
@@ -160,6 +162,9 @@ export interface TestimonialItem {
   quote: string;
   author: string;
   company: string;
+  imageSrc?: string;
+  metric?: string;
+  href?: string;
 }
 
 export interface TestimonialsSectionData {

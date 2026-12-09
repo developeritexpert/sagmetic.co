@@ -8,6 +8,7 @@ type StatCounterProps = {
   prefix?: string;
   suffix?: string;
   finalValue: string;
+  className?: string;
 };
 
 export function StatCounter({
@@ -16,6 +17,7 @@ export function StatCounter({
   prefix = "",
   suffix = "",
   finalValue,
+  className,
 }: StatCounterProps) {
   const counterRef = useRef<HTMLElement | null>(null);
   const [count, setCount] = useState(0);
@@ -67,7 +69,10 @@ export function StatCounter({
     <strong
       ref={counterRef}
       aria-label={finalValue}
-      className="mb-[25px] block whitespace-nowrap font-sans text-[clamp(36px,5.3vw,70px)] font-medium leading-[.95] tracking-[-.075em] max-[560px]:mb-[14px] max-[560px]:text-[46px]"
+      className={
+        className ??
+        "mb-[25px] block whitespace-nowrap font-sans text-[clamp(36px,5.3vw,70px)] font-medium leading-[.95] tracking-[-.075em] max-[560px]:mb-[14px] max-[560px]:text-[46px]"
+      }
     >
       <span aria-hidden="true">{prefix}{count}{suffix}</span>
     </strong>

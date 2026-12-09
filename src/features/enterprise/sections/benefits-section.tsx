@@ -57,32 +57,30 @@ const benefits: {
 
 export function EnterpriseBenefitsSection() {
   return (
-    <section className="border-t border-[var(--border-light)] bg-white py-16 dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] max-[560px]:py-12">
+    <section className="border-t border-[var(--border-light)] bg-[var(--surface-hero)] py-20 dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] max-[560px]:py-12">
       <div className="mx-auto w-[min(1160px,calc(100%-48px))] max-[560px]:w-[calc(100%-32px)]">
         <div className="max-w-[540px]">
           <h2 className="m-0 font-sans text-[clamp(26px,3vw,34px)] font-semibold leading-[1.15] tracking-[-.035em] text-[var(--text-heading)] dark:text-[var(--text-light)]">
             {benefits.heading}
           </h2>
-          <p className="mt-3 mb-0 text-[13px] leading-[1.65] text-[var(--text-body)] dark:text-[var(--text-muted-light)]">
+          <p className="mt-3 mb-0 text-[13.5px] leading-[1.65] text-[var(--text-body)] dark:text-[var(--text-muted-light)]">
             {benefits.description}
           </p>
         </div>
-        <div className="mt-10 grid grid-cols-3 gap-x-10 gap-y-9 max-[900px]:grid-cols-2 max-[560px]:grid-cols-1">
+        <div className="mt-10 grid grid-cols-3 gap-5 max-[900px]:grid-cols-2 max-[560px]:grid-cols-1">
           {benefits.items.map((item) => (
             <div
               key={item.title}
-              className="border-t border-[var(--border-light)] pt-5 dark:border-[var(--border-dark)]"
+              className="rounded-xl border border-[var(--border-light)] bg-white p-6 shadow-xs transition hover:border-[var(--accent)]/45 dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)]"
             >
-              <div className="flex items-center gap-2.5">
-                <EnterpriseCardIcon icon={item.icon} />
-                <span className="font-mono text-[9px] font-semibold tracking-[.14em] text-blue-600 uppercase dark:text-blue-400">
-                  {item.eyebrow}
-                </span>
+              <EnterpriseCardIcon icon={item.icon} />
+              <div className="mt-4 font-mono text-[9.5px] font-semibold tracking-[.14em] text-[var(--accent)] uppercase">
+                {item.eyebrow}
               </div>
-              <h3 className="mt-3.5 mb-0 font-sans text-[14.5px] font-semibold text-[var(--text-primary)] dark:text-[var(--text-light)]">
+              <h3 className="mt-1.5 mb-0 font-sans text-[15px] font-semibold text-[var(--text-primary)] dark:text-[var(--text-light)]">
                 {item.title}
               </h3>
-              <p className="mt-2 mb-0 text-[12px] leading-[1.65] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]">
+              <p className="mt-2 mb-0 text-[12.5px] leading-[1.6] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]">
                 {item.description}
               </p>
             </div>

@@ -22,7 +22,7 @@ export function EnterpriseCardIcon({
   icon: EnterpriseIconCard["icon"];
 }) {
   return (
-    <span className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-blue-200/80 bg-blue-50 text-blue-600 dark:border-blue-500/30 dark:bg-blue-950/40 dark:text-blue-300">
+    <span className="inline-flex h-8 w-8 items-center justify-center rounded-[6px] border border-[var(--accent)]/25 bg-[var(--accent-soft)]/70 text-[var(--accent)] dark:border-[var(--accent)]/35 dark:bg-[var(--accent)]/15 dark:text-[var(--accent-soft)]">
       <svg
         viewBox="0 0 24 24"
         fill="none"
