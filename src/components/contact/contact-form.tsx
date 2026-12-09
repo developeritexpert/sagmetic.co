@@ -106,8 +106,8 @@ export function ContactForm({
         </fieldset>
 
         <fieldset className="m-0 border-0 p-0">
-          <legend className={`${labelClass} mb-2`}>Who are you?</legend>
-          <div className="grid grid-cols-2 gap-3">
+          {/*  */}
+          <div className="grid mt-2 grid-cols-2 gap-3">
             <label className={labelClass} htmlFor="first-name">
               First name
               <input

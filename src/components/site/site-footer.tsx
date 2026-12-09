@@ -30,7 +30,7 @@ export function SiteFooter() {
           <p className="m-0 text-[10px] leading-[1.55] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]">Sagmetic.co is a US-based software development company. Senior engineers, fixed scope, code you own.</p>
         </div>
         <div className="flex gap-2 max-[760px]:w-full">
-          <a className="inline-flex min-h-[38px] items-center justify-center border border-[var(--border-light)] bg-white px-[17px] text-[10px] text-[var(--tone-33383a)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] dark:text-[var(--text-light-muted)] max-[760px]:flex-1" href="https://account.Sagmetic.co/p">Client login</a>
+         
           <Link className="inline-flex min-h-[38px] items-center justify-center gap-3 border border-[var(--accent)] bg-[var(--accent)] px-[18px] text-[10px] font-semibold text-white max-[760px]:flex-1" href="/contact?topic=callback">Request a call <span aria-hidden="true">→</span></Link>
         </div>
       </div>

@@ -6,22 +6,22 @@ const deliveryStages = [
   {
     number: "01",
     title: "Align",
-    detail: "Scope, constraints, success metrics",
+    detail: "Scope,  success metrics",
   },
   {
     number: "02",
     title: "Design",
-    detail: "Product flows and technical shape",
+    detail: "Product flows and technical ",
   },
   {
     number: "03",
     title: "Build",
-    detail: "Reviewed, tested, working software",
+    detail: "Reviewed,  working software",
   },
   {
     number: "04",
     title: "Release",
-    detail: "Launch, handoff, production support",
+    detail: "Launch, handoff, production ",
   },
 ];
 
