@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
+import { SmokeCursor } from "@/components/site/smoke-cursor";
 import "./globals.css";
 
 const grotesk = localFont({
@@ -28,7 +29,10 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html className={`${grotesk.variable} ${plexMono.variable}`} lang="en">
-      <body className="m-0 bg-white font-sans antialiased dark:bg-[var(--surface-dark)]">{children}</body>
+      <body className="m-0 bg-white font-sans antialiased dark:bg-[var(--surface-dark)]">
+        {children}
+        <SmokeCursor />
+      </body>
     </html>
   );
 }

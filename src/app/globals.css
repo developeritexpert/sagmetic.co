@@ -46,6 +46,22 @@
   --line-hero-soft: rgba(28,34,37,.34);
 }
 
+.smoke-cursor-canvas {
+  position: fixed;
+  z-index: 9999;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  html.custom-cursor-active,
+  html.custom-cursor-active * {
+    cursor: none !important;
+  }
+}
+
 @theme inline {
   --font-sans: var(--font-schibsted-grotesk);
   --font-mono: var(--font-ibm-plex-mono);
