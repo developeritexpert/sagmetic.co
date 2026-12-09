@@ -76,14 +76,14 @@ export function TypewriterScope({ children }: TypewriterScopeProps) {
 
             if (characterIndex < combinedText.length) {
               const character = combinedText[characterIndex - 1];
-              const delay = character === "." ? 90 : character === "," ? 45 : 12 + Math.random() * 8;
+              const delay = character === "." ? 75 : character === "," ? 38 : 10 + Math.random() * 6;
               setTimeout(typeNextCharacter, delay);
             } else {
               element.classList.remove("is-typewriting");
             }
           };
 
-          setTimeout(typeNextCharacter, 180);
+          setTimeout(typeNextCharacter, 150);
         });
       },
       { rootMargin: "120px 0px", threshold: 0.15 },

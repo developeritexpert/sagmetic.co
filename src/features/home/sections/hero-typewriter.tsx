@@ -31,11 +31,11 @@ export function HeroTypewriter() {
       }
 
       const character = HERO_PARAGRAPH[characterIndex - 1];
-      const delay = character === "." ? 110 : character === "," ? 55 : 18 + Math.random() * 12;
+      const delay = character === "." ? 90 : character === "," ? 30 : 8 + Math.random() * 10;
       timeoutId = setTimeout(writeNextCharacter, delay);
     };
 
-    timeoutId = setTimeout(writeNextCharacter, 320);
+    timeoutId = setTimeout(writeNextCharacter, 90);
     return () => clearTimeout(timeoutId);
   }, []);
 
