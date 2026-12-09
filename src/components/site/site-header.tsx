@@ -141,9 +141,9 @@ function ServicesMenu() {
           <p className="mb-4 text-[10px] leading-[1.5] text-[var(--text-muted)] dark:text-[var(--text-muted-light)] max-[900px]:mb-0 max-[900px]:max-w-[460px]">
             Bring a spec, a wireframe, or a paragraph. You leave with an architecture, a timeline, and a number.
           </p>
-          <a className="inline-flex min-h-[34px] items-center justify-between gap-5 bg-[var(--accent)] px-3 text-[9px] font-semibold tracking-[.04em] text-white uppercase transition-colors hover:bg-[var(--accent-hover)] max-[900px]:row-span-3 max-[900px]:row-start-1 max-[900px]:col-start-2" href="/contact">
+          <Link className="inline-flex min-h-[34px] items-center justify-between gap-5 bg-[var(--accent)] px-3 text-[9px] font-semibold tracking-[.04em] text-white uppercase transition-colors hover:bg-[var(--accent-hover)] max-[900px]:row-span-3 max-[900px]:row-start-1 max-[900px]:col-start-2" href="/contact?topic=callback">
             Request a scoping call <ArrowIcon diagonal />
-          </a>
+          </Link>
         </aside>
       </div>
 
@@ -377,7 +377,7 @@ export function SiteHeader() {
           <a className="whitespace-nowrap text-xs font-semibold text-[var(--text-nav)] hover:text-[var(--accent)] dark:text-[var(--text-light)] max-[1050px]:text-[10px]" href={pageHref("Contact")}>Contact</a>
         </nav>
         <div className="ml-auto flex items-center gap-2 max-[760px]:ml-auto">
-          <a className="inline-flex min-h-10 items-center justify-center gap-3 border border-[var(--accent)] bg-[var(--accent)] px-[18px] text-[10px] font-semibold whitespace-nowrap text-white hover:bg-[var(--accent-hover)] max-[1050px]:min-h-9 max-[1050px]:px-[11px] max-[1050px]:text-[9px] max-[760px]:min-h-[34px]" href="/contact">Request a call</a>
+          <Link className="inline-flex min-h-10 items-center justify-center gap-3 border border-[var(--accent)] bg-[var(--accent)] px-[18px] text-[10px] font-semibold whitespace-nowrap text-white hover:bg-[var(--accent-hover)] max-[1050px]:min-h-9 max-[1050px]:px-[11px] max-[1050px]:text-[9px] max-[760px]:min-h-[34px]" href="/contact?topic=callback">Request a call</Link>
         </div>
       </div>
     </header>

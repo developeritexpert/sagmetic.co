@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { pageHref } from "@/lib/navigation/site-navigation";
 
 const footerGroups = [
@@ -30,7 +31,7 @@ export function SiteFooter() {
         </div>
         <div className="flex gap-2 max-[760px]:w-full">
           <a className="inline-flex min-h-[38px] items-center justify-center border border-[var(--border-light)] bg-white px-[17px] text-[10px] text-[var(--tone-33383a)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] dark:text-[var(--text-light-muted)] max-[760px]:flex-1" href="https://account.Sagmetic.co/p">Client login</a>
-          <a className="inline-flex min-h-[38px] items-center justify-center gap-3 border border-[var(--accent)] bg-[var(--accent)] px-[18px] text-[10px] font-semibold text-white max-[760px]:flex-1" href="/contact">Request a call <span aria-hidden="true">→</span></a>
+          <Link className="inline-flex min-h-[38px] items-center justify-center gap-3 border border-[var(--accent)] bg-[var(--accent)] px-[18px] text-[10px] font-semibold text-white max-[760px]:flex-1" href="/contact?topic=callback">Request a call <span aria-hidden="true">→</span></Link>
         </div>
       </div>
       <div className="mx-auto flex max-w-[1160px] items-center justify-between border-t border-[var(--border-light)] pt-[15px] font-mono text-[8px] tracking-[.14em] text-[var(--text-muted)] uppercase dark:border-[var(--border-dark)] dark:text-[var(--text-muted-light)] max-[760px]:items-start max-[760px]:flex-col max-[760px]:gap-[13px]">
