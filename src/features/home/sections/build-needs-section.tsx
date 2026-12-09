@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { StatCounter } from "@/components/stat-counter";
 import { ViewportAnimation } from "@/components/viewport-animation";
 
 const projectOptions = [
@@ -20,11 +21,11 @@ const clients = [
 ];
 
 const companyStats = [
-  { value: "10+", label: "Years building software", note: "Founded 2017" },
-  { value: "300+", label: "Projects shipped", note: "Web, mobile, SaaS, AI" },
-  { value: "2M+", label: "App downloads delivered", note: "Across client apps" },
-  { value: "$10M+", label: "Client revenue powered", note: "Systems in production" },
-  { value: "100%", label: "Code ownership to you", note: "From the first commit" },
+  { value: "10+", count: 10, duration: 900, label: "Years building software", note: "Founded 2017" },
+  { value: "300+", count: 300, duration: 1300, label: "Projects shipped", note: "Web, mobile, SaaS, AI" },
+  { value: "2M+", count: 2, suffix: "M+", duration: 1700, label: "App downloads delivered", note: "Across client apps" },
+  { value: "$10M+", count: 10, prefix: "$", suffix: "M+", duration: 2100, label: "Client revenue powered", note: "Systems in production" },
+  { value: "100%", count: 100, suffix: "%", duration: 2500, label: "Code ownership to you", note: "From the first commit" },
 ];
 
 export function BuildNeedsSection() {
@@ -74,7 +75,13 @@ export function BuildNeedsSection() {
         <div className="grid grid-cols-5 border-b border-[var(--tone-171b1d)] py-[25px] pt-[50px] pb-[35px] max-[850px]:grid-cols-3 max-[850px]:gap-y-[23px] max-[560px]:grid-cols-2 max-[560px]:gap-y-[21px] dark:border-[var(--border-dark)]">
           {companyStats.map((stat, index) => (
             <div className={`min-w-0 border-r border-[var(--border-light)] px-[15px] last:border-r-0 dark:border-[var(--border-dark)] ${index === 0 ? "pl-3" : ""} max-[850px]:nth-[3]:border-r-0 max-[850px]:nth-[4]:pl-3 max-[560px]:nth-[2n]:border-r-0 max-[560px]:nth-[3]:border-r dark:max-[560px]:nth-[3]:border-[var(--border-dark)]`} key={stat.label}>
-              <strong className="mb-[25px] block whitespace-nowrap font-sans text-[clamp(36px,5.3vw,70px)] font-medium leading-[.95] tracking-[-.075em] max-[560px]:mb-[14px] max-[560px]:text-[46px]">{stat.value}</strong>
+              <StatCounter
+                target={stat.count}
+                duration={stat.duration}
+                prefix={"prefix" in stat ? stat.prefix : undefined}
+                suffix={"suffix" in stat ? stat.suffix : undefined}
+                finalValue={stat.value}
+              />
               <div className="font-mono text-[8px] leading-[1.5] font-semibold tracking-[.1em] text-[var(--text-label)] uppercase dark:text-[var(--text-light)]">{stat.label}</div>
               <p className="mt-[6px] mb-0 text-[10px] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]">{stat.note}</p>
             </div>

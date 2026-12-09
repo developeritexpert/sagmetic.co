@@ -5,27 +5,6 @@ import { menuGroups, pageHref, servicesMenuGroups } from "@/lib/navigation/site-
 
 type MenuName = keyof typeof menuGroups | "Services";
 
-function ThemeButton() {
-  const [dark, setDark] = useState(false);
-
-  function toggleTheme() {
-    const nextDark = !dark;
-    setDark(nextDark);
-    document.documentElement.dataset.theme = nextDark ? "dark" : "light";
-  }
-
-  return (
-    <button
-      className="grid h-10 w-10 cursor-pointer place-items-center border border-[var(--border-light)] bg-white text-[15px] text-[var(--text-muted)] hover:bg-[var(--tone-f5f5f5)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] dark:text-[var(--text-light-muted)] dark:hover:bg-[var(--surface-hover-dark)] max-[1050px]:h-9 max-[1050px]:w-9"
-      type="button"
-      onClick={toggleTheme}
-      aria-label={dark ? "Switch to light theme" : "Switch to dark theme"}
-    >
-      <span aria-hidden="true">{dark ? "☼" : "☾"}</span>
-    </button>
-  );
-}
-
 function MegaMenu({ name }: { name: keyof typeof menuGroups }) {
   return (
     <div className="absolute left-0 top-full z-40 hidden w-screen border-b border-[var(--border-light)] bg-white/[.98] bg-[linear-gradient(to_right,var(--grid-line-strong)_1px,transparent_1px)] bg-[length:20%_100%] px-[max(6vw,calc((100vw-1160px)/2))] py-[34px] shadow-[0_16px_28px_var(--shadow-menu)] group-hover/nav:block group-focus-within/nav:block dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] dark:bg-none max-[760px]:fixed max-[760px]:top-[96px] max-[760px]:max-h-[calc(100vh-110px)] max-[760px]:overflow-y-auto max-[760px]:bg-white max-[760px]:px-[6vw] max-[760px]:py-6 dark:max-[760px]:bg-[var(--surface-dark)]">
@@ -186,8 +165,6 @@ export function SiteHeader() {
           <a className="whitespace-nowrap text-xs font-semibold text-[var(--text-nav)] hover:text-[var(--accent)] dark:text-[var(--text-light)] max-[1050px]:text-[10px]" href={pageHref("Contact")}>Contact</a>
         </nav>
         <div className="ml-auto flex items-center gap-2 max-[760px]:ml-auto">
-          <ThemeButton />
-          <a className="inline-flex min-h-10 items-center justify-center border border-[var(--border-light)] bg-white px-[17px] text-[10px] whitespace-nowrap text-[var(--tone-33383a)] hover:bg-[var(--tone-f5f5f5)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] dark:text-[var(--text-light-muted)] dark:hover:bg-[var(--surface-hover-dark)] max-[1050px]:min-h-9 max-[1050px]:px-[11px] max-[1050px]:text-[9px] max-[760px]:hidden" href="https://account.Sagmetic.co/p">Client login</a>
           <a className="inline-flex min-h-10 items-center justify-center gap-3 border border-[var(--accent)] bg-[var(--accent)] px-[18px] text-[10px] font-semibold whitespace-nowrap text-white hover:bg-[var(--accent-hover)] max-[1050px]:min-h-9 max-[1050px]:px-[11px] max-[1050px]:text-[9px] max-[760px]:min-h-[34px]" href="/contact">Request a call</a>
         </div>
       </div>
