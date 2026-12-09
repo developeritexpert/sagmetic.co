@@ -1,10 +1,46 @@
 "use client";
 
 import Link from "next/link";
+import {
+  siAndroid,
+  siAnthropic,
+  siAngular,
+  siApple,
+  siDatabricks,
+  siDeepseek,
+  siDotnet,
+  siFlutter,
+  siGooglecloud,
+  siGooglegemini,
+  siJavascript,
+  siKubernetes,
+  siLaravel,
+  siMeta,
+  siMistralai,
+  siNextdotjs,
+  siNodedotjs,
+  siOpenjdk,
+  siPhp,
+  siPython,
+  siPytorch,
+  siQwen,
+  siReact,
+  siSnowflake,
+  siTensorflow,
+  siUnity,
+  siVuedotjs,
+  type SimpleIcon,
+} from "simple-icons";
 import { useEffect, useState, type ReactNode } from "react";
-import { aiMenuGroups, menuGroups, pageHref, servicesMenuGroups } from "@/lib/navigation/site-navigation";
+import {
+  aiMenuGroups,
+  menuGroups,
+  pageHref,
+  servicesMenuGroups,
+  technologyMenuColumns,
+} from "@/lib/navigation/site-navigation";
 
-type MenuName = keyof typeof menuGroups | "Services" | "AI Development";
+type MenuName = keyof typeof menuGroups | "Services" | "AI Development" | "Technologies";
 
 function MegaMenu({ name }: { name: keyof typeof menuGroups }) {
   return (
@@ -178,6 +214,115 @@ function AIMegaMenu() {
   );
 }
 
+const technologyIcons: Record<string, SimpleIcon> = {
+  "Anthropic Claude": siAnthropic,
+  "Google Gemini": siGooglegemini,
+  "Meta Llama": siMeta,
+  Mistral: siMistralai,
+  Qwen: siQwen,
+  DeepSeek: siDeepseek,
+  Python: siPython,
+  PyTorch: siPytorch,
+  "C# / .NET": siDotnet,
+  TensorFlow: siTensorflow,
+  Java: siOpenjdk,
+  "Node.js": siNodedotjs,
+  PHP: siPhp,
+  Laravel: siLaravel,
+  JavaScript: siJavascript,
+  React: siReact,
+  Angular: siAngular,
+  "Next.js": siNextdotjs,
+  "Vue.js": siVuedotjs,
+  iOS: siApple,
+  Android: siAndroid,
+  "React Native": siReact,
+  Flutter: siFlutter,
+  Unity: siUnity,
+  "Google Cloud": siGooglecloud,
+  Databricks: siDatabricks,
+  Snowflake: siSnowflake,
+  Kubernetes: siKubernetes,
+};
+
+function TechnologyMark({ label, mark }: { label: string; mark: string }) {
+  const icon = technologyIcons[label];
+
+  return (
+    <span
+      aria-hidden="true"
+      className={`grid h-[18px] w-[18px] shrink-0 place-items-center ${icon ? "" : "border border-[var(--border-light)] bg-[var(--surface-hover)] font-mono text-[7px] font-semibold text-[var(--text-primary)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] dark:text-[var(--text-light)]"}`}
+    >
+      {icon ? (
+        <svg aria-hidden="true" className="h-full w-full" viewBox="0 0 24 24" fill={`#${icon.hex}`}>
+          <path d={icon.path} />
+        </svg>
+      ) : (
+        mark
+      )}
+    </span>
+  );
+}
+
+function TechnologiesMenu() {
+  return (
+    <div
+      aria-label="Technologies menu"
+      className="fixed top-[60px] right-0 left-0 z-40 hidden max-h-[calc(100vh-60px)] overflow-y-auto border-b border-[var(--border-light)] bg-white/[.98] bg-[linear-gradient(to_right,var(--grid-line-strong)_1px,transparent_1px)] bg-[length:25%_100%] px-[max(6vw,calc((100vw-1160px)/2))] pt-6 pb-5 shadow-[0_16px_28px_var(--shadow-menu)] group-hover/nav:block group-focus-within/nav:block dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] dark:bg-none max-[760px]:top-[96px] max-[760px]:max-h-[calc(100vh-110px)] max-[760px]:px-[6vw] max-[760px]:py-6"
+      role="region"
+    >
+      <div className="mx-auto grid max-w-[1160px] grid-cols-4 gap-x-5 max-[900px]:grid-cols-3 max-[760px]:grid-cols-2 max-[760px]:gap-x-4 max-[760px]:gap-y-6">
+        {technologyMenuColumns.map((column, columnIndex) => (
+          <div
+            className={`min-w-0 ${columnIndex < technologyMenuColumns.length - 1 ? "border-r border-[var(--border-light)] pr-4 dark:border-[var(--border-dark)]" : ""}`}
+            key={column.sections[0].heading}
+          >
+            <div className="flex flex-col gap-5">
+              {column.sections.map((section) => (
+                <section key={section.heading}>
+                  <h2 className="mb-2 font-mono text-[9px] font-semibold tracking-[.15em] text-[var(--text-muted)] uppercase dark:text-[var(--text-muted-light)]">
+                    {section.heading}
+                  </h2>
+                  <div className={section.compact ? "grid grid-cols-2 gap-x-2 gap-y-2" : "flex flex-col gap-[9px]"}>
+                    {section.links.map((item) => (
+                      <a
+                        className="group/technology flex min-w-0 items-start gap-[7px] text-left"
+                        href={pageHref(item.label)}
+                        key={item.label}
+                      >
+                        <TechnologyMark label={item.label} mark={item.mark} />
+                        <span className="flex min-w-0 flex-col pt-px">
+                          <span className="text-[10px] leading-[1.2] font-semibold text-[var(--text-primary)] transition-colors group-hover/technology:text-[var(--accent)] dark:text-[var(--text-light)]">
+                            {item.label}
+                          </span>
+                          {item.description && (
+                            <span className="mt-0.5 text-[8px] leading-[1.3] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]">
+                              {item.description}
+                            </span>
+                          )}
+                        </span>
+                      </a>
+                    ))}
+                  </div>
+                </section>
+              ))}
+            </div>
+            {column.footer && (
+              <a
+                className="mt-4 flex items-center justify-between border-t border-[var(--border-light)] pt-3 font-mono text-[8px] font-semibold tracking-[.1em] text-[var(--text-muted)] uppercase transition-colors hover:text-[var(--accent)] dark:border-[var(--border-dark)] dark:text-[var(--text-muted-light)]"
+                href={pageHref(column.footer.path)}
+              >
+                {column.footer.label}
+                <ArrowIcon diagonal />
+              </a>
+            )}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 function MenuItem({ label }: { label: MenuName }) {
   return (
     <div className="group/nav relative flex h-full items-center">
@@ -188,6 +333,8 @@ function MenuItem({ label }: { label: MenuName }) {
         <ServicesMenu />
       ) : label === "AI Development" ? (
         <AIMegaMenu />
+      ) : label === "Technologies" ? (
+        <TechnologiesMenu />
       ) : (
         <MegaMenu name={label} />
       )}

@@ -69,11 +69,102 @@ export const aiMenuGroups = [
   },
 ] as const;
 
+type TechnologyMenuColumn = {
+  sections: {
+    heading: string;
+    compact?: boolean;
+    links: { label: string; mark: string; description?: string }[];
+  }[];
+  footer?: { label: string; path: string };
+};
+
+export const technologyMenuColumns: TechnologyMenuColumn[] = [
+  {
+    sections: [
+      {
+        heading: "AI platforms",
+        links: [
+          { label: "OpenAI", mark: "O", description: "Models and assistant integrations" },
+          { label: "Anthropic Claude", mark: "A", description: "Language models and agents" },
+          { label: "Google Gemini", mark: "G", description: "Multimodal model tooling" },
+          { label: "Meta Llama", mark: "M", description: "Open-weight language models" },
+          { label: "Mistral", mark: "Mi", description: "Models for private deployments" },
+          { label: "Qwen", mark: "Q", description: "Open models and tooling" },
+          { label: "DeepSeek", mark: "D", description: "Reasoning and coding models" },
+        ],
+      },
+    ],
+    footer: { label: "AI development", path: "AI Development" },
+  },
+  {
+    sections: [
+      {
+        heading: "Languages & frameworks",
+        compact: true,
+        links: [
+          { label: "Python", mark: "Py" },
+          { label: "PyTorch", mark: "Pt" },
+          { label: "C# / .NET", mark: "C#" },
+          { label: "TensorFlow", mark: "Tf" },
+          { label: "Java", mark: "Jv" },
+          { label: "Node.js", mark: "N" },
+          { label: "PHP", mark: "Ph" },
+          { label: "Laravel", mark: "La" },
+          { label: "JavaScript", mark: "JS" },
+          { label: "SQL", mark: "SQL" },
+        ],
+      },
+      {
+        heading: "Frontend",
+        compact: true,
+        links: [
+          { label: "React", mark: "R" },
+          { label: "Angular", mark: "A" },
+          { label: "Next.js", mark: "N" },
+          { label: "Vue.js", mark: "V" },
+        ],
+      },
+    ],
+    footer: { label: "AI frameworks", path: "AI Frameworks" },
+  },
+  {
+    sections: [
+      {
+        heading: "Mobile & game",
+        links: [
+          { label: "iOS", mark: "iOS", description: "Native Apple applications" },
+          { label: "Android", mark: "An", description: "Native Android applications" },
+          { label: "React Native", mark: "RN", description: "Shared iOS and Android apps" },
+          { label: "Flutter", mark: "Fl", description: "Cross-platform applications" },
+          { label: "Unity", mark: "U", description: "Interactive 3D and games" },
+        ],
+      },
+    ],
+    footer: { label: "Mobile development", path: "Mobile Development" },
+  },
+  {
+    sections: [
+      {
+        heading: "Cloud platforms",
+        links: [
+          { label: "AWS", mark: "A", description: "Amazon cloud infrastructure" },
+          { label: "Azure", mark: "Az", description: "Microsoft cloud services" },
+          { label: "Google Cloud", mark: "G", description: "GCP and data services" },
+        ],
+      },
+      {
+        heading: "Data & DevOps",
+        links: [
+          { label: "Databricks", mark: "Db", description: "Analytics and ML workloads" },
+          { label: "Snowflake", mark: "Sf", description: "Cloud data platform" },
+          { label: "Kubernetes", mark: "K8", description: "Container orchestration" },
+        ],
+      },
+    ],
+  },
+] as const;
+
 export const menuGroups = {
-  Technologies: [
-    { heading: "Languages & frameworks", links: ["Python", "C# / .NET", "Java", "Node.js", "PHP", "Laravel", "JavaScript", "SQL", "React", "Next.js", "Vue.js"] },
-    { heading: "Cloud & platforms", links: ["AWS", "Azure", "Google Cloud", "OpenAI", "Anthropic Claude", "Google Gemini", "Meta Llama", "Mistral"] },
-  ],
   Industries: [
     { heading: "Commercial", links: ["Financial Services", "eCommerce & Retail", "Marketing Agencies", "Real Estate", "Automotive"] },
     { heading: "Regulated", links: ["Healthcare & HIPAA", "Legal", "Government", "Education", "Banking"] },
@@ -149,6 +240,34 @@ const exactPaths: Record<string, string> = {
   "In-House vs. Outsourced": "/in-house-vs-outsourced",
   "MVP vs. Full Product": "/mvp-vs-full-product",
   "AI vs. Traditional Development": "/ai-vs-traditional-development",
+  OpenAI: "/ai/openai",
+  "Anthropic Claude": "/ai/anthropic",
+  "Google Gemini": "/ai/gemini",
+  "Meta Llama": "/ai/llama",
+  Mistral: "/ai/mistral",
+  Qwen: "/ai/qwen",
+  DeepSeek: "/ai/deepseek",
+  PyTorch: "/ai/pytorch",
+  "C# / .NET": "/c-sharp-dot-net",
+  TensorFlow: "/ai/tensorflow",
+  "Node.js": "/nodejs",
+  React: "/react",
+  Angular: "/angular",
+  "Next.js": "/next-js",
+  "Vue.js": "/vue-js",
+  "AI Frameworks": "/ai/frameworks",
+  iOS: "/ios",
+  Android: "/android",
+  "React Native": "/react-native",
+  Flutter: "/flutter",
+  Unity: "/unity",
+  "Mobile Development": "/mobile",
+  AWS: "/aws",
+  Azure: "/azure",
+  "Google Cloud": "/google-cloud",
+  Databricks: "/databricks",
+  Snowflake: "/snowflake",
+  Kubernetes: "/kubernetes",
 };
 
 export function pageHref(label: string) {
