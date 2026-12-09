@@ -80,9 +80,9 @@ export function SmokeCursor() {
           particle.y,
           radius,
         );
-        smoke.addColorStop(0, `rgba(220, 46, 39, ${opacity * 0.26})`);
-        smoke.addColorStop(0.42, `rgba(111, 73, 71, ${opacity * 0.18})`);
-        smoke.addColorStop(1, "rgba(111, 73, 71, 0)");
+        smoke.addColorStop(0, `rgba(73, 66, 201, ${opacity * 0.26})`);
+        smoke.addColorStop(0.42, `rgba(255, 255, 255, ${opacity * 0.14})`);
+        smoke.addColorStop(1, "rgba(255, 255, 255, 0)");
         context.fillStyle = smoke;
         context.beginPath();
         context.arc(particle.x, particle.y, radius, 0, Math.PI * 2);
