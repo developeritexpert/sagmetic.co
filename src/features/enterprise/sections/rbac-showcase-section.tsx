@@ -30,34 +30,42 @@ const showDontTell = {
 
 export function EnterpriseRbacShowcaseSection() {
   return (
-    <section className="border-t border-[var(--border-light)] bg-[var(--surface-hero)]/45 py-16 dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] max-[560px]:py-12">
+    <section className="border-t border-[var(--border-light)] bg-[var(--surface-hero)] py-20 dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] max-[560px]:py-12">
       <div className="mx-auto w-[min(1160px,calc(100%-48px))] max-[560px]:w-[calc(100%-32px)]">
-        <div className="max-w-[540px]">
-          <span className="font-mono text-[10px] font-semibold tracking-[.14em] text-blue-600 uppercase dark:text-blue-400">
-            {showDontTell.eyebrow}
-          </span>
+        <div className="max-w-[600px]">
+          <div className="inline-flex items-center gap-2 font-mono text-[10px] font-semibold tracking-[.14em] text-[var(--accent)] uppercase">
+            <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+            <span>{showDontTell.eyebrow}</span>
+          </div>
           <h2 className="mt-2.5 mb-0 font-sans text-[clamp(26px,3vw,34px)] font-semibold leading-[1.15] tracking-[-.035em] text-[var(--text-heading)] dark:text-[var(--text-light)]">
             {showDontTell.heading}
           </h2>
-          <p className="mt-3 mb-0 text-[13px] leading-[1.65] text-[var(--text-body)] dark:text-[var(--text-muted-light)]">
+          <p className="mt-3 mb-0 text-[13.5px] leading-[1.65] text-[var(--text-body)] dark:text-[var(--text-muted-light)]">
             {showDontTell.description}
           </p>
         </div>
 
-        <div className="mt-8 grid grid-cols-[1.2fr_0.8fr] gap-5 max-[900px]:grid-cols-1">
-          <div className="overflow-hidden rounded-[8px] border border-[#232b35] bg-[#141920] text-[#d6deeb]">
-            <div className="flex items-center justify-between border-b border-[#232b35] px-4 py-2.5 font-mono text-[10.5px] text-[#8b96a8]">
-              <span>{showDontTell.filename}</span>
-              <span>TypeScript</span>
+        <div className="mt-8 grid grid-cols-[1.25fr_0.75fr] gap-5 max-[900px]:grid-cols-1">
+          <div className="overflow-hidden rounded-xl border border-[#1e293b] bg-[#0f172a] text-[#d6deeb] shadow-sm">
+            <div className="flex items-center justify-between border-b border-[#1e293b] px-4 py-3 font-mono text-[10.5px] text-[#8b96a8]">
+              <div className="flex items-center gap-3">
+                <div className="flex items-center gap-1.5" aria-hidden="true">
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#ef4444]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#eab308]" />
+                  <span className="h-2.5 w-2.5 rounded-full bg-[#22c55e]" />
+                </div>
+                <span>{showDontTell.filename}</span>
+              </div>
+              <span className="text-[9.5px] tracking-[.1em] uppercase">TypeScript</span>
             </div>
-            <pre className="m-0 overflow-x-auto p-5 font-mono text-[11.5px] leading-[1.7]">
+            <pre className="m-0 overflow-x-auto p-5 font-mono text-[11.5px] leading-[1.75]">
               <code>{showDontTell.codeLines.join("\n")}</code>
             </pre>
           </div>
 
-          <div className="flex flex-col justify-between rounded-[8px] border border-[var(--border-light)] bg-white p-6 dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)]">
+          <div className="flex flex-col justify-between rounded-xl border border-[var(--border-light)] bg-white p-6 shadow-xs dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)]">
             <div>
-              <div className="font-mono text-[9.5px] font-semibold tracking-[.14em] text-blue-600 uppercase dark:text-blue-400">
+              <div className="font-mono text-[9.5px] font-semibold tracking-[.14em] text-[var(--text-muted)] uppercase dark:text-[var(--text-muted-light)]">
                 {showDontTell.resultLabel}
               </div>
               <div className="mt-4 divide-y divide-[var(--border-light)] dark:divide-[var(--border-dark)]">

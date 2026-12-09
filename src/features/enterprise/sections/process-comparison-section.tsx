@@ -73,29 +73,29 @@ const comparison = {
 export function EnterpriseProcessComparisonSection() {
   return (
     <>
-      <section className="border-t border-[var(--border-light)] bg-white py-16 dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] max-[560px]:py-12">
+      <section className="border-t border-[var(--border-light)] bg-white py-20 dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] max-[560px]:py-12">
         <div className="mx-auto w-[min(1160px,calc(100%-48px))] max-[560px]:w-[calc(100%-32px)]">
           <div className="max-w-[540px]">
             <h2 className="m-0 font-sans text-[clamp(26px,3vw,34px)] font-semibold leading-[1.15] tracking-[-.035em] text-[var(--text-heading)] dark:text-[var(--text-light)]">
               {process.heading}
             </h2>
-            <p className="mt-3 mb-0 text-[13px] leading-[1.65] text-[var(--text-body)] dark:text-[var(--text-muted-light)]">
+            <p className="mt-3 mb-0 text-[13.5px] leading-[1.65] text-[var(--text-body)] dark:text-[var(--text-muted-light)]">
               {process.description}
             </p>
           </div>
-          <div className="mt-10 grid grid-cols-5 gap-8 max-[960px]:grid-cols-2 max-[560px]:grid-cols-1">
+          <div className="mt-10 grid grid-cols-3 gap-5 max-[960px]:grid-cols-2 max-[560px]:grid-cols-1">
             {process.steps.map((step) => (
               <div
-                className="border-t-2 border-[var(--border-light)] pt-5 dark:border-[var(--border-dark)]"
+                className="rounded-xl border border-[var(--border-light)] bg-[var(--surface-hero)]/55 p-6 shadow-2xs transition hover:border-[var(--accent)]/45 dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)]"
                 key={step.number}
               >
-                <span className="font-mono text-[10.5px] font-semibold text-blue-600 dark:text-blue-400">
+                <span className="font-mono text-[10.5px] font-semibold text-[var(--accent)]">
                   {step.number}
                 </span>
-                <h3 className="mt-3 mb-0 font-sans text-[15px] font-semibold text-[var(--text-primary)] dark:text-[var(--text-light)]">
+                <h3 className="mt-2.5 mb-0 font-sans text-[15.5px] font-semibold text-[var(--text-primary)] dark:text-[var(--text-light)]">
                   {step.title}
                 </h3>
-                <p className="mt-2 mb-0 text-[12px] leading-[1.65] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]">
+                <p className="mt-2 mb-0 text-[12.5px] leading-[1.6] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]">
                   {step.description}
                 </p>
               </div>
@@ -110,14 +110,14 @@ export function EnterpriseProcessComparisonSection() {
             <h2 className="m-0 font-sans text-[clamp(26px,3vw,34px)] font-semibold leading-[1.15] tracking-[-.035em] text-[var(--text-heading)] dark:text-[var(--text-light)]">
               {comparison.heading}
             </h2>
-            <p className="mt-3 mb-0 text-[13px] leading-[1.65] text-[var(--text-body)] dark:text-[var(--text-muted-light)]">
+            <p className="mt-3 mb-0 text-[13.5px] leading-[1.65] text-[var(--text-body)] dark:text-[var(--text-muted-light)]">
               {comparison.description}
             </p>
           </div>
-          <div className="mt-8 overflow-x-auto rounded-[8px] border border-[var(--border-light)] dark:border-[var(--border-dark)]">
+          <div className="mt-8 overflow-x-auto rounded-xl border border-[var(--border-light)] shadow-2xs dark:border-[var(--border-dark)]">
             <table className="w-full min-w-[640px] border-collapse text-left">
               <thead>
-                <tr className="border-b border-[var(--border-light)] bg-[var(--surface-hero)]/65 font-mono text-[10px] font-semibold tracking-[.12em] text-[var(--text-muted)] uppercase dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] dark:text-[var(--text-muted-light)]">
+                <tr className="border-b border-[var(--border-light)] bg-[var(--surface-hero)] font-sans text-[11.5px] font-semibold text-[var(--text-heading)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] dark:text-[var(--text-light)]">
                   {comparison.headers.map((header) => (
                     <th className="px-5 py-3.5 font-semibold" key={header}>
                       {header}

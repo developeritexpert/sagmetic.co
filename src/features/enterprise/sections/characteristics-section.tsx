@@ -42,8 +42,8 @@ export function EnterpriseCharacteristicsSection() {
           </div>
         </div>
 
-        <div className="rounded-[8px] border border-[var(--border-light)] bg-[var(--surface-hero)]/65 p-7 dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)]">
-          <span className="font-mono text-[9.5px] font-semibold tracking-[.14em] text-blue-600 uppercase dark:text-blue-400">
+        <div className="rounded-xl border border-[var(--border-light)] bg-[var(--surface-hero)] p-7 shadow-xs dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)]">
+          <span className="font-mono text-[9.5px] font-semibold tracking-[.14em] text-[var(--accent)] uppercase">
             {characteristics.cardEyebrow}
           </span>
           <h3 className="mt-2 mb-0 font-sans text-[18px] font-semibold tracking-[-.02em] text-[var(--text-heading)] dark:text-[var(--text-light)]">

@@ -1,7 +1,7 @@
 import { pageHref } from "@/lib/navigation/site-navigation";
 
 const footerGroups = [
-  { title: "Services · Build", links: ["Custom Software Development", "Web Application Development", "Mobile App Development", "App Development", "SaaS Product Development", "MVP Development", "Enterprise Software"] },
+  { title: "Services · Build", links: ["Custom Software Development", "Web Application Development", "Mobile App Development", "SaaS Product Development", "MVP Development", "Enterprise Software"] },
   { title: "Services · Connect & operate", links: ["API Development & Integration", "Cloud & DevOps Engineering", "QA & Software Testing", "Legacy Modernization", "Cybersecurity Engineering", "Data Engineering"] },
   { title: "Services · Design & teams", links: ["UI/UX Design", "Prototyping & Discovery", "Staff Augmentation", "Dedicated Dev Teams", "White-Label Development", "Technology Architecture", "Project Management"] },
   { title: "AI development · AI software", links: ["AI Application Development", "AI Agent Development", "AI SaaS Development", "Workflow Automation", "Custom LLM Apps"] },

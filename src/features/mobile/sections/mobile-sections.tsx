@@ -12,10 +12,6 @@ const MobileCostSectionDeferred = dynamic<{ onLoaded: () => void }>(
   () => import("./cost-section").then(({ MobileCostSection }) => withSectionLoaded(MobileCostSection)),
   { ssr: false },
 );
-const MobileOfflineSyncSectionDeferred = dynamic<{ onLoaded: () => void }>(
-  () => import("./offline-sync-section").then(({ MobileOfflineSyncSection }) => withSectionLoaded(MobileOfflineSyncSection)),
-  { ssr: false },
-);
 const MobileStoreReviewSectionDeferred = dynamic<{ onLoaded: () => void }>(
   () => import("./store-review-section").then(({ MobileStoreReviewSection }) => withSectionLoaded(MobileStoreReviewSection)),
   { ssr: false },
@@ -39,7 +35,6 @@ export function MobileSections() {
       <MobileHeroStatsSection />
       <ViewportDeferredSection Section={MobileFrameworkDecisionSectionDeferred} estimatedHeight={{ wide: 888, narrow: 1809 }} />
       <ViewportDeferredSection Section={MobileCostSectionDeferred} estimatedHeight={{ wide: 754, narrow: 965 }} />
-      <ViewportDeferredSection Section={MobileOfflineSyncSectionDeferred} estimatedHeight={{ wide: 726, narrow: 1173 }} />
       <ViewportDeferredSection Section={MobileStoreReviewSectionDeferred} estimatedHeight={{ wide: 872, narrow: 1457 }} />
       <ViewportDeferredSection Section={MobilePostLaunchSectionDeferred} estimatedHeight={{ wide: 535, narrow: 971 }} />
       <ViewportDeferredSection Section={MobileTimelineRelatedSectionDeferred} estimatedHeight={{ wide: 962, narrow: 1541 }} />

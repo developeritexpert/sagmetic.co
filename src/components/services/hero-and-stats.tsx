@@ -1,35 +1,36 @@
 import Image from "next/image";
 import Link from "next/link";
+import { StatCounter } from "@/components/stat-counter";
 import { ViewportAnimation } from "@/components/viewport-animation";
 import type { ServicePageData } from "./service-page.types";
 
 export const defaultHeroTechVisual: ServicePageData["hero"]["visual"] = {
   type: "tech-grid",
   tiles: [
-    { label: "React", short: "⚛", accent: "#38bdf8" },
-    { label: "Next.js", short: "N", accent: "#111827" },
-    { label: "C#", short: "C#", accent: "#6d28d9" },
-    { label: "AWS", short: "AWS", accent: "#f59e0b" },
-    { label: "Android", short: "AND", accent: "#10b981" },
-    { label: "GraphQL", short: "GQL", accent: "#ec4899" },
-    { label: "TypeScript", short: "TS", accent: "#2563eb" },
-    { label: "Docker", short: "DOC", accent: "#0ea5e9" },
-    { label: "Kubernetes", short: "K8S", accent: "#3b82f6" },
-    { label: "PostgreSQL", short: "SQL", accent: "#1d4ed8" },
-    { label: "SAP", short: "SAP", accent: "#0284c7" },
-    { label: "Google Cloud", short: "GCP", accent: "#ef4444" },
-    { label: "Python", short: "PY", accent: "#eab308" },
-    { label: "Node.js", short: "JS", accent: "#16a34a" },
-    { label: "Terraform", short: "TF", accent: "#7c3aed" },
-    { label: "Go", short: "GO", accent: "#06b6d4" },
-    { label: "Azure", short: "AZ", accent: "#2563eb" },
-    { label: "OpenAI", short: "AI", accent: "#111827" },
-    { label: "C#", short: "C#", accent: "#6d28d9" },
-    { label: "AWS", short: "AWS", accent: "#f59e0b" },
-    { label: "Android", short: "AND", accent: "#10b981" },
-    { label: "Docker", short: "DOC", accent: "#0ea5e9" },
-    { label: "SAP", short: "SAP", accent: "#0284c7" },
-    { label: "Python", short: "PY", accent: "#eab308" },
+    { label: "React", short: "⚛", iconSrc: "/icons-svg/react.svg" },
+    { label: "Next.js", short: "N", iconSrc: "/icons-svg/nextjs.svg" },
+    { label: "C#", short: "C#", iconSrc: "/icons-svg/csharp.svg" },
+    { label: "AWS", short: "AWS", iconSrc: "/icons-svg/aws.svg" },
+    { label: "Android", short: "AND", iconSrc: "/icons-svg/android.svg" },
+    { label: "GraphQL", short: "GQL", iconSrc: "/icons-svg/graphql.svg" },
+    { label: "TypeScript", short: "TS", iconSrc: "/icons-svg/typescript.svg" },
+    { label: "Docker", short: "DOC", iconSrc: "/icons-svg/docker.svg" },
+    { label: "Kubernetes", short: "K8S", iconSrc: "/icons-svg/kubernetes.svg" },
+    { label: "PostgreSQL", short: "SQL", iconSrc: "/icons-svg/postgresql.svg" },
+    { label: "MongoDB", short: "MDB", iconSrc: "/icons-svg/mongodb-icon-light.svg" },
+    { label: "Google Cloud", short: "GCP", iconSrc: "/icons-svg/google-cloud.svg" },
+    { label: "Python", short: "PY", iconSrc: "/icons-svg/python.svg" },
+    { label: "Node.js", short: "JS", iconSrc: "/icons-svg/nodejs.svg" },
+    { label: "Terraform", short: "TF", iconSrc: "/icons-svg/terraform.svg" },
+    { label: "Go", short: "GO", iconSrc: "/icons-svg/golang.svg" },
+    { label: "Azure", short: "AZ", iconSrc: "/icons-svg/azure.svg" },
+    { label: "OpenAI", short: "AI", iconSrc: "/icons-svg/openai.svg" },
+    { label: "PHP", short: "PHP", iconSrc: "/icons-svg/php.svg" },
+    { label: "Figma", short: "FIG", iconSrc: "/icons-svg/figma.svg" },
+    { label: "Shopify", short: "SHP", iconSrc: "/icons-svg/shopify.svg" },
+    { label: "WordPress", short: "WP", iconSrc: "/icons-svg/wordpress.svg" },
+    { label: "n8n", short: "n8n", iconSrc: "/icons-svg/n8n.svg" },
+    { label: "GitHub Actions", short: "GHA", iconSrc: "/icons-svg/githubactions.svg" },
   ],
 };
 
@@ -38,7 +39,7 @@ export function ServiceHeroSection({ hero }: { hero: ServicePageData["hero"] }) 
 
   return (
     <section className="relative overflow-hidden border-b border-[var(--border-light)] bg-white bg-[linear-gradient(to_right,var(--grid-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--grid-line)_1px,transparent_1px)] bg-[length:64px_64px] dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)]">
-      <div className="mx-auto grid w-[min(1160px,calc(100%-48px))] grid-cols-[1.15fr_.85fr] items-center gap-10 py-14 max-[960px]:grid-cols-1 max-[960px]:py-10 max-[560px]:w-[calc(100%-32px)]">
+      <div className="mx-auto grid w-[min(1160px,calc(100%-48px))] grid-cols-[1.05fr_.95fr] items-center gap-8 py-14 max-[960px]:grid-cols-1 max-[960px]:py-10 max-[560px]:w-[calc(100%-32px)]">
         <div className="min-w-0">
           <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-light)] bg-white px-3 py-1 font-mono text-[10px] font-medium tracking-[.04em] text-[var(--text-muted)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] dark:text-[var(--text-muted-light)]">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
@@ -90,46 +91,62 @@ export function ServiceHeroSection({ hero }: { hero: ServicePageData["hero"] }) 
           </ul>
         </div>
 
-        <div className="relative flex justify-end overflow-hidden max-[960px]:hidden">
+        <div className="relative min-w-0 flex items-center justify-start overflow-visible max-[960px]:hidden">
           {techTiles ? (
-            <ViewportAnimation
-              className="group/marquee relative w-full max-w-[480px] space-y-2.5 overflow-hidden py-1 [mask-image:linear-gradient(to_right,transparent_0%,black_26%,black_94%,transparent_100%)]"
-              aria-hidden="true"
-            >
-              {[0, 1, 2, 3].map((rowIndex) => {
-                const rowSize = Math.ceil(techTiles.length / 4);
-                const rowTiles = techTiles.slice(rowIndex * rowSize, (rowIndex + 1) * rowSize);
-                const isReverse = rowIndex % 2 === 1;
-                const loopedTiles = [...rowTiles, ...rowTiles];
+            <div className="relative w-[calc(100%+max(24px,calc((100vw-1160px)/2)))] max-w-none">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-y-4 left-12 right-0 rounded-full bg-[radial-gradient(ellipse_65%_55%_at_55%_50%,rgba(212,109,123,0.09),transparent_75%)] blur-2xl"
+              />
+              <ViewportAnimation
+                className="group/marquee relative w-full space-y-3 overflow-hidden py-2 [mask-image:linear-gradient(to_right,transparent_0%,black_18%,black_90%,transparent_100%)]"
+                aria-hidden="true"
+              >
+                {[0, 1, 2, 3].map((rowIndex) => {
+                  const rowSize = Math.ceil(techTiles.length / 4);
+                  const rowTiles = techTiles.slice(rowIndex * rowSize, (rowIndex + 1) * rowSize);
+                  const isReverse = rowIndex % 2 === 1;
+                  const loopedTiles = [...rowTiles, ...rowTiles, ...rowTiles];
 
-                return (
-                  <div
-                    className={`flex w-max gap-2.5 will-change-transform group-hover/marquee:[animation-play-state:paused] ${
-                      isReverse ? "animate-hero-marquee-right" : "animate-hero-marquee-left"
-                    }`}
-                    key={rowIndex}
-                  >
-                    {loopedTiles.map((tile, index) => (
-                      <div
-                        className="grid h-[64px] w-[64px] shrink-0 place-items-center rounded-[10px] border border-[var(--border-light)] bg-white/90 shadow-[0_2px_8px_rgba(15,23,42,.04)] transition-transform duration-200 hover:-translate-y-0.5 hover:border-[var(--accent-soft)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)]/90"
-                        key={`${tile.label}-${rowIndex}-${index}`}
-                        title={tile.label}
-                      >
-                        <span
-                          className="grid h-7 w-7 place-items-center rounded-[6px] font-mono text-[10px] font-bold tracking-tight"
-                          style={{
-                            color: tile.accent ?? "var(--text-primary)",
-                            backgroundColor: "color-mix(in srgb, currentColor 10%, transparent)",
-                          }}
+                  return (
+                    <div
+                      className={`flex w-max gap-3 will-change-transform group-hover/marquee:[animation-play-state:paused] ${
+                        isReverse ? "animate-hero-marquee-right pl-8" : "animate-hero-marquee-left"
+                      }`}
+                      key={rowIndex}
+                    >
+                      {loopedTiles.map((tile, index) => (
+                        <div
+                          className="group/tile relative grid h-[72px] w-[72px] shrink-0 place-items-center rounded-[12px] border border-[var(--border-light)] bg-white/95 shadow-[0_4px_14px_rgba(17,23,25,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[var(--accent)]/60 hover:shadow-[0_8px_20px_rgba(212,109,123,0.12)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)]/95"
+                          key={`${tile.label}-${rowIndex}-${index}`}
+                          title={tile.label}
                         >
-                          {tile.short}
-                        </span>
-                      </div>
-                    ))}
-                  </div>
-                );
-              })}
-            </ViewportAnimation>
+                          {tile.iconSrc ? (
+                            <Image
+                              src={tile.iconSrc}
+                              alt={tile.label}
+                              width={30}
+                              height={30}
+                              className="h-[30px] w-[30px] object-contain transition-transform duration-200 group-hover/tile:scale-110"
+                            />
+                          ) : (
+                            <span
+                              className="grid h-8 w-8 place-items-center rounded-[7px] font-mono text-[10px] font-bold tracking-tight"
+                              style={{
+                                color: tile.accent ?? "var(--text-primary)",
+                                backgroundColor: "color-mix(in srgb, currentColor 10%, transparent)",
+                              }}
+                            >
+                              {tile.short}
+                            </span>
+                          )}
+                        </div>
+                      ))}
+                    </div>
+                  );
+                })}
+              </ViewportAnimation>
+            </div>
           ) : hero.visual.type === "image" ? (
             <div className="relative h-[320px] w-full overflow-hidden rounded-[8px] border border-[var(--border-light)] dark:border-[var(--border-dark)]">
               <Image
@@ -146,23 +163,68 @@ export function ServiceHeroSection({ hero }: { hero: ServicePageData["hero"] }) 
   );
 }
 
+function parseStatValue(value: string) {
+  const match = value.trim().match(/^([^\d]*)(\d+)([^\d]*)$/);
+  if (!match) return null;
+  const target = Number.parseInt(match[2], 10);
+  if (Number.isNaN(target)) return null;
+  return {
+    prefix: match[1],
+    target,
+    suffix: match[3],
+  };
+}
+
 export function ServiceStatsBar({ stats }: { stats: ServicePageData["stats"] }) {
   return (
-    <section className="border-b border-[var(--border-light)] bg-white py-10 dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)]">
-      <div className="mx-auto grid w-[min(1160px,calc(100%-48px))] grid-cols-4 gap-8 max-[850px]:grid-cols-2 max-[560px]:w-[calc(100%-32px)] max-[560px]:gap-6">
-        {stats.map((stat) => (
-          <div key={stat.label}>
-            <strong className="block font-sans text-[32px] font-semibold leading-none tracking-[-.04em] text-[var(--text-hero)] dark:text-[var(--text-light)]">
-              {stat.value}
-            </strong>
-            <div className="mt-2.5 font-mono text-[9.5px] font-semibold tracking-[.12em] text-[var(--accent)] uppercase">
-              {stat.label}
+    <section className="border-b border-[var(--border-light)] bg-[var(--surface-hero)]/45 dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)]">
+      <div className="mx-auto grid w-[min(1160px,calc(100%-48px))] grid-cols-4 divide-x divide-[var(--border-light)] dark:divide-[var(--border-dark)] max-[850px]:grid-cols-2 max-[850px]:divide-x-0 max-[850px]:divide-y max-[560px]:w-[calc(100%-32px)]">
+        {stats.map((stat, index) => {
+          const parsed = parseStatValue(stat.value);
+          return (
+            <div
+              key={stat.label}
+              className="group relative px-7 py-9 transition-colors hover:bg-white/75 dark:hover:bg-[var(--surface-raised-dark)]/60 first:pl-0 last:pr-0 max-[850px]:px-0 max-[850px]:py-6"
+            >
+              <div
+                aria-hidden="true"
+                className="absolute inset-x-0 top-0 h-[2px] scale-x-0 bg-[var(--accent)] transition-transform duration-300 origin-left group-hover:scale-x-100"
+              />
+
+              <div className="flex items-center justify-between gap-2">
+                <span className="font-mono text-[9.5px] font-semibold tracking-[.14em] text-[var(--text-muted)]/70 dark:text-[var(--text-muted-light)]/60">
+                  0{index + 1}
+                </span>
+                <span
+                  aria-hidden="true"
+                  className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]/40 transition-colors group-hover:bg-[var(--accent)]"
+                />
+              </div>
+
+              {parsed ? (
+                <StatCounter
+                  target={parsed.target}
+                  duration={950}
+                  prefix={parsed.prefix}
+                  suffix={parsed.suffix}
+                  finalValue={stat.value}
+                  className="mt-4 block whitespace-nowrap font-sans text-[clamp(34px,3.6vw,46px)] font-semibold leading-none tracking-[-.045em] text-[var(--text-hero)] dark:text-[var(--text-light)]"
+                />
+              ) : (
+                <strong className="mt-4 block whitespace-nowrap font-sans text-[clamp(30px,3.2vw,40px)] font-semibold leading-none tracking-[-.04em] text-[var(--text-hero)] dark:text-[var(--text-light)]">
+                  {stat.value}
+                </strong>
+              )}
+
+              <div className="mt-3 font-mono text-[9.5px] font-semibold tracking-[.12em] text-[var(--accent)] uppercase">
+                {stat.label}
+              </div>
+              <p className="mt-1 mb-0 text-[11.5px] leading-[1.5] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]">
+                {stat.note}
+              </p>
             </div>
-            <p className="mt-1 mb-0 text-[11.5px] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]">
-              {stat.note}
-            </p>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

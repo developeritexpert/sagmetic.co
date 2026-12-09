@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import type { ComponentType } from "react";
-import { AppsSections } from "@/features/apps/sections/apps-sections";
 import { EnterprisePageSections } from "@/features/enterprise/sections/enterprise-sections";
 import { MobileSections } from "@/features/mobile/sections/mobile-sections";
 import { MvpSections } from "@/features/mvp/sections/mvp-sections";
@@ -36,14 +35,6 @@ export const serviceSubPagesBySlug: Record<string, ServiceSubPageEntry> = {
         "MVP development that ships something real in 6–10 weeks: fixed scope, production infrastructure, and full code ownership from commit one.",
     },
     Component: MvpSections,
-  },
-  apps: {
-    metadata: {
-      title: "Custom App Development Services | Sagmetic",
-      description:
-        "Custom app development services built around how the work actually happens: customer-facing web apps, internal tools, portals, and line-of-business systems.",
-    },
-    Component: AppsSections,
   },
   saas: {
     metadata: {

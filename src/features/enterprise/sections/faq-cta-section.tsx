@@ -1,5 +1,5 @@
+import Link from "next/link";
 import { FaqAccordionSection } from "@/components/services/faq-accordion";
-import { BottomCtaSection } from "@/components/services/process-and-faq";
 import type { ServicePageData } from "@/components/services/service-page.types";
 
 const faq: ServicePageData["faq"] = {
@@ -60,7 +60,42 @@ export function EnterpriseFaqCtaSection() {
   return (
     <>
       <FaqAccordionSection faq={faq} />
-      <BottomCtaSection bottomCta={bottomCta} />
+      <section className="border-t border-[var(--border-light)] bg-white py-16 dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] max-[560px]:py-12">
+        <div className="mx-auto w-[min(1160px,calc(100%-48px))] max-[560px]:w-[calc(100%-32px)]">
+          <div
+            className="rounded-2xl border border-[var(--border-light)] px-10 py-16 dark:border-[var(--border-dark)] max-[560px]:px-6 max-[560px]:py-12"
+            style={{
+              background:
+                "radial-gradient(ellipse 65% 85% at 15% 20%, color-mix(in srgb, var(--accent) 10%, transparent), transparent 65%), linear-gradient(135deg, var(--surface-hero) 0%, #ffffff 100%)",
+            }}
+          >
+            <div className="mx-auto max-w-[540px]">
+              <h2 className="m-0 font-sans text-[clamp(26px,3.2vw,36px)] font-semibold leading-[1.12] tracking-[-.035em] text-[var(--text-heading)] dark:text-[var(--text-light)]">
+                {bottomCta.heading}
+              </h2>
+              <p className="mt-3.5 mb-0 text-[13.5px] leading-[1.65] text-[var(--text-body)] dark:text-[var(--text-muted-light)]">
+                {bottomCta.description}
+              </p>
+              <div className="mt-7 flex flex-wrap items-center gap-3">
+                <Link
+                  href={bottomCta.primaryCta.href}
+                  className="inline-flex min-h-10 items-center rounded-[6px] bg-[var(--accent)] px-5 text-[12.5px] font-semibold text-white shadow-xs transition hover:bg-[var(--accent-hover)]"
+                >
+                  {bottomCta.primaryCta.label}
+                </Link>
+                {bottomCta.secondaryCta ? (
+                  <Link
+                    href={bottomCta.secondaryCta.href}
+                    className="inline-flex min-h-10 items-center rounded-[6px] border border-[var(--border-light)] bg-white px-5 text-[12.5px] font-semibold text-[var(--text-primary)] transition hover:bg-[var(--surface-hover)]"
+                  >
+                    {bottomCta.secondaryCta.label}
+                  </Link>
+                ) : null}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
     </>
   );
 }
