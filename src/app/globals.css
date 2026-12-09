@@ -178,6 +178,25 @@
   animation: hero-typewriter-cursor 0.72s steps(1, end) infinite;
 }
 
+.typewriter-scope {
+  display: contents;
+}
+
+.is-typewriting {
+  position: relative;
+}
+
+.is-typewriting::after {
+  display: inline-block;
+  width: 1px;
+  height: 0.82em;
+  margin-left: 3px;
+  vertical-align: -0.06em;
+  background: var(--accent);
+  content: "";
+  animation: hero-typewriter-cursor 0.72s steps(1, end) infinite;
+}
+
 @keyframes hero-typewriter-cursor {
   0%,
   48% {
