@@ -1,13 +1,7 @@
 import type { Metadata } from "next";
 import { SiteFooter } from "@/components/site/site-footer";
 import { SiteHeader } from "@/components/site/site-header";
-import { ServicesCatalogueSection } from "@/features/services/sections/services-catalogue-section";
-import { ServicesCoverageSection } from "@/features/services/sections/services-coverage-section";
-import { ServicesEngagementsPricingSection } from "@/features/services/sections/services-engagements-pricing-section";
-import { ServicesEvaluationSection } from "@/features/services/sections/services-evaluation-section";
-import { ServicesFaqCtaSection } from "@/features/services/sections/services-faq-cta-section";
-import { ServicesHeroStatsSection } from "@/features/services/sections/services-hero-stats-section";
-import { ServicesTimelineStandardsSection } from "@/features/services/sections/services-timeline-standards-section";
+import { DeferredServicesSections } from "@/features/services/sections/deferred-services-sections";
 
 export const metadata: Metadata = {
   title: "Software Development Services | DEV.co",
@@ -20,13 +14,7 @@ export default function ServicesPage() {
     <>
       <SiteHeader />
       <main className="bg-white dark:bg-[var(--surface-dark)]">
-        <ServicesHeroStatsSection />
-        <ServicesCoverageSection />
-        <ServicesCatalogueSection />
-        <ServicesEngagementsPricingSection />
-        <ServicesEvaluationSection />
-        <ServicesTimelineStandardsSection />
-        <ServicesFaqCtaSection />
+        <DeferredServicesSections />
       </main>
       <SiteFooter />
     </>

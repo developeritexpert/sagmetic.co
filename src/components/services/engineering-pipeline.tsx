@@ -1,4 +1,5 @@
 import type { PipelineStep } from "./service-page.types";
+import { ViewportAnimation } from "@/components/viewport-animation";
 
 type StepTone = NonNullable<PipelineStep["tone"]>;
 
@@ -59,7 +60,7 @@ function PipelineConnector({ index, tone }: { index: number; tone: StepTone }) {
 
 export function EngineeringPipeline({ steps }: { steps: PipelineStep[] }) {
   return (
-    <div className="mt-9 flex flex-wrap items-center gap-y-3">
+    <ViewportAnimation className="mt-9 flex flex-wrap items-center gap-y-3">
       {steps.map((step, index) => {
         const tone: StepTone = step.tone ?? "default";
         const boxClass = step.highlighted
@@ -81,6 +82,6 @@ export function EngineeringPipeline({ steps }: { steps: PipelineStep[] }) {
           </div>
         );
       })}
-    </div>
+    </ViewportAnimation>
   );
 }

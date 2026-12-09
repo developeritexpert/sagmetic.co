@@ -1,5 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
+import { ViewportAnimation } from "@/components/viewport-animation";
 import type { ServicePageData } from "./service-page.types";
 
 export const defaultHeroTechVisual: ServicePageData["hero"]["visual"] = {
@@ -91,7 +92,7 @@ export function ServiceHeroSection({ hero }: { hero: ServicePageData["hero"] }) 
 
         <div className="relative flex justify-end overflow-hidden max-[960px]:hidden">
           {techTiles ? (
-            <div
+            <ViewportAnimation
               className="group/marquee relative w-full max-w-[480px] space-y-2.5 overflow-hidden py-1 [mask-image:linear-gradient(to_right,transparent_0%,black_26%,black_94%,transparent_100%)]"
               aria-hidden="true"
             >
@@ -128,7 +129,7 @@ export function ServiceHeroSection({ hero }: { hero: ServicePageData["hero"] }) 
                   </div>
                 );
               })}
-            </div>
+            </ViewportAnimation>
           ) : hero.visual.type === "image" ? (
             <div className="relative h-[320px] w-full overflow-hidden rounded-[8px] border border-[var(--border-light)] dark:border-[var(--border-dark)]">
               <Image

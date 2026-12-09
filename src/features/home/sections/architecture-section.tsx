@@ -25,7 +25,7 @@ export function ArchitectureSection() {
           observer.disconnect();
         }
       },
-      { threshold: 0.2 },
+      { rootMargin: "0px 0px 200px 0px", threshold: 0.2 },
     );
 
     observer.observe(figure);
@@ -34,7 +34,6 @@ export function ArchitectureSection() {
 
   return (
     <section
-      id="architecture"
       className="mx-auto mt-[150px] w-[calc(100%-48px)] max-w-[1160px] border-t border-[var(--tone-171b1d)] pb-[clamp(80px,11vw,160px)] dark:border-[var(--border-dark)] max-[560px]:mt-20 max-[560px]:w-[calc(100%-32px)]"
     >
       <div className="grid grid-cols-12 pt-[14px] max-[760px]:block">

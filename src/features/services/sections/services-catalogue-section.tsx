@@ -220,7 +220,6 @@ export function ServicesCatalogueSection() {
 
   return (
     <section
-      id="catalogue"
       className="border-t border-[var(--border-light)] bg-[var(--surface-hero)]/45 py-20 dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] max-[560px]:py-12"
     >
       <div className="mx-auto w-[min(1160px,calc(100%-48px))] max-[560px]:w-[calc(100%-32px)]">

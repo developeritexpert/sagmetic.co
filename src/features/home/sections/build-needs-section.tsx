@@ -1,4 +1,5 @@
 import Image from "next/image";
+import { ViewportAnimation } from "@/components/viewport-animation";
 
 const projectOptions = [
   { number: "01", title: "Build a new software product", description: "Turn your idea, requirements, or prototype into a working software application.", action: "Scope My Build", href: "/contact?offer=project" },
@@ -50,7 +51,7 @@ export function BuildNeedsSection() {
 
         <div className="mt-[17px] border-y border-[var(--tone-171b1d)] dark:border-[var(--border-dark)]">
           <div className="px-[11px] pt-[10px] pb-2 font-mono text-[8px] font-medium tracking-[.12em] text-[var(--text-muted)] uppercase dark:text-[var(--text-muted-light)]">Software delivered for</div>
-          <div className="clients-marquee overflow-hidden border-t border-[var(--border-light)] dark:border-[var(--border-dark)]">
+          <ViewportAnimation className="clients-marquee overflow-hidden border-t border-[var(--border-light)] dark:border-[var(--border-dark)]">
             <div className="clients-marquee-track flex w-max">
               {[false, true].map((isDuplicate) => (
                 <ul
@@ -67,7 +68,7 @@ export function BuildNeedsSection() {
                 </ul>
               ))}
             </div>
-          </div>
+          </ViewportAnimation>
         </div>
 
         <div className="grid grid-cols-5 border-b border-[var(--tone-171b1d)] py-[25px] pt-[50px] pb-[35px] max-[850px]:grid-cols-3 max-[850px]:gap-y-[23px] max-[560px]:grid-cols-2 max-[560px]:gap-y-[21px] dark:border-[var(--border-dark)]">
