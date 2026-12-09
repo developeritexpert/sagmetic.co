@@ -27,7 +27,7 @@ export function HeroIntroSection() {
         </div>
 
         <h1 id="hero-title" className="-ml-[3.6px] mt-[34px] mb-7 w-[calc(100%+4px)] text-[clamp(54px,6.68vw,90.156px)] font-semibold leading-[.92] tracking-[-.05em] text-[var(--text-hero)] max-[760px]:mt-[39px] max-[760px]:mb-[21px] max-[760px]:text-[clamp(45px,10.5vw,70px)] max-[760px]:leading-none max-[760px]:tracking-[-.065em] dark:text-[var(--text-light-hero)]">
-          Your Software Development Company <span className="text-[var(--accent)]">for AI</span>
+          Your Software Development Company <span className="hero-burn-text">for AI</span>
         </h1>
 
         <div className="h-px bg-[var(--line-hero)] dark:bg-white/35" />
