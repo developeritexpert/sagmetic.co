@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { ChatbotWidget } from "@/components/contact/chatbot-widget";
+import { CookieConsent } from "@/components/site/cookie-consent";
 import { SmokeCursor } from "@/components/site/smoke-cursor";
 import { TypewriterScope } from "@/components/typewriter-scope";
 import "./globals.css";
@@ -39,6 +40,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
       <body className="m-0 bg-white font-sans antialiased dark:bg-[var(--surface-dark)]">
         {children}
         <ChatbotWidget />
+        <CookieConsent />
         <SmokeCursor />
       </body>
     </html>

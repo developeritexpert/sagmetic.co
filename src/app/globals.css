@@ -2,12 +2,12 @@
 
 :root {
   /* Edit these tokens to change the site palette. */
- --accent: #DC2E27;
---accent-deep: #B9231E;
---accent-hover: #B9231E;
---accent-strong: #8F1D18;
---accent-number: #E02E27;
---accent-soft: #FCE9E8;
+  --accent: #DC2E27;
+  --accent-deep: #B9231E;
+  --accent-hover: #B9231E;
+  --accent-strong: #8F1D18;
+  --accent-number: #E02E27;
+  --accent-soft: #FCE9E8;
   --surface-dark: #111719;
   --surface-logo: #101214;
   --surface-raised-dark: #1a2225;
@@ -37,13 +37,13 @@
   --tone-4942c9: #4942c9;
   --tone-aaa6ff: #aaa6ff;
   --tone-f5f5f5: #f5f5f5;
-  --grid-line: rgba(24,30,32,.045);
-  --grid-line-strong: rgba(24,30,32,.055);
-  --shadow-accent: rgba(49,74,230,.08);
-  --shadow-menu: rgba(21,25,27,.07);
-  --line-hero: rgba(15,20,21,.76);
+  --grid-line: rgba(24, 30, 32, .045);
+  --grid-line-strong: rgba(24, 30, 32, .055);
+  --shadow-accent: rgba(49, 74, 230, .08);
+  --shadow-menu: rgba(21, 25, 27, .07);
+  --line-hero: rgba(15, 20, 21, .76);
   --grid-line-hero: rgba(255, 255, 255, 0.719);
-  --line-hero-soft: rgba(28,34,37,.34);
+  --line-hero-soft: rgba(28, 34, 37, .34);
 }
 
 .smoke-cursor-canvas {
@@ -56,6 +56,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+
   html.custom-cursor-active,
   html.custom-cursor-active * {
     cursor: none !important;
@@ -73,6 +74,7 @@
   0% {
     transform: translateX(0);
   }
+
   100% {
     transform: translateX(-50%);
   }
@@ -82,6 +84,7 @@
   0% {
     transform: translateX(-50%);
   }
+
   100% {
     transform: translateX(0);
   }
@@ -92,13 +95,16 @@
     transform: translateX(-2px);
     opacity: 0;
   }
+
   12% {
     opacity: 1;
   }
+
   32% {
     transform: translateX(12px);
     opacity: 1;
   }
+
   42%,
   100% {
     transform: translateX(14px);
@@ -122,16 +128,14 @@
   position: relative;
   display: inline-block;
   color: transparent;
-  background-image: linear-gradient(
-    110deg,
-    #8f1d18 0%,
-    #dc2e27 28%,
-    #ff9a32 48%,
-    #fff1a1 54%,
-    #ff7a1a 64%,
-    #dc2e27 82%,
-    #8f1d18 100%
-  );
+  background-image: linear-gradient(110deg,
+      #8f1d18 0%,
+      #dc2e27 28%,
+      #ff9a32 48%,
+      #fff1a1 54%,
+      #ff7a1a 64%,
+      #dc2e27 82%,
+      #8f1d18 100%);
   background-size: 220% 100%;
   background-position: 100% 50%;
   background-clip: text;
@@ -144,16 +148,19 @@
 }
 
 @keyframes hero-burn-shimmer {
+
   0%,
   100% {
     background-position: 100% 50%;
   }
+
   50% {
     background-position: 0% 50%;
   }
 }
 
 @keyframes hero-burn-flicker {
+
   0%,
   18%,
   24%,
@@ -162,6 +169,7 @@
   100% {
     filter: brightness(1) saturate(1);
   }
+
   20%,
   64% {
     filter: brightness(1.14) saturate(1.18);
@@ -198,10 +206,12 @@
 }
 
 @keyframes hero-typewriter-cursor {
+
   0%,
   48% {
     opacity: 1;
   }
+
   49%,
   100% {
     opacity: 0;
@@ -213,6 +223,7 @@
     opacity: 0;
     transform: translateY(8px) scale(0.985);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -224,6 +235,7 @@
     opacity: 0;
     transform: translateY(10px) scale(0.98);
   }
+
   to {
     opacity: 1;
     transform: translateY(0) scale(1);
@@ -231,15 +243,18 @@
 }
 
 @keyframes chat-launcher-vibrate {
+
   0%,
   100% {
     transform: translateX(0) rotate(0);
   }
+
   15%,
   45%,
   75% {
     transform: translateX(-2px) rotate(-1deg);
   }
+
   30%,
   60%,
   90% {
@@ -254,12 +269,14 @@
 }
 
 @keyframes chat-typing {
+
   0%,
   60%,
   100% {
     opacity: 0.35;
     transform: translateY(0);
   }
+
   30% {
     opacity: 1;
     transform: translateY(-3px);
@@ -320,6 +337,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .animate-hero-marquee-left,
   .animate-hero-marquee-right,
   .animate-pipeline-pulse,
@@ -400,23 +418,19 @@
   height: 46%;
   z-index: 1;
   pointer-events: none;
-  background: linear-gradient(
-    to bottom,
-    rgba(243, 242, 239, 0) 0%,
-    rgba(243, 242, 239, 0.25) 28%,
-    rgba(243, 242, 239, 0.82) 72%,
-    rgba(243, 242, 239, 0.96) 100%
-  );
+  background: linear-gradient(to bottom,
+      rgba(243, 242, 239, 0) 0%,
+      rgba(243, 242, 239, 0.25) 28%,
+      rgba(243, 242, 239, 0.82) 72%,
+      rgba(243, 242, 239, 0.96) 100%);
 }
 
 [data-theme="dark"] .ss-blur-overlay {
-  background: linear-gradient(
-    to bottom,
-    rgba(17, 23, 25, 0) 0%,
-    rgba(17, 23, 25, 0.28) 28%,
-    rgba(17, 23, 25, 0.84) 72%,
-    rgba(17, 23, 25, 0.96) 100%
-  );
+  background: linear-gradient(to bottom,
+      rgba(17, 23, 25, 0) 0%,
+      rgba(17, 23, 25, 0.28) 28%,
+      rgba(17, 23, 25, 0.84) 72%,
+      rgba(17, 23, 25, 0.96) 100%);
 }
 
 .ss-blur-overlay::before,
