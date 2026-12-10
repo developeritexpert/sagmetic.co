@@ -4,10 +4,15 @@ import { useState, type FormEvent } from "react";
 
 type FollowUpMethod = "email" | "callback";
 
+type SubmitStatus = "idle" | "sending" | "success" | "error";
+
 type ContactFormProps = {
   initialFollowUpMethod?: FollowUpMethod;
   initialProjectType?: string;
 };
+
+// Web3Forms access keys are meant to be used in client-side code.
+const WEB3FORMS_ACCESS_KEY = "9fb03f5b-df46-4de7-9b2a-9a2898bb604f";
 
 const inputClass =
   "mt-1.5 min-h-11 w-full border border-[var(--border-light)] bg-white px-3 text-[12px] text-[var(--text-primary)] outline-none transition-colors placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark-button)] dark:text-[var(--text-light)] dark:placeholder:text-[var(--text-muted-light)]";
@@ -21,16 +26,49 @@ export function ContactForm({
 }: ContactFormProps) {
   const [followUpMethod, setFollowUpMethod] = useState<FollowUpMethod>(initialFollowUpMethod);
   const [projectType, setProjectType] = useState(initialProjectType);
-  const [submissionNotice, setSubmissionNotice] = useState(false);
+  const [status, setStatus] = useState<SubmitStatus>("idle");
 
-  const handleSubmit = (event: FormEvent<HTMLFormElement>) => {
+  const handleSubmit = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-    setSubmissionNotice(true);
+    if (status === "sending") return;
+
+    // Keep a reference: event.currentTarget is null after an await.
+    const form = event.currentTarget;
+    const formData = new FormData(form);
+    const fullName = `${formData.get("firstName") ?? ""} ${formData.get("lastName") ?? ""}`.trim();
+
+    formData.append("access_key", WEB3FORMS_ACCESS_KEY);
+    formData.append("subject", `New project enquiry from ${fullName}`);
+    formData.append("name", fullName);
+    formData.set("followUpMethod", followUpMethod);
+
+    setStatus("sending");
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
+      const data = await response.json();
+
+      if (!data.success) {
+        console.error("Web3Forms error:", data.message);
+        setStatus("error");
+        return;
+      }
+
+      form.reset();
+      setProjectType(initialProjectType);
+      setStatus("success");
+    } catch (error) {
+      console.error("Contact form submission failed:", error);
+      setStatus("error");
+    }
   };
 
   const setFollowUp = (method: FollowUpMethod) => {
     setFollowUpMethod(method);
-    setSubmissionNotice(false);
+    setStatus("idle");
   };
 
   return (
@@ -56,6 +94,16 @@ export function ContactForm({
       </div>
 
       <form className="space-y-5" onSubmit={handleSubmit}>
+        {/* Spam honeypot: real visitors never see or tick this */}
+        <input
+          aria-hidden="true"
+          autoComplete="off"
+          className="hidden"
+          name="botcheck"
+          tabIndex={-1}
+          type="checkbox"
+        />
+
         <fieldset className="m-0 border-0 p-0">
           <legend className={`${labelClass} mb-2`}>How should we follow up?</legend>
           <div className="grid grid-cols-2 gap-2">
@@ -240,7 +288,7 @@ export function ContactForm({
               <textarea
                 className={`${inputClass} min-h-[112px] resize-y py-3`}
                 id="project-details"
-                minLength={20}
+                minLength={10}
                 name="projectDetails"
                 placeholder="What are you building, what should it solve, and what have you tried so far?"
                 required
@@ -250,19 +298,19 @@ export function ContactForm({
         </fieldset>
 
         <div className="border-t border-[var(--border-light)] pt-4 dark:border-[var(--border-dark)]">
-          <p className="mb-3 text-[9px] leading-[1.5] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]">
-            Form delivery is not connected yet. Nothing entered here will be sent or stored; email or call us directly for now.
-          </p>
           <button
-            className="inline-flex min-h-11 w-full items-center justify-between bg-[var(--accent)] px-4 text-left text-[10px] font-semibold tracking-[.05em] text-white uppercase transition-colors hover:bg-[var(--accent-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)]"
+            className="inline-flex min-h-11 w-full items-center justify-between bg-[var(--accent)] px-4 text-left text-[10px] font-semibold tracking-[.05em] text-white uppercase transition-colors hover:bg-[var(--accent-hover)] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--accent)] disabled:cursor-not-allowed disabled:opacity-60"
+            disabled={status === "sending"}
             type="submit"
           >
-            Send project details
+            {status === "sending" ? "Sending..." : "Send project details"}
             <span aria-hidden="true" className="text-base">→</span>
           </button>
-          {submissionNotice && (
+          {(status === "success" || status === "error") && (
             <p className="mt-3 border border-[var(--accent)]/30 bg-[var(--accent-soft)]/50 p-3 text-[10px] leading-[1.5] text-[var(--text-primary)] dark:bg-[var(--surface-dark-button)] dark:text-[var(--text-light)]" role="alert">
-              Nothing was sent. This form is a UI preview; please email or call using the contact details on this page.
+              {status === "success"
+                ? "Thanks! Your project details have been sent. We will get back to you soon."
+                : "Something went wrong and your message was not sent. Please try again, or email or call us using the details on this page."}
             </p>
           )}
         </div>

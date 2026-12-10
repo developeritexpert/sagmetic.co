@@ -8,7 +8,12 @@ type ChatMessage = {
   text: string;
 };
 
+type LeadStatus = "idle" | "sending" | "success" | "error";
+
 const emailAddress = "ankushthakur472@gmail.com";
+
+// Web3Forms access keys are meant to be used in client-side code.
+const WEB3FORMS_ACCESS_KEY = "9fb03f5b-df46-4de7-9b2a-9a2898bb604f";
 
 export function ProjectChat() {
   const [messages, setMessages] = useState<ChatMessage[]>([
@@ -21,7 +26,7 @@ export function ProjectChat() {
   const [draft, setDraft] = useState("");
   const [isTyping, setIsTyping] = useState(false);
   const [showContactForm, setShowContactForm] = useState(false);
-  const [emailOpened, setEmailOpened] = useState(false);
+  const [leadStatus, setLeadStatus] = useState<LeadStatus>("idle");
   const [followUpMethod, setFollowUpMethod] = useState("Email");
   const transcriptRef = useRef<HTMLDivElement>(null);
   const responseTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
@@ -31,7 +36,7 @@ export function ProjectChat() {
       top: transcriptRef.current.scrollHeight,
       behavior: "smooth",
     });
-  }, [messages, isTyping, showContactForm]);
+  }, [messages, isTyping, showContactForm, leadStatus]);
 
   useEffect(
     () => () => {
@@ -71,33 +76,43 @@ export function ProjectChat() {
     }, 420);
   };
 
-  const submitContactForm = (event: FormEvent<HTMLFormElement>) => {
+  const submitContactForm = async (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault();
+    if (leadStatus === "sending") return;
+
     const formData = new FormData(event.currentTarget);
     const name = String(formData.get("name") ?? "").trim();
-    const email = String(formData.get("email") ?? "").trim();
-    const company = String(formData.get("company") ?? "").trim();
-    const followUpMethod = String(formData.get("followUpMethod") ?? "Email");
-    const phone = String(formData.get("phone") ?? "").trim();
-    const additionalDetails = String(formData.get("additionalDetails") ?? "").trim();
     const conversation = messages
-      .map((message) => `${message.sender === "user" ? "You" : "Project assistant"}: ${message.text}`)
+      .map((message) => `${message.sender === "user" ? "Visitor" : "Project assistant"}: ${message.text}`)
       .join("\n\n");
-    const body = [
-      `Name: ${name}`,
-      `Email: ${email}`,
-      `Company: ${company || "Not provided"}`,
-      `Preferred follow-up: ${followUpMethod}${phone ? ` (${phone})` : ""}`,
-      "",
-      "Conversation:",
-      conversation,
-      additionalDetails ? `\n\nAdditional details:\n${additionalDetails}` : "",
-    ].join("\n");
-    const subject = `Project enquiry from ${name}`;
 
-    window.location.href = `mailto:${emailAddress}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
-    setEmailOpened(true);
+    formData.append("access_key", WEB3FORMS_ACCESS_KEY);
+    formData.append("subject", `Chat enquiry from ${name}`);
+    formData.append("conversation", conversation);
+
+    setLeadStatus("sending");
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
+      const data = await response.json();
+
+      if (!data.success) {
+        console.error("Web3Forms error:", data.message);
+        setLeadStatus("error");
+        return;
+      }
+
+      setLeadStatus("success");
+    } catch (error) {
+      console.error("Chat enquiry submission failed:", error);
+      setLeadStatus("error");
+    }
   };
+
+  const enquirySent = leadStatus === "success";
 
   return (
     <section
@@ -160,12 +175,30 @@ export function ProjectChat() {
           )}
         </div>
 
-        {showContactForm && (
+        {enquirySent && (
+          <p
+            className="chat-message-enter mb-0 mt-4 rounded-xl border border-[#e1e5e5] bg-[#f8f9f9] p-3 text-[10px] leading-[1.5] text-[#344044]"
+            role="status"
+          >
+            Thanks! Your enquiry has been sent. Our team will follow up with you soon.
+          </p>
+        )}
+
+        {showContactForm && !enquirySent && (
           <form
             aria-label="Contact details"
             className="chat-message-enter mt-4 space-y-3 rounded-xl border border-[#e1e5e5] bg-[#f8f9f9] p-3"
             onSubmit={submitContactForm}
           >
+            {/* Spam honeypot: real visitors never see or tick this */}
+            <input
+              aria-hidden="true"
+              autoComplete="off"
+              className="hidden"
+              name="botcheck"
+              tabIndex={-1}
+              type="checkbox"
+            />
             <div>
               <h3 className="m-0 text-[11px] font-semibold text-[#192023]">Where can we reach you?</h3>
               <p className="mb-0 mt-1 text-[9px] leading-[1.5] text-[#697477]">
@@ -242,21 +275,20 @@ export function ProjectChat() {
                 />
               </label>
             </div>
-            {emailOpened && (
-              <p className="m-0 text-[9px] leading-[1.5] text-[#697477]" role="status">
-                Your email app should open with the chat and your details. Send that email to complete your enquiry.
+            {leadStatus === "error" && (
+              <p className="m-0 text-[9px] leading-[1.5] text-[#b92a25]" role="alert">
+                Your enquiry was not sent. Please try again, or email us at{" "}
+                <a className="underline" href={`mailto:${emailAddress}`}>{emailAddress}</a>.
               </p>
             )}
             <button
-              className="inline-flex min-h-10 w-full items-center justify-between rounded-lg bg-[#dc2e27] px-3 text-[9px] font-semibold text-white transition-colors hover:bg-[#ed493f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff938b]"
+              className="inline-flex min-h-10 w-full items-center justify-between rounded-lg bg-[#dc2e27] px-3 text-[9px] font-semibold text-white transition-colors hover:bg-[#ed493f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff938b] disabled:cursor-not-allowed disabled:opacity-60"
+              disabled={leadStatus === "sending"}
               type="submit"
             >
-              Continue in email
-              <span aria-hidden="true">↗</span>
+              {leadStatus === "sending" ? "Sending..." : "Send enquiry"}
+              <span aria-hidden="true">→</span>
             </button>
-            <p className="m-0 text-[8px] leading-[1.45] text-[#859092]">
-              No message is sent automatically. This opens a prepared email to {emailAddress}.
-            </p>
           </form>
         )}
       </div>
@@ -266,17 +298,17 @@ export function ProjectChat() {
         <input
           autoComplete="off"
           className="h-11 min-w-0 flex-1 rounded-full border border-[#d8dddd] bg-white px-4 text-[10px] text-[#192023] outline-none transition-colors placeholder:text-[#98a1a3] focus:border-[#dc675f]"
-          disabled={isTyping}
+          disabled={isTyping || enquirySent}
           id="project-chat-message"
           maxLength={1200}
           onChange={(event) => setDraft(event.currentTarget.value)}
-          placeholder="Write a message..."
+          placeholder={enquirySent ? "Enquiry sent" : "Write a message..."}
           value={draft}
         />
         <button
           aria-label="Send message"
           className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#dc2e27] text-white transition-colors hover:bg-[#ed493f] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#ff938b] disabled:opacity-50"
-          disabled={!draft.trim() || isTyping}
+          disabled={!draft.trim() || isTyping || enquirySent}
           type="submit"
         >
           <svg aria-hidden="true" className="h-4 w-4" viewBox="0 0 20 20" fill="none">

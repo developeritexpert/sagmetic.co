@@ -225,12 +225,12 @@ export function BottomCtaSection({ bottomCta }: { bottomCta: ServicePageData["bo
   return (
     <section className="border-t border-[var(--border-light)] bg-white bg-[linear-gradient(to_right,var(--grid-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--grid-line)_1px,transparent_1px)] bg-[length:48px_48px] py-16 dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)]">
       <div className="mx-auto w-[min(920px,calc(100%-48px))] rounded-[6px] border border-[var(--border-light)] bg-white px-6 py-12 text-center shadow-[0_6px_24px_rgba(15,23,42,.03)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] max-[560px]:w-[calc(100%-32px)] max-[560px]:py-9">
-        <div
+        {/* <div
           className="mx-auto grid h-8 w-8 place-items-center rounded-[4px] bg-[var(--surface-logo)] font-mono text-[10px] font-bold tracking-[-.1em] text-white"
           aria-hidden="true"
         >
           &lt;/&gt;
-        </div>
+        </div> */}
         <h2 className="mt-4 mb-2.5 font-sans text-[clamp(24px,2.8vw,30px)] font-semibold tracking-[-.03em] text-[var(--text-heading)] dark:text-[var(--text-light)]">
           {bottomCta.heading}
         </h2>
