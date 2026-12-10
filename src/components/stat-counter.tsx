@@ -5,6 +5,7 @@ import { useEffect, useRef, useState } from "react";
 type StatCounterProps = {
   target: number;
   duration: number;
+  startValue?: number;
   prefix?: string;
   suffix?: string;
   finalValue: string;
@@ -14,13 +15,14 @@ type StatCounterProps = {
 export function StatCounter({
   target,
   duration,
+  startValue = 0,
   prefix = "",
   suffix = "",
   finalValue,
   className,
 }: StatCounterProps) {
   const counterRef = useRef<HTMLElement | null>(null);
-  const [count, setCount] = useState(0);
+  const [count, setCount] = useState(startValue);
 
   useEffect(() => {
     const counter = counterRef.current;
@@ -46,7 +48,9 @@ export function StatCounter({
         const updateCount = (time: number) => {
           const progress = Math.min((time - startTime) / duration, 1);
           const easedProgress = 1 - (1 - progress) ** 3;
-          setCount(Math.round(target * easedProgress));
+          setCount(
+            Math.round(startValue + (target - startValue) * easedProgress),
+          );
 
           if (progress < 1) {
             frameId = requestAnimationFrame(updateCount);
@@ -63,7 +67,7 @@ export function StatCounter({
       observer.disconnect();
       if (frameId !== undefined) cancelAnimationFrame(frameId);
     };
-  }, [duration, target]);
+  }, [duration, startValue, target]);
 
   return (
     <strong

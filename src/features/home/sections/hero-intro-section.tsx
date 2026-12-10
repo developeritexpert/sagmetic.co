@@ -5,7 +5,7 @@ export function HeroIntroSection() {
     <section className="relative isolate min-h-[530px] overflow-visible bg-[var(--surface-hero)] px-[max(7vw,calc((100vw-1160px)/2))] pt-7 pb-[45px] font-sans dark:bg-[var(--surface-dark)] max-[760px]:min-h-0 max-[760px]:px-[6vw] max-[760px]:pt-6 max-[760px]:pb-12">
       <div className="pointer-events-none absolute inset-x-0 -top-[60px] bottom-0 -z-10 overflow-hidden max-[760px]:-top-[119px]" aria-hidden="true">
         <div className="absolute inset-0 bg-[url('/dev-hero-poster.jpg')] bg-cover bg-[center_43%] grayscale max-[760px]:bg-[58%_center]" />
-        <video
+        {/* <video
           className="absolute inset-0 h-full w-full object-cover opacity-80 max-[760px]:object-[58%_center] motion-reduce:hidden"
           src="/videos/sagmatic-header.mp4"
           autoPlay
@@ -15,7 +15,7 @@ export function HeroIntroSection() {
           preload="auto"
           poster="/dev-hero-poster.jpg"
           style={{ filter: "grayscale(1) contrast(0.72) brightness(1.32)" }}
-        />
+        /> */}
         <div className="absolute inset-0 bg-gradient-to-tr from-white/100 via-white/70 to-transparent dark:bg-[var(--surface-dark-hero)]/80" />
         <div className="hero-grid-overlay absolute -inset-[20%] bg-[linear-gradient(to_right,var(--grid-line-hero)_1px,transparent_0px),linear-gradient(to_bottom,var(--grid-line-hero)_1px,transparent_0px)] bg-[length:5vw_50px] opacity-[.43] max-[760px]:bg-[length:25px_25px]" />
       </div>

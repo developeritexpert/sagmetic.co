@@ -41,7 +41,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         {children}
         <ChatbotWidget />
         <CookieConsent />
-        <SmokeCursor />
+        {/* <SmokeCursor /> */}
       </body>
     </html>
   );

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { StatCounter } from "@/components/stat-counter";
 
 const hero = {
   badge: "Enterprise Software Development",
@@ -17,10 +18,31 @@ const hero = {
 };
 
 const stats = [
-  { value: "15–50", label: "Typical tools integrated per enterprise stack" },
-  { value: "10+ yrs", label: "Average experience of assigned lead engineers" },
-  { value: "100%", label: "Source code, IP, and infrastructure ownership" },
-  { value: "SOC 2", label: "Security, RBAC, and audit-trail readiness" },
+  {
+    value: "15–50",
+    startValue: 15,
+    target: 50,
+    prefix: "15–",
+    label: "Typical tools integrated per enterprise stack",
+  },
+  {
+    value: "10+ yrs",
+    target: 10,
+    suffix: "+ yrs",
+    label: "Average experience of assigned lead engineers",
+  },
+  {
+    value: "100%",
+    target: 100,
+    suffix: "%",
+    label: "Source code, IP, and infrastructure ownership",
+  },
+  {
+    value: "SOC 2",
+    target: 2,
+    prefix: "SOC ",
+    label: "Security, RBAC, and audit-trail readiness",
+  },
 ];
 
 export function EnterpriseHeroStatsSection() {
@@ -112,13 +134,19 @@ export function EnterpriseHeroStatsSection() {
         </div>
       </section>
 
-      <section className="border-t border-[var(--border-light)] bg-[var(--surface-hero)] py-11 dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)]">
+      <section className="border-t border-[var(--border-light)] bg-white py-11 dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)]">
         <div className="mx-auto grid w-[min(1160px,calc(100%-48px))] grid-cols-4 gap-6 text-center max-[760px]:grid-cols-2 max-[560px]:w-[calc(100%-32px)]">
           {stats.map((stat) => (
             <div key={stat.label}>
-              <div className="font-sans text-[clamp(26px,3vw,36px)] font-semibold tracking-[-.035em] text-[var(--accent-number)]">
-                {stat.value}
-              </div>
+              <StatCounter
+                target={stat.target}
+                startValue={stat.startValue}
+                duration={950}
+                prefix={stat.prefix}
+                suffix={stat.suffix}
+                finalValue={stat.value}
+                className="block font-sans text-[clamp(26px,3vw,36px)] font-semibold tracking-[-.035em] text-black dark:text-[var(--text-light)]"
+              />
               <div className="mt-1.5 text-[11px] leading-[1.45] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]">
                 {stat.label}
               </div>
