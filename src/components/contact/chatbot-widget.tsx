@@ -39,7 +39,7 @@ export function ChatbotWidget() {
         aria-controls="site-chatbot-panel"
         aria-expanded={isOpen}
         aria-label={isOpen ? "Close project chat" : "Chat with us"}
-        className="group inline-flex min-h-14 items-center gap-3 rounded-full border border-white/15 bg-[#dc2e27] py-2 pl-4 pr-2 text-white shadow-[0_12px_34px_rgba(74,18,16,.32)] transition-all duration-200 hover:-translate-y-0.5 hover:bg-[#b9231e] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#ff938b]"
+        className="group inline-flex min-h-14 items-center gap-3 rounded-full border border-[#e2e5e5] bg-white py-2 pl-4 pr-2 text-[#192023] shadow-[0_12px_34px_rgba(15,23,42,.16)] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#cfd4d4] hover:shadow-[0_16px_38px_rgba(15,23,42,.20)] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#dc2e27]"
         onClick={() => setIsOpen((open) => !open)}
         ref={launcherRef}
         type="button"
@@ -49,20 +49,20 @@ export function ChatbotWidget() {
             {isOpen ? "Close chat" : "Chat with us"}
           </span>
           {!isOpen && (
-            <span className="mt-1 block font-mono text-[7px] tracking-[.08em] text-white/75 uppercase">
+            <span className="mt-1 block font-mono text-[7px] tracking-[.08em] text-[#697477] uppercase">
               Tell us what you’re building
             </span>
           )}
         </span>
-        <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full bg-white/15">
+        <span aria-hidden="true" className="grid h-10 w-10 place-items-center rounded-full bg-[#dc2e27] text-white">
           {isOpen ? (
             <svg className="h-4 w-4" viewBox="0 0 20 20" fill="none">
               <path d="m5 5 10 10M15 5 5 15" stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" />
             </svg>
           ) : (
             <svg className="h-5 w-5" viewBox="0 0 24 24" fill="none">
-              <path d="M5 5.5h14v10H11l-5 3v-3H5v-10Z" stroke="currentColor" strokeWidth="1.5" strokeLinejoin="round" />
-              <path d="M8 9h8M8 12h5" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" />
+              <path d="M8.2 10.2a3.8 3.8 0 0 1 7.6 0v2.6a3.8 3.8 0 0 1-7.6 0v-2.6Z" stroke="currentColor" strokeWidth="1.5" />
+              <path d="M6.8 11.1H6a2 2 0 0 0-2 2v.8a2 2 0 0 0 2 2h1.3v-4.8Zm10.4 0h.8a2 2 0 0 1 2 2v.8a2 2 0 0 1-2 2h-1.3v-4.8ZM8 16.8c1.2 1.1 2.5 1.7 4 1.7h1" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
             </svg>
           )}
         </span>
