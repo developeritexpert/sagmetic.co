@@ -7,9 +7,9 @@
 
 @custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
-/* ---------- Tokens: edit these to change the site palette ---------- */
+/* ---------- Tokens: edit these to change the site  ---------- */
 :root {
-  --accent: #DC2E27;
+  --accent: #DC2E27;  
   --accent-deep: #B9231E;
   --accent-hover: var(--accent-deep);
   --accent-strong: #8F1D18;
