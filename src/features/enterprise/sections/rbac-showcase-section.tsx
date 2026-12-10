@@ -1,3 +1,5 @@
+import { CodeTypewriter } from "@/components/code-typewriter";
+
 const showDontTell = {
   eyebrow: "Show, don't tell",
   heading: "Access is governed by role, and every action is audited.",
@@ -59,7 +61,7 @@ export function EnterpriseRbacShowcaseSection() {
               <span className="text-[9.5px] tracking-[.1em] uppercase">TypeScript</span>
             </div>
             <pre className="m-0 overflow-x-auto p-5 font-mono text-[11.5px] leading-[1.75]">
-              <code>{showDontTell.codeLines.join("\n")}</code>
+              <CodeTypewriter text={showDontTell.codeLines.join("\n")} />
             </pre>
           </div>
 

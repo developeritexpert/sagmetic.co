@@ -124,6 +124,89 @@
   animation: pipeline-pulse-slide 2.8s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
+.enterprise-network-path {
+  stroke-dasharray: 1;
+  stroke-dashoffset: 1;
+  animation: enterprise-network-draw 1.8s ease-out forwards;
+}
+
+.enterprise-network-rotation {
+  transform-box: view-box;
+  transform-origin: 78.333% 30.682%;
+  animation: enterprise-network-rotate 48s linear infinite;
+}
+
+.enterprise-network-node {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: enterprise-network-pulse 2.4s ease-in-out 1.2s infinite;
+}
+
+.enterprise-network-node--center {
+  animation-duration: 1.8s;
+}
+
+.enterprise-network-node--1 {
+  animation-delay: 1.35s;
+}
+
+.enterprise-network-node--2 {
+  animation-delay: 1.55s;
+}
+
+.enterprise-network-node--3 {
+  animation-delay: 1.75s;
+}
+
+.enterprise-network-node--4 {
+  animation-delay: 1.95s;
+}
+
+.enterprise-network-node--5 {
+  animation-delay: 2.15s;
+}
+
+@keyframes enterprise-network-draw {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes enterprise-network-rotate {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes enterprise-network-pulse {
+  0%,
+  100% {
+    opacity: 0.75;
+    transform: scale(1);
+  }
+
+  50% {
+    opacity: 1;
+    transform: scale(1.45);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .enterprise-network-rotation {
+    animation: none;
+  }
+
+  .enterprise-network-path {
+    stroke-dasharray: none;
+    stroke-dashoffset: 0;
+    animation: none;
+  }
+
+  .enterprise-network-node {
+    animation: none;
+  }
+}
+
 .hero-burn-text {
   position: relative;
   display: inline-block;

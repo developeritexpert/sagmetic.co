@@ -77,28 +77,74 @@ export function EnterpriseHeroStatsSection() {
           fill="none"
           className="pointer-events-none absolute inset-0 h-full w-full opacity-55 dark:opacity-30"
         >
-          <path
-            d="M780 65L940 135L1105 80M940 135L875 265L1045 335M875 265L740 315M940 135L1070 215"
-            stroke="var(--accent)"
-            strokeOpacity="0.24"
-            strokeWidth="1.25"
-          />
-          <rect
-            x="892"
-            y="108"
-            width="96"
-            height="54"
-            rx="8"
-            fill="var(--surface-hero)"
-            fillOpacity="0.7"
-            stroke="var(--border-light)"
-          />
-          <circle cx="780" cy="65" r="4.5" fill="var(--accent)" fillOpacity="0.45" />
-          <circle cx="940" cy="135" r="5" fill="var(--accent)" fillOpacity="0.75" />
-          <circle cx="1105" cy="80" r="4" fill="var(--accent)" fillOpacity="0.45" />
-          <circle cx="875" cy="265" r="4.5" fill="var(--accent)" fillOpacity="0.55" />
-          <circle cx="1045" cy="335" r="4" fill="var(--accent)" fillOpacity="0.4" />
-          <circle cx="1070" cy="215" r="3.5" fill="var(--accent)" fillOpacity="0.4" />
+          <g className="enterprise-network-rotation">
+            <path
+              d="M780 65L940 135L1105 80M940 135L875 265L1045 335M875 265L740 315M940 135L1070 215"
+              stroke="var(--accent)"
+              strokeOpacity="0.24"
+              strokeWidth="1.25"
+              pathLength="1"
+              className="enterprise-network-path"
+            />
+            <rect
+              x="892"
+              y="108"
+              width="96"
+              height="54"
+              rx="8"
+              fill="var(--surface-hero)"
+              fillOpacity="0.7"
+              stroke="var(--border-light)"
+            />
+            <circle
+              cx="780"
+              cy="65"
+              r="4.5"
+              fill="var(--accent)"
+              fillOpacity="0.45"
+              className="enterprise-network-node enterprise-network-node--1"
+            />
+            <circle
+              cx="940"
+              cy="135"
+              r="5"
+              fill="var(--accent)"
+              fillOpacity="0.75"
+              className="enterprise-network-node enterprise-network-node--center"
+            />
+            <circle
+              cx="1105"
+              cy="80"
+              r="4"
+              fill="var(--accent)"
+              fillOpacity="0.45"
+              className="enterprise-network-node enterprise-network-node--2"
+            />
+            <circle
+              cx="875"
+              cy="265"
+              r="4.5"
+              fill="var(--accent)"
+              fillOpacity="0.55"
+              className="enterprise-network-node enterprise-network-node--3"
+            />
+            <circle
+              cx="1045"
+              cy="335"
+              r="4"
+              fill="var(--accent)"
+              fillOpacity="0.4"
+              className="enterprise-network-node enterprise-network-node--4"
+            />
+            <circle
+              cx="1070"
+              cy="215"
+              r="3.5"
+              fill="var(--accent)"
+              fillOpacity="0.4"
+              className="enterprise-network-node enterprise-network-node--5"
+            />
+          </g>
         </svg>
 
         <div className="relative mx-auto w-[min(1160px,calc(100%-48px))] max-[560px]:w-[calc(100%-32px)]">

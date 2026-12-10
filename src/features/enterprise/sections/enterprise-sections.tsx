@@ -14,12 +14,13 @@ export function EnterprisePageSections() {
   return (
     <>
       <EnterpriseHeroStatsSection />
+      <EnterpriseRbacShowcaseSection />
+
       <EnterpriseCharacteristicsSection />
       <EnterpriseWhatWeBuildSection />
       <EnterpriseArchitectureSection />
       <EnterpriseBenefitsSection />
       <EnterpriseIntegrationFirstSection />
-      <EnterpriseRbacShowcaseSection />
       <EnterpriseProcessComparisonSection />
       <EnterpriseOutsourcingSecuritySection />
       <EnterpriseWhatYouGetEngageSection />
