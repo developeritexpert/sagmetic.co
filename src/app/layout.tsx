@@ -26,6 +26,11 @@ export const metadata: Metadata = {
   title: "AI Software Development Company & Agency | Sagmetic.co",
   description:
     "Sagmetic.co is a US-based software development company. Senior engineers, fixed scope, and code you own.",
+  icons: {
+    icon: "https://Sagmetic.com/v2/public/website_frontend/images/sagmetic.svg",
+    shortcut:
+      "https://Sagmetic.com/v2/public/website_frontend/images/sagmetic.svg",
+  },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
