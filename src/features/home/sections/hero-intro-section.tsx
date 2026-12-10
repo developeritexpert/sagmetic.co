@@ -1,4 +1,3 @@
-import { LazyVideo } from "@/components/media/lazy-video";
 import { HeroTypewriter } from "./hero-typewriter";
 
 export function HeroIntroSection() {
@@ -6,14 +5,14 @@ export function HeroIntroSection() {
     <section className="relative isolate min-h-[530px] overflow-visible bg-[var(--surface-hero)] px-[max(7vw,calc((100vw-1160px)/2))] pt-7 pb-[45px] font-sans dark:bg-[var(--surface-dark)] max-[760px]:min-h-0 max-[760px]:px-[6vw] max-[760px]:pt-6 max-[760px]:pb-12">
       <div className="pointer-events-none absolute inset-x-0 -top-[60px] bottom-0 -z-10 overflow-hidden max-[760px]:-top-[119px]" aria-hidden="true">
         <div className="absolute inset-0 bg-[url('/dev-hero-poster.jpg')] bg-cover bg-[center_43%] grayscale max-[760px]:bg-[58%_center]" />
-        <LazyVideo
+        <video
           className="absolute inset-0 h-full w-full object-cover opacity-80 max-[760px]:object-[58%_center] motion-reduce:hidden"
           src="/videos/sagmatic-header.mp4"
           autoPlay
           muted
           loop
           playsInline
-          preload="metadata"
+          preload="auto"
           poster="/dev-hero-poster.jpg"
           style={{ filter: "grayscale(1) contrast(0.72) brightness(1.32)" }}
         />

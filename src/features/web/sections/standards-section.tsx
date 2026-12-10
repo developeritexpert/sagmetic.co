@@ -27,7 +27,7 @@ const data: NumberedStandardsSectionData = {
       bullets: [
         "Targets of LCP under 2.5s, INP under 200ms, and CLS under 0.1 — Google's own \"good\" thresholds",
         "Responsive layouts designed mobile-first, then scaled up",
-        "Modern image formats, responsive sizes, and lazy loading below the fold",
+        "Modern image formats and responsive sizes across all screen sizes",
         "Edge caching and a CDN so pages are served close to every visitor",
       ],
     },
