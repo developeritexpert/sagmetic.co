@@ -31,7 +31,7 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
   return (
     <html className={`${grotesk.variable} ${plexMono.variable}`} lang="en">
       <body className="m-0 bg-white font-sans antialiased dark:bg-[var(--surface-dark)]">
-        <TypewriterScope>{children}</TypewriterScope>
+        {children}
         <SmokeCursor />
       </body>
     </html>

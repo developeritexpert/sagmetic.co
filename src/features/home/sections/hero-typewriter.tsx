@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 const HERO_PARAGRAPH =
-  "Sagmetic.co is a US software development company that builds custom software, web and mobile applications, SaaS platforms, and AI systems for businesses that have outgrown the tools they can buy. Senior US engineers, a fixed scope and price agreed before the first commit, and a codebase that belongs to you on day one.";
+  "Sagmetic.co is a  software development company that builds custom software, web and mobile applications and AI systems for businesses that have outgrown the tools they can buy. Senior engineers, a fixed scope and price agreed before the first commit, and a codebase that belongs to you on day one.";
 
 export function HeroTypewriter() {
   const [text, setText] = useState(HERO_PARAGRAPH);
@@ -31,17 +31,17 @@ export function HeroTypewriter() {
       }
 
       const character = HERO_PARAGRAPH[characterIndex - 1];
-      const delay = character === "." ? 90 : character === "," ? 30 : 8 + Math.random() * 10;
+      const delay = character === "." ? 70 : character === "," ? 20 : 7 + Math.random() * 8;
       timeoutId = setTimeout(writeNextCharacter, delay);
     };
 
-    timeoutId = setTimeout(writeNextCharacter, 90);
+    timeoutId = setTimeout(writeNextCharacter, 70);
     return () => clearTimeout(timeoutId);
   }, []);
 
   return (
     <p
-      className="hero-typewriter m-0 max-w-[552px] text-[clamp(16px,1.517vw,20.49px)] leading-[1.4] tracking-[-.012em] max-[760px]:max-w-none max-[760px]:text-sm max-[760px]:leading-[1.6] dark:text-[var(--text-light-hero)]"
+      className="hero-typewriter m-0 min-h-45 max-w-[570px] text-[clamp(16px,1.517vw,20.49px)] leading-[1.4] tracking-[-.012em] max-[760px]:max-w-none max-[760px]:text-sm max-[760px]:leading-[1.6] dark:text-[var(--text-light-hero)]"
       aria-label={HERO_PARAGRAPH}
     >
       <span aria-hidden="true">{text}</span>

@@ -47,9 +47,12 @@ export function HeroIntroSection() {
             ))}
           </ol>
 
-          <div>
-            <HeroTypewriter />
-            <div className="mt-[25px] flex flex-wrap items-center gap-3 max-[760px]:flex-col max-[760px]:items-stretch">
+          <div className=" flex flex-col justify-between  ">
+          
+              
+              <HeroTypewriter />
+          
+            <div className="mt-[5px] flex flex-wrap items-center gap-3 max-[760px]:flex-col max-[760px]:items-stretch">
               <a className="inline-flex min-h-11 min-w-[220px] items-center justify-center gap-[17px] border border-[var(--accent)] bg-[var(--accent)] px-[18px] text-[9px] font-semibold tracking-[.035em] text-white uppercase hover:bg-[var(--accent-hover)] max-[760px]:min-h-[47px] max-[760px]:justify-between" href="/contact">Scope your project <span aria-hidden="true">→</span></a>
               <a className="inline-flex min-h-11 min-w-[260px] items-center justify-center gap-[17px] border border-[var(--accent)] bg-white/75 px-[18px] text-[9px] font-semibold tracking-[.035em] text-[var(--text-body)] uppercase hover:bg-white max-[760px]:min-h-[47px] max-[760px]:justify-between dark:bg-[var(--surface-dark-translucent)] dark:text-white dark:hover:bg-[var(--surface-dark-button)]" href="/services">Software development services</a>
             </div>
