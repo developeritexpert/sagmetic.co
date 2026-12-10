@@ -9,6 +9,31 @@ export function ChatbotWidget() {
   const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
+    if (isOpen) return;
+
+    const launcher = launcherRef.current;
+    let nextPulse: ReturnType<typeof setTimeout>;
+    let pulseEnd: ReturnType<typeof setTimeout> | undefined;
+
+    const schedulePulse = () => {
+      nextPulse = setTimeout(() => {
+        launcher?.classList.add("chat-launcher-vibrate");
+        pulseEnd = setTimeout(() => {
+          launcher?.classList.remove("chat-launcher-vibrate");
+          schedulePulse();
+        }, 650);
+      }, 2000 + Math.random() * 3000);
+    };
+
+    schedulePulse();
+    return () => {
+      clearTimeout(nextPulse);
+      if (pulseEnd) clearTimeout(pulseEnd);
+      launcher?.classList.remove("chat-launcher-vibrate");
+    };
+  }, [isOpen]);
+
+  useEffect(() => {
     if (!isOpen) return;
 
     panelRef.current?.querySelector<HTMLButtonElement>("button")?.focus();

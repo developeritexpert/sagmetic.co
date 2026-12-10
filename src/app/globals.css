@@ -230,6 +230,23 @@
   }
 }
 
+@keyframes chat-launcher-vibrate {
+  0%,
+  100% {
+    transform: translateX(0) rotate(0);
+  }
+  15%,
+  45%,
+  75% {
+    transform: translateX(-2px) rotate(-1deg);
+  }
+  30%,
+  60%,
+  90% {
+    transform: translateX(2px) rotate(1deg);
+  }
+}
+
 @keyframes chat-orbit {
   to {
     transform: rotate(360deg);
@@ -255,6 +272,10 @@
 
 .chat-panel-enter {
   animation: chat-panel-enter 0.24s cubic-bezier(0.2, 0.75, 0.25, 1) both;
+}
+
+.chat-launcher-vibrate {
+  animation: chat-launcher-vibrate 0.6s ease-in-out;
 }
 
 .chat-orbit {
@@ -305,6 +326,7 @@
   .clients-marquee-track,
   .chat-message-enter,
   .chat-panel-enter,
+  .chat-launcher-vibrate,
   .chat-orbit,
   .chat-typing-dot {
     animation: none;
