@@ -6,6 +6,7 @@ import { EnterprisePageSections } from "@/features/enterprise/sections/enterpris
 import { MobileSections } from "@/features/mobile/sections/mobile-sections";
 import { MvpSections } from "@/features/mvp/sections/mvp-sections";
 import { SaasSections } from "@/features/saas/sections/saas-sections";
+import { SoftwareModernizationSections } from "@/features/software-modernization/sections/software-modernization-sections";
 import { WebSections } from "@/features/web/sections/web-sections";
 
 export interface ServiceSubPageEntry {
@@ -69,6 +70,14 @@ export const serviceSubPagesBySlug: Record<string, ServiceSubPageEntry> = {
         "Software built for how the enterprise actually runs: senior in-house teams, SSO/RBAC, SOC 2-ready architecture, and deep ERP and legacy integration.",
     },
     Component: EnterprisePageSections,
+  },
+  "software-modernization": {
+    metadata: {
+      title: "Software Modernization & Re-Platforming | DEV.co",
+      description:
+        "Modernize and re-platform legacy software incrementally with strangler-fig migration, reversible cutovers, and a roadmap built around your business risks.",
+    },
+    Component: SoftwareModernizationSections,
   },
 };
 

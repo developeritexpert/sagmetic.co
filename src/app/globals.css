@@ -77,6 +77,33 @@
 @keyframes marquee { to { transform: translateX(-50%); } }
 @keyframes rotate-full { to { transform: rotate(360deg); } }
 @keyframes blink { 49%, 100% { opacity: 0; } 0%, 48% { opacity: 1; } }
+@keyframes modernization-bg-drift {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+@keyframes modernization-network-drift {
+  from { transform: translate(var(--motion-from-x, -100px), var(--motion-from-y, 0px)); }
+  to { transform: translate(var(--motion-to-x, 100px), var(--motion-to-y, 0px)); }
+}
+@keyframes modernization-network-pulse {
+  0%, 100% { opacity: .55; transform: scale(.82); }
+  50% { opacity: 1; transform: scale(1.3); }
+}
+.modernization-hero {
+  background-size: 180% 180%;
+  animation: modernization-bg-drift 24s ease-in-out infinite alternate;
+}
+.modernization-network-track {
+  transform-box: view-box;
+  animation: modernization-network-drift var(--motion-duration, 6s) ease-in-out var(--motion-delay, 0s) infinite alternate;
+}
+.modernization-network-dot {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: modernization-network-pulse 3.4s ease-in-out infinite;
+}
+.modernization-network-dot:nth-child(2n) { animation-delay: .7s; }
+.modernization-network-dot:nth-child(3n) { animation-delay: 1.4s; }
 @keyframes chat-enter {
   from { opacity: 0; transform: translateY(var(--enter-y)) scale(var(--enter-scale)); }
 }
@@ -259,6 +286,9 @@
   .chat-panel-enter,
   .chat-launcher-vibrate,
   .chat-orbit,
+  .modernization-hero,
+  .modernization-network-track,
+  .modernization-network-dot,
   .chat-typing-dot { animation: none; }
 
   .enterprise-network-path { stroke-dasharray: none; stroke-dashoffset: 0; }
