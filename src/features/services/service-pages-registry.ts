@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import type { ComponentType } from "react";
+import { ApiSections } from "@/features/api/sections/api-sections";
 import { EnterprisePageSections } from "@/features/enterprise/sections/enterprise-sections";
 import { MobileSections } from "@/features/mobile/sections/mobile-sections";
 import { MvpSections } from "@/features/mvp/sections/mvp-sections";
@@ -12,6 +13,14 @@ export interface ServiceSubPageEntry {
 }
 
 export const serviceSubPagesBySlug: Record<string, ServiceSubPageEntry> = {
+  api: {
+    metadata: {
+      title: "API Development & Integration Services | DEV.co",
+      description:
+        "API development and integration built for reliability: OpenAPI, idempotency, rate limits, retries, monitoring, and documentation from day one.",
+    },
+    Component: ApiSections,
+  },
   web: {
     metadata: {
       title: "Web Development Company & Agency | DEV.co",

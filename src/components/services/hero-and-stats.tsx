@@ -121,17 +121,26 @@ export function ServiceHeroSection({ hero }: { hero: ServicePageData["hero"] }) 
                           key={`${tile.label}-${rowIndex}-${index}`}
                           title={tile.label}
                         >
+                          {tile.accent ? (
+                            <span
+                              aria-hidden="true"
+                              className="pointer-events-none absolute inset-0 rounded-[inherit]"
+                              style={{
+                                backgroundColor: `color-mix(in srgb, ${tile.accent} 12%, transparent)`,
+                              }}
+                            />
+                          ) : null}
                           {tile.iconSrc ? (
                             <Image
                               src={tile.iconSrc}
                               alt={tile.label}
                               width={30}
                               height={30}
-                              className="h-[30px] w-[30px] object-contain transition-transform duration-200 group-hover/tile:scale-110"
+                              className="relative z-10 h-[30px] w-[30px] object-contain transition-transform duration-200 group-hover/tile:scale-110"
                             />
                           ) : (
                             <span
-                              className="grid h-8 w-8 place-items-center rounded-[7px] font-mono text-[10px] font-bold tracking-tight"
+                              className="relative z-10 grid h-8 w-8 place-items-center rounded-[7px] font-mono text-[10px] font-bold tracking-tight"
                               style={{
                                 color: tile.accent ?? "var(--text-primary)",
                                 backgroundColor: "color-mix(in srgb, currentColor 10%, transparent)",
