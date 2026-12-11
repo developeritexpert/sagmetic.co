@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ComponentType } from "react";
 import { ApiSections } from "@/features/api/sections/api-sections";
+import { DevopsPageSections } from "@/features/devops/sections/devops-page-sections";
 import { EnterprisePageSections } from "@/features/enterprise/sections/enterprise-sections";
 import { MobileSections } from "@/features/mobile/sections/mobile-sections";
 import { MvpSections } from "@/features/mvp/sections/mvp-sections";
@@ -13,6 +14,14 @@ export interface ServiceSubPageEntry {
 }
 
 export const serviceSubPagesBySlug: Record<string, ServiceSubPageEntry> = {
+  devops: {
+    metadata: {
+      title: "DevOps Consulting Services for AWS, GCP & Azure | DEV.co",
+      description:
+        "Terraform infrastructure, staged CI/CD rollouts, actionable on-call, cloud cost reduction, and DevOps systems your engineers can own.",
+    },
+    Component: DevopsPageSections,
+  },
   api: {
     metadata: {
       title: "API Development & Integration Services | DEV.co",
