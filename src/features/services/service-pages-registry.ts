@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import type { ComponentType } from "react";
 import { ApiSections } from "@/features/api/sections/api-sections";
+import { CybersecuritySections } from "@/features/cybersecurity/sections/cybersecurity-sections";
 import { DevopsPageSections } from "@/features/devops/sections/devops-page-sections";
 import { EnterprisePageSections } from "@/features/enterprise/sections/enterprise-sections";
 import { MobileSections } from "@/features/mobile/sections/mobile-sections";
@@ -78,6 +79,14 @@ export const serviceSubPagesBySlug: Record<string, ServiceSubPageEntry> = {
         "Modernize and re-platform legacy software incrementally with strangler-fig migration, reversible cutovers, and a roadmap built around your business risks.",
     },
     Component: SoftwareModernizationSections,
+  },
+  cybersecurity: {
+    metadata: {
+      title: "Cybersecurity Development Services | DEV.co",
+      description:
+        "Build cybersecurity into your software lifecycle with risk assessments, secure development practices, penetration testing, and managed monitoring.",
+    },
+    Component: CybersecuritySections,
   },
 };
 

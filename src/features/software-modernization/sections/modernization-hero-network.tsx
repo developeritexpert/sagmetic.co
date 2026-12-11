@@ -48,7 +48,7 @@ export function ModernizationHeroNetwork() {
           key={line}
           ref={(node) => { tracks.current[index] = node; }}
         >
-          <path d={line} stroke="#e5a09c" strokeWidth="1.4" />
+          <path d={line} stroke="#737a7c" strokeWidth="1.4" />
           <g fill="#dc2e27">
             {trackNodes[index].map(([cx, cy]) => (
               <circle className="modernization-network-dot" cx={cx} cy={cy} r="4" key={`${cx}-${cy}`} />
