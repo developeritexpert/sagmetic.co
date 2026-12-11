@@ -27,7 +27,7 @@ export function SiteFooter() {
         <div className="flex max-w-[440px] items-center gap-[13px]">
           <a className="" href="/" aria-label="Sagmetic.co home">
           <img src="https://sagmetic.com/v2/public/website_frontend/images/sagmetic.svg" alt="" /></a>
-          <p className="m-0 text-[10px] leading-[1.55] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]">Sagmetic.co is a US-based software development company. Senior engineers, fixed scope, code you own.</p>
+          <p className="m-0 text-[10px] leading-[1.55] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]">Sagmetic.co is a software development company. Senior engineers, fixed scope, code you own.</p>
         </div>
         <div className="flex gap-2 max-[760px]:w-full">
          
