@@ -189,7 +189,7 @@ export function DatabaseHeroScene() {
     <div
       ref={mountRef}
       aria-hidden="true"
-      className="pointer-events-none absolute inset-0 z-0 opacity-80 max-[760px]:opacity-35"
+      className="pointer-events-none ml-48 absolute inset-0 z-0 opacity-80 max-[760px]:opacity-35"
     />
   );
 }

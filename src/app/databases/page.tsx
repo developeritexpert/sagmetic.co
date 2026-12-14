@@ -136,7 +136,7 @@ function SectionHeading({
 export default function DatabasesPage() {
   return (
     <SitePageShell>
-      <section className="relative isolate overflow-hidden border-b border-[var(--border-light)] bg-[var(--surface-hero)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)]">
+      <section className="relative isolate overflow-hidden border-b  border-[var(--border-light)] bg-[var(--surface-hero)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)]">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0 bg-[linear-gradient(to_right,var(--grid-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--grid-line)_1px,transparent_1px)] bg-[length:64px_64px]"
