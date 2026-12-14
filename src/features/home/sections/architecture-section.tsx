@@ -81,7 +81,7 @@ export function ArchitectureSection() {
             opacity: 0;
             }
             .architecture-figure.is-visible .architecture-line {
-            animation: architectureLine 3s ease-out forwards;
+            animation: architectureLine 1.5s ease-out forwards;
             }
             .architecture-figure.is-visible .architecture-box,
             .architecture-figure.is-visible .architecture-edge {
@@ -94,28 +94,28 @@ export function ArchitectureSection() {
             }
             .architecture-figure.is-visible .architecture-client .architecture-box { animation-delay: .1s; }
             .architecture-figure.is-visible .architecture-client .architecture-name,
-            .architecture-figure.is-visible .architecture-client .architecture-detail { animation-delay: .4s; }
-            .architecture-figure.is-visible .architecture-gateway .architecture-edge { animation-delay: .8s; }
+            .architecture-figure.is-visible .architecture-client .architecture-detail { animation-delay: .2s; }
+            .architecture-figure.is-visible .architecture-gateway .architecture-edge { animation-delay: .4s; }
             .architecture-figure.is-visible .architecture-gateway .architecture-name,
-            .architecture-figure.is-visible .architecture-gateway .architecture-detail { animation-delay: 1.1s; }
-            .architecture-figure.is-visible .architecture-service .architecture-box { animation-delay: 1.45s; }
+            .architecture-figure.is-visible .architecture-gateway .architecture-detail { animation-delay: .55s; }
+            .architecture-figure.is-visible .architecture-service .architecture-box { animation-delay: .75s; }
             .architecture-figure.is-visible .architecture-service .architecture-name,
-            .architecture-figure.is-visible .architecture-service .architecture-detail { animation-delay: 1.75s; }
-            .architecture-figure.is-visible .architecture-state .architecture-box { animation-delay: 2.15s; }
+            .architecture-figure.is-visible .architecture-service .architecture-detail { animation-delay: .9s; }
+            .architecture-figure.is-visible .architecture-state .architecture-box { animation-delay: 1.1s; }
             .architecture-figure.is-visible .architecture-state .architecture-name,
-            .architecture-figure.is-visible .architecture-state .architecture-detail { animation-delay: 2.45s; }
+            .architecture-figure.is-visible .architecture-state .architecture-detail { animation-delay: 1.25s; }
             .architecture-figure.is-visible .architecture-platform .architecture-box,
-            .architecture-figure.is-visible .architecture-platform .architecture-line { animation-delay: 3s; }
-            .architecture-figure.is-visible .architecture-platform .architecture-line { animation-duration: 1.2s; }
+            .architecture-figure.is-visible .architecture-platform .architecture-line { animation-delay: 1.5s; }
+            .architecture-figure.is-visible .architecture-platform .architecture-line { animation-duration: .6s; }
             .architecture-figure.is-visible .architecture-platform .architecture-name,
             .architecture-figure.is-visible .architecture-platform .architecture-detail,
-            .architecture-figure.is-visible .architecture-platform .architecture-label { animation-delay: 3.3s; }
+            .architecture-figure.is-visible .architecture-platform .architecture-label { animation-delay: 1.65s; }
             .architecture-figure.is-visible .architecture-platform .architecture-label {
-            animation: architectureTextIn .35s ease-out 3.3s forwards;
+            animation: architectureTextIn .25s ease-out 1.65s forwards;
             }
-            .architecture-figure.is-visible rect[x="262"] { animation: architectureTextIn .25s ease-out .9s forwards; }
-            .architecture-figure.is-visible rect[x="487"] { animation: architectureTextIn .25s ease-out 1.65s forwards; }
-            .architecture-figure.is-visible rect[x="852"] { animation: architectureTextIn .25s ease-out 2.35s forwards; }
+            .architecture-figure.is-visible rect[x="262"] { animation: architectureTextIn .2s ease-out .45s forwards; }
+            .architecture-figure.is-visible rect[x="487"] { animation: architectureTextIn .2s ease-out .825s forwards; }
+            .architecture-figure.is-visible rect[x="852"] { animation: architectureTextIn .2s ease-out 1.175s forwards; }
             .architecture-figure .architecture-mobile-layer {
             opacity: 0;
             }

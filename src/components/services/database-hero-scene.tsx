@@ -155,7 +155,7 @@ export function DatabaseHeroScene() {
     resize();
 
     const animate = (time: number) => {
-      database.rotation.y = Math.sin(time * 0.0001) * 0.055;
+      database.rotation.y = time * 0.0008;
       particleField.rotation.y = Math.sin(time * 0.00008) * 0.025;
       renderer.render(scene, camera);
       animationFrame = window.requestAnimationFrame(animate);

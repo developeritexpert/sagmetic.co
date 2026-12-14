@@ -22,7 +22,7 @@ export function ModernizationHeroNetwork() {
       const travelX = 70 + Math.random() * 100;
       const travelY = -24 + Math.random() * 48;
       const direction = Math.random() < 0.5 ? -1 : 1;
-      const duration = 4 + Math.random() * 4;
+      const duration = 2 + Math.random() * 2;
       const delay = -Math.random() * duration;
 
       track.style.setProperty("--motion-from-x", `${travelX * direction}px`);

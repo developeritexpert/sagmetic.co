@@ -88,13 +88,13 @@ export function DeliverySection() {
             opacity: 0;
           }
           .delivery-figure.is-visible .delivery-stroke {
-            animation: delivery-draw .55s ease-out forwards;
+            animation: delivery-draw .3s ease-out forwards;
           }
           .delivery-figure.is-visible .delivery-copy {
-            animation: delivery-fade .35s ease-out forwards;
+            animation: delivery-fade .2s ease-out forwards;
           }
           .delivery-figure.is-visible .delivery-mobile-step {
-            animation: delivery-fade .35s ease-out forwards;
+            animation: delivery-fade .2s ease-out forwards;
           }
           @keyframes delivery-draw {
             to { stroke-dashoffset: 0; fill-opacity: 1; }
@@ -140,7 +140,7 @@ export function DeliverySection() {
 
             {deliveryStages.map((stage, index) => {
               const x = 10 + index * 300;
-              const revealAt = index * 0.9;
+              const revealAt = index * 0.45;
 
               return (
                 <g key={stage.number}>
