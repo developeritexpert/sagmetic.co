@@ -8,6 +8,7 @@ import { MobileSections } from "@/features/mobile/sections/mobile-sections";
 import { MvpSections } from "@/features/mvp/sections/mvp-sections";
 import { SaasSections } from "@/features/saas/sections/saas-sections";
 import { SoftwareModernizationSections } from "@/features/software-modernization/sections/software-modernization-sections";
+import { TestingPageSections } from "@/features/testing/sections/testing-page-sections";
 import { WebSections } from "@/features/web/sections/web-sections";
 
 export interface ServiceSubPageEntry {
@@ -87,6 +88,14 @@ export const serviceSubPagesBySlug: Record<string, ServiceSubPageEntry> = {
         "Build cybersecurity into your software lifecycle with risk assessments, secure development practices, penetration testing, and managed monitoring.",
     },
     Component: CybersecuritySections,
+  },
+  testing: {
+    metadata: {
+      title: "QA & Software Testing Services | Sagmetic",
+      description:
+        "Unit, integration, end-to-end, load, and exploratory testing built around real product risk, wired into CI, and handed to your team.",
+    },
+    Component: TestingPageSections,
   },
 };
 

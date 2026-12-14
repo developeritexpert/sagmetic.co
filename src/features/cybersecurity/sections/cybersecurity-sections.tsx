@@ -184,7 +184,36 @@ const securityCta: ServicePageData["bottomCta"] = {
   secondaryCta: { label: "All software development services", href: "/services" },
 };
 
-function CybersecurityHero() {
+export interface CybersecurityHeroContent {
+  badge: string;
+  title: string;
+  accentTitle: string;
+  description: string;
+  primaryCta: { label: string; href: string };
+  secondaryCta: { label: string; href: string };
+  highlights: string[];
+}
+
+const cybersecurityHeroContent: CybersecurityHeroContent = {
+  badge: "Risk assessment · Secure SDLC · Managed monitoring",
+  title: "Cybersecurity development services",
+  accentTitle: "built into the software, not bolted on after.",
+  description:
+    "Risk assessments, secure software practices, penetration testing, and managed monitoring help teams find weaknesses in a planned engagement, with clear findings and practical next steps.",
+  primaryCta: { label: "Get a security assessment", href: securityContact },
+  secondaryCta: { label: "How engagements work", href: "#pricing" },
+  highlights: [
+    "Risk assessments scoped to what your team actually runs",
+    "Secure delivery checks built into the engineering process",
+    "Findings and reports delivered to your team",
+  ],
+};
+
+export function CybersecurityHero({
+  content = cybersecurityHeroContent,
+}: {
+  content?: CybersecurityHeroContent;
+}) {
   return (
     <section className="relative isolate overflow-hidden border-b border-[var(--border-light)] bg-[var(--surface-hero)] px-6 py-[clamp(72px,8vw,106px)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)]">
       <div aria-hidden="true" className="cybersecurity-hero-grid pointer-events-none absolute inset-0 -z-10">
@@ -204,23 +233,26 @@ function CybersecurityHero() {
       <div className="relative mx-auto max-w-[1160px]">
         <p className="mb-5 inline-flex items-center gap-2 border border-[var(--border-light)] bg-white/80 px-3 py-1.5 font-mono text-[10px] tracking-[.06em] text-[var(--text-muted)] backdrop-blur-[2px] dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] dark:text-[var(--text-muted-light)]">
           <span aria-hidden="true" className="cybersecurity-hero-beacon h-2 w-2 bg-[var(--accent)]" />
-          Risk assessment · Secure SDLC · Managed monitoring
+          {content.badge}
         </p>
         <h1 className="mb-6 max-w-[1160px] text-[clamp(42px,4.6vw,62px)] leading-[1.06] font-semibold tracking-[-.055em] text-[var(--text-hero)] dark:text-[var(--text-light-hero)]">
-          Cybersecurity development services<br className="max-[720px]:hidden" />{" "}
-          <span className="text-[var(--accent)]">built into the software, not bolted on after.</span>
+          {content.title}<br className="max-[720px]:hidden" />{" "}
+          <span className="text-[var(--accent)]">{content.accentTitle}</span>
         </h1>
         <p className="mb-8 max-w-[640px] text-[15px] leading-[1.8] text-[var(--text-body)] dark:text-[var(--text-light-muted)]">
-          Risk assessments, secure software practices, penetration testing, and managed monitoring help teams find weaknesses in a planned engagement, with clear findings and practical next steps.
+          {content.description}
         </p>
         <div className="flex flex-wrap gap-3">
-          <Link className="inline-flex min-h-11 items-center gap-3 border border-[var(--accent)] bg-[var(--accent)] px-5 text-[11px] font-semibold tracking-[.03em] text-white transition-colors hover:bg-[var(--accent-hover)]" href={securityContact}>Get a security assessment <span aria-hidden="true">→</span></Link>
-          <Link className="inline-flex min-h-11 items-center border border-[var(--border-light)] bg-white/80 px-5 text-[11px] font-semibold tracking-[.03em] text-[var(--text-body)] transition-colors hover:bg-white dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark-translucent)] dark:text-[var(--text-light)]" href="#pricing">How engagements work</Link>
+          <Link className="inline-flex min-h-11 items-center gap-3 border border-[var(--accent)] bg-[var(--accent)] px-5 text-[11px] font-semibold tracking-[.03em] text-white transition-colors hover:bg-[var(--accent-hover)]" href={content.primaryCta.href}>{content.primaryCta.label} <span aria-hidden="true">→</span></Link>
+          <Link className="inline-flex min-h-11 items-center border border-[var(--border-light)] bg-white/80 px-5 text-[11px] font-semibold tracking-[.03em] text-[var(--text-body)] transition-colors hover:bg-white dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark-translucent)] dark:text-[var(--text-light)]" href={content.secondaryCta.href}>{content.secondaryCta.label}</Link>
         </div>
         <ul className="mt-8 grid max-w-[950px] grid-cols-2 gap-x-8 gap-y-3 text-[11px] leading-[1.55] text-[var(--text-muted)] dark:text-[var(--text-muted-light)] max-[700px]:grid-cols-1">
-          <li className="flex items-start gap-2"><span aria-hidden="true" className="text-[var(--accent)]">✓</span>Risk assessments scoped to what your team actually runs</li>
-          <li className="flex items-start gap-2"><span aria-hidden="true" className="text-[var(--accent)]">✓</span>Secure delivery checks built into the engineering process</li>
-          <li className="flex items-start gap-2"><span aria-hidden="true" className="text-[var(--accent)]">✓</span>Findings and reports delivered to your team</li>
+          {content.highlights.map((highlight) => (
+            <li className="flex items-start gap-2" key={highlight}>
+              <span aria-hidden="true" className="text-[var(--accent)]">✓</span>
+              {highlight}
+            </li>
+          ))}
         </ul>
       </div>
     </section>
