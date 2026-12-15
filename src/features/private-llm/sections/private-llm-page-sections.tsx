@@ -1,5 +1,12 @@
 import Link from "next/link";
 import {
+  siMeta,
+  siMistralai,
+  siOllama,
+  siQwen,
+  siVllm,
+} from "simple-icons";
+import {
   ServiceCoverageSection,
   ServiceHeroSection,
   ServiceStatsBar,
@@ -39,11 +46,11 @@ const hero: ServicePageData["hero"] = {
   visual: {
     type: "tech-grid",
     tiles: [
-      { label: "Llama", short: "L", accent: "#6658b4" },
-      { label: "Mistral", short: "Mi", accent: "#f28c28" },
-      { label: "Qwen", short: "Q", accent: "#6b55d9" },
-      { label: "vLLM", short: "v", accent: "#2876bd" },
-      { label: "Ollama", short: "O", accent: "#202020" },
+      { label: "Llama", short: "L", accent: "#6658b4", brandIcon: siMeta },
+      { label: "Mistral", short: "Mi", accent: "#f28c28", brandIcon: siMistralai },
+      { label: "Qwen", short: "Q", accent: "#6b55d9", brandIcon: siQwen },
+      { label: "vLLM", short: "v", accent: "#2876bd", brandIcon: siVllm },
+      { label: "Ollama", short: "O", accent: "#202020", brandIcon: siOllama },
       { label: "Python", short: "Py", iconSrc: "/icons-svg/python.svg" },
       { label: "Docker", short: "D", iconSrc: "/icons-svg/docker.svg" },
       { label: "Kubernetes", short: "K8s", iconSrc: "/icons-svg/kubernetes.svg" },

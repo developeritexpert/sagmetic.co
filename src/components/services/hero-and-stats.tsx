@@ -121,7 +121,7 @@ export function ServiceHeroSection({ hero }: { hero: ServicePageData["hero"] }) 
                           key={`${tile.label}-${rowIndex}-${index}`}
                           title={tile.label}
                         >
-                          {tile.accent ? (
+                          {/* {tile.accent ? (
                             <span
                               aria-hidden="true"
                               className="pointer-events-none absolute inset-0 rounded-[inherit]"
@@ -129,8 +129,17 @@ export function ServiceHeroSection({ hero }: { hero: ServicePageData["hero"] }) 
                                 backgroundColor: `color-mix(in srgb, ${tile.accent} 12%, transparent)`,
                               }}
                             />
-                          ) : null}
-                          {tile.iconSrc ? (
+                          ) : null} */}
+                          {tile.brandIcon ? (
+                            <svg
+                              aria-hidden="true"
+                              className="relative  z-10 h-[30px] w-[30px] object-contain transition-transform duration-200 group-hover/tile:scale-110"
+                              viewBox="0 0 24 24"
+                              fill={`#${tile.brandIcon.hex}`}
+                            >
+                              <path d={tile.brandIcon.path} />
+                            </svg>
+                          ) : tile.iconSrc ? (
                             <Image
                               src={tile.iconSrc}
                               alt={tile.label}

@@ -1,3 +1,5 @@
+import type { SimpleIcon } from "simple-icons";
+
 export interface HeroTitleSegment {
   text: string;
   tone?: "default" | "muted" | "accent";
@@ -8,6 +10,7 @@ export interface HeroTechTile {
   short: string;
   accent?: string;
   iconSrc?: string;
+  brandIcon?: SimpleIcon;
 }
 
 export interface StatItem {
