@@ -8,6 +8,7 @@ import { MobileSections } from "@/features/mobile/sections/mobile-sections";
 import { MvpSections } from "@/features/mvp/sections/mvp-sections";
 import { SaasSections } from "@/features/saas/sections/saas-sections";
 import { SoftwareModernizationSections } from "@/features/software-modernization/sections/software-modernization-sections";
+import { StaffingPageSections } from "@/features/staffing/sections/staffing-page-sections";
 import { TestingPageSections } from "@/features/testing/sections/testing-page-sections";
 import { WebSections } from "@/features/web/sections/web-sections";
 
@@ -96,6 +97,14 @@ export const serviceSubPagesBySlug: Record<string, ServiceSubPageEntry> = {
         "Unit, integration, end-to-end, load, and exploratory testing built around real product risk, wired into CI, and handed to your team.",
     },
     Component: TestingPageSections,
+  },
+  staffing: {
+    metadata: {
+      title: "IT Staff Augmentation & Senior Engineers | Sagmetic",
+      description:
+        "Embed vetted senior full-stack, mobile, cloud, QA, and AI engineers into your team with US-hours overlap, your tools, and flexible ramp-off.",
+    },
+    Component: StaffingPageSections,
   },
 };
 
