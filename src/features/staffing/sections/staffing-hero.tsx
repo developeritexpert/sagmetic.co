@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import { StaffingIntegrationVisual } from "./staffing-integration-visual";
 
 const heroContent = {
   badge: "Staff Augmentation",
@@ -25,7 +25,7 @@ const heroContent = {
 export function StaffingHeroSection() {
   return (
     <section className="relative overflow-hidden border-b border-[var(--border-light)] bg-white bg-[linear-gradient(to_right,var(--grid-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--grid-line)_1px,transparent_1px)] bg-[length:64px_64px] dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)]">
-      <div className="mx-auto grid w-[min(1160px,calc(100%-48px))] grid-cols-[1.02fr_.98fr] items-center gap-10 py-14 max-[960px]:grid-cols-1 max-[960px]:py-10 max-[560px]:w-[calc(100%-32px)]">
+      <div className="mx-auto grid w-[min(1280px,calc(100%-48px))] grid-cols-[0.82fr_1.18fr] items-center gap-8 py-8 lg:gap-12 lg:py-10 max-[960px]:grid-cols-1 max-[960px]:py-8 max-[560px]:w-[calc(100%-32px)]">
         <div className="min-w-0">
           <div className="inline-flex items-center gap-2 rounded-full border border-[var(--border-light)] bg-white px-3 py-1 font-mono text-[10px] font-medium tracking-[.04em] text-[var(--text-muted)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] dark:text-[var(--text-muted-light)]">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
@@ -68,55 +68,9 @@ export function StaffingHeroSection() {
           </ul>
         </div>
 
-        {/* Visual Editorial Photo Frame */}
+        {/* Animated Embedded Engineer Flow */}
         <div className="relative min-w-0">
-          <div
-            aria-hidden="true"
-            className="pointer-events-none absolute -inset-4 rounded-3xl bg-[radial-gradient(ellipse_70%_60%_at_50%_50%,color-mix(in_srgb,var(--accent)_11%,transparent),transparent_75%)] blur-xl"
-          />
-
-          <div className="relative overflow-hidden rounded-2xl border border-[var(--border-light)] bg-[var(--surface-hero)] shadow-sm dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)]">
-            <div className="relative aspect-[4/3] w-full overflow-hidden">
-              <Image
-                src="/staffing/team-collaboration.jpg"
-                alt="Senior software engineers collaborating at dual monitors on production architecture"
-                fill
-                priority
-                sizes="(max-width: 960px) 100vw, 540px"
-                className="object-cover"
-              />
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-black/15"
-              />
-
-              {/* Top-left live status pill */}
-              <div className="absolute top-4 left-4 inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/55 px-3 py-1.5 backdrop-blur-md">
-                <span className="relative flex h-2 w-2">
-                  <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                  <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-400" />
-                </span>
-                <span className="font-mono text-[10px] font-semibold tracking-[.08em] text-white uppercase">
-                  US-Hours Overlap · Active
-                </span>
-              </div>
-
-              {/* Bottom caption strip */}
-              <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/20 bg-black/55 px-4 py-3 text-white backdrop-blur-md">
-                <div>
-                  <div className="font-sans text-[13px] font-semibold">
-                    Embedded into your Slack, repos &amp; sprints
-                  </div>
-                  <div className="mt-0.5 font-mono text-[10px] text-white/75">
-                    Senior Full-Stack · Backend · Mobile · DevOps · QA
-                  </div>
-                </div>
-                <span className="rounded-full bg-[var(--accent)] px-3 py-1 font-mono text-[10px] font-semibold text-white">
-                  5–10 days to 1st PR
-                </span>
-              </div>
-            </div>
-          </div>
+          <StaffingIntegrationVisual />
         </div>
       </div>
     </section>

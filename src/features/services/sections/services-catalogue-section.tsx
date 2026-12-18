@@ -154,13 +154,6 @@ const categories: CatalogueCategory[] = [
         href: pageHref("Project Management"),
         icon: "checklist",
       },
-      {
-        title: "White-Label Development",
-        description:
-          "Engineering delivered under an agency's brand, invisible to their client — a large share of what we do and, until now, almost impossible to find from here.",
-        href: pageHref("White-Label Development"),
-        icon: "tag",
-      },
     ],
   },
   {

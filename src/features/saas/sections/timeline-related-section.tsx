@@ -21,11 +21,11 @@ const relatedGrid: GridCardsSectionData = {
   columns: 3,
   items: [
     {
-      title: "Build SaaS under another firm's brand",
+      title: "Embed senior SaaS engineers",
       description:
-        "Dedicated white-label SaaS engineering for agencies and consultancies delivering client platforms.",
-      linkLabel: "White-label development",
-      href: pageHref("White-Label Development"),
+        "Add multi-tenant, billing, and full-stack specialists directly into your existing engineering team.",
+      linkLabel: "Staff augmentation",
+      href: pageHref("Staff Augmentation"),
     },
     {
       title: "API development and integration",

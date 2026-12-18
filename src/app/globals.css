@@ -256,6 +256,26 @@
 .clients-marquee-item { flex-basis: clamp(120px, calc((100vw - 48px) / 8), 145px); }
 
 .animate-pipeline-pulse { animation: pipeline-pulse 1.6s cubic-bezier(.4, 0, .2, 1) infinite; }
+.animate-flow-dash { animation: flow-dash 1.8s linear infinite; }
+.animate-packet-flow { animation: packet-flow 2.4s cubic-bezier(.4, 0, .2, 1) infinite; }
+.animate-float-slow { animation: float-slow 5s ease-in-out infinite; }
+
+@keyframes flow-dash {
+  from { stroke-dashoffset: 24; }
+  to { stroke-dashoffset: 0; }
+}
+
+@keyframes packet-flow {
+  0% { transform: translateY(-6px); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(22px); opacity: 0; }
+}
+
+@keyframes float-slow {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-5px); }
+}
 
 @keyframes pipeline-pulse {
   0% { transform: translateX(-2px); opacity: 0; }

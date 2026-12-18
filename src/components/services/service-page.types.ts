@@ -1,4 +1,5 @@
 import type { SimpleIcon } from "simple-icons";
+import type { DesignTeamsVisualVariant } from "./design-teams-hero-visual";
 
 export interface HeroTitleSegment {
   text: string;
@@ -332,6 +333,10 @@ export interface ServicePageData {
           type: "image";
           src: string;
           alt: string;
+        }
+      | {
+          type: "design-teams";
+          variant: DesignTeamsVisualVariant;
         };
   };
   stats: StatItem[];
