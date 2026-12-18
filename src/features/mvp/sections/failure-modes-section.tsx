@@ -44,11 +44,11 @@ const related: GridCardsSectionData = {
   columns: 3,
   items: [
     {
-      title: "Building a client's product as an agency",
+      title: "Dedicated pod for your V1 build",
       description:
-        "Quiet white-label engineering capacity when your agency sells the engagement and needs senior delivery behind the scenes.",
-      linkLabel: "White-label development",
-      href: pageHref("White-Label Development"),
+        "Add senior product engineers who slot straight into your roadmap and ship tested increments every sprint.",
+      linkLabel: "Dedicated dev teams",
+      href: pageHref("Dedicated Dev Teams"),
     },
     {
       title: "Architecture review before you commit",

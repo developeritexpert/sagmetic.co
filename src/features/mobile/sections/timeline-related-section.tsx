@@ -22,10 +22,10 @@ const relatedGrid: GridCardsSectionData = {
   columns: 3,
   items: [
     {
-      title: "mobile work for agencies and their clients",
+      title: "Senior mobile engineers on your team",
       description:
-        "Apps built for your client, shipped under your brand, with the account relationship left where it belongs.",
-      href: pageHref("White-Label Development"),
+        "Embed iOS, Android, and React Native specialists directly into your Slack, repos, and sprint cadence.",
+      href: pageHref("Staff Augmentation"),
     },
     {
       title: "API development and integration",

@@ -387,11 +387,11 @@ const relatedServices: GridCardsSectionData = {
   columns: 3,
   items: [
     {
-      title: "Integration work under a partner's brand",
+      title: "Dedicated integration engineers",
       description:
-        "We build and maintain integrations for agencies whose clients never hear our name.",
-      linkLabel: "White-label development",
-      href: pageHref("White-Label Development"),
+        "Add senior backend and API specialists directly into your sprints or spin up a dedicated pod.",
+      linkLabel: "Dedicated dev teams",
+      href: pageHref("Dedicated Dev Teams"),
     },
     {
       title: "Cloud and DevOps engineering",

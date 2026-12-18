@@ -2,6 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { StatCounter } from "@/components/stat-counter";
 import { ViewportAnimation } from "@/components/viewport-animation";
+import { DesignTeamsHeroVisual } from "./design-teams-hero-visual";
 import type { ServicePageData } from "./service-page.types";
 
 export const defaultHeroTechVisual: ServicePageData["hero"]["visual"] = {
@@ -129,7 +130,9 @@ export function ServiceHeroSection({ hero }: { hero: ServicePageData["hero"] }) 
                                 backgroundColor: `color-mix(in srgb, ${tile.accent} 12%, transparent)`,
                               }}
                             />
-                          ) : null} */}
+                          ) : hero.visual.type === "design-teams" ? (
+            <DesignTeamsHeroVisual variant={hero.visual.variant} />
+          ) : null} */}
                           {tile.brandIcon ? (
                             <svg
                               aria-hidden="true"
@@ -166,14 +169,30 @@ export function ServiceHeroSection({ hero }: { hero: ServicePageData["hero"] }) 
               </ViewportAnimation>
             </div>
           ) : hero.visual.type === "image" ? (
-            <div className="relative h-[320px] w-full overflow-hidden rounded-[8px] border border-[var(--border-light)] dark:border-[var(--border-dark)]">
-              <Image
-                src={hero.visual.src}
-                alt={hero.visual.alt}
-                fill
-                className="object-cover"
+            <div className="relative w-full">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -inset-4 rounded-3xl bg-[radial-gradient(ellipse_70%_60%_at_50%_50%,color-mix(in_srgb,var(--accent)_11%,transparent),transparent_75%)] blur-xl"
               />
+              <div className="relative overflow-hidden rounded-2xl border border-[var(--border-light)] bg-[var(--surface-hero)] shadow-sm dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden">
+                  <Image
+                    src={hero.visual.src}
+                    alt={hero.visual.alt}
+                    fill
+                    priority
+                    sizes="(max-width: 960px) 100vw, 540px"
+                    className="object-cover"
+                  />
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-transparent"
+                  />
+                </div>
+              </div>
             </div>
+          ) : hero.visual.type === "design-teams" ? (
+            <DesignTeamsHeroVisual variant={hero.visual.variant} />
           ) : null}
         </div>
       </div>
@@ -193,56 +212,162 @@ function parseStatValue(value: string) {
   };
 }
 
-export function ServiceStatsBar({ stats }: { stats: ServicePageData["stats"] }) {
-  return (
-    <section className="border-b border-[var(--border-light)] bg-[var(--surface-hero)]/45 dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)]">
-      <div className="mx-auto grid w-[min(1160px,calc(100%-48px))] grid-cols-4 divide-x divide-[var(--border-light)] dark:divide-[var(--border-dark)] max-[850px]:grid-cols-2 max-[850px]:divide-x-0 max-[850px]:divide-y max-[560px]:w-[calc(100%-32px)]">
-        {stats.map((stat, index) => {
-          const parsed = parseStatValue(stat.value);
-          return (
+export type StatsBarVariant = "default" | "cards" | "dark-band" | "minimal";
+
+function StatValue({
+  value,
+  className,
+}: {
+  value: string;
+  className: string;
+}) {
+  const parsed = parseStatValue(value);
+  if (parsed) {
+    return (
+      <StatCounter
+        target={parsed.target}
+        duration={950}
+        prefix={parsed.prefix}
+        suffix={parsed.suffix}
+        finalValue={value}
+        className={className}
+      />
+    );
+  }
+  return <strong className={className}>{value}</strong>;
+}
+
+export function ServiceStatsBar({
+  stats,
+  variant = "default",
+}: {
+  stats: ServicePageData["stats"];
+  variant?: StatsBarVariant;
+}) {
+  if (variant === "cards") {
+    return (
+      <section className="border-b border-[var(--border-light)] bg-[var(--surface-hover)]/45 py-10 dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)]">
+        <div className="mx-auto grid w-[min(1160px,calc(100%-48px))] grid-cols-4 gap-4 max-[900px]:grid-cols-2 max-[560px]:w-[calc(100%-32px)] max-[560px]:grid-cols-1">
+          {stats.map((stat) => (
             <div
               key={stat.label}
-              className="group relative px-7 py-9 transition-colors hover:bg-white/75 dark:hover:bg-[var(--surface-raised-dark)]/60 first:pl-0 last:pr-0 max-[850px]:px-0 max-[850px]:py-6"
+              className="rounded-xl border border-[var(--border-light)] border-l-[3px] border-l-[var(--accent)] bg-white p-5 shadow-[0_10px_28px_-18px_rgba(15,23,42,0.16)] transition-transform duration-200 hover:-translate-y-0.5 dark:border-[var(--border-dark)] dark:border-l-[var(--accent)] dark:bg-[var(--surface-raised-dark)]"
             >
-              <div
-                aria-hidden="true"
-                className="absolute inset-x-0 top-0 h-[2px] scale-x-0 bg-[var(--accent)] transition-transform duration-300 origin-left group-hover:scale-x-100"
+              <StatValue
+                value={stat.value}
+                className="block whitespace-nowrap font-sans text-[clamp(28px,3vw,38px)] font-semibold leading-none tracking-[-.04em] text-[var(--text-heading)] dark:text-[var(--text-light)]"
               />
-
-              <div className="flex items-center justify-between gap-2">
-                <span className="font-mono text-[9.5px] font-semibold tracking-[.14em] text-[var(--text-muted)]/70 dark:text-[var(--text-muted-light)]/60">
-                  0{index + 1}
-                </span>
-                <span
-                  aria-hidden="true"
-                  className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]/40 transition-colors group-hover:bg-[var(--accent)]"
-                />
-              </div>
-
-              {parsed ? (
-                <StatCounter
-                  target={parsed.target}
-                  duration={950}
-                  prefix={parsed.prefix}
-                  suffix={parsed.suffix}
-                  finalValue={stat.value}
-                  className="mt-4 block whitespace-nowrap font-sans text-[clamp(34px,3.6vw,46px)] font-semibold leading-none tracking-[-.045em] text-[var(--text-hero)] dark:text-[var(--text-light)]"
-                />
-              ) : (
-                <strong className="mt-4 block whitespace-nowrap font-sans text-[clamp(30px,3.2vw,40px)] font-semibold leading-none tracking-[-.04em] text-[var(--text-hero)] dark:text-[var(--text-light)]">
-                  {stat.value}
-                </strong>
-              )}
-
-              <div className="mt-3 font-mono text-[9.5px] font-semibold tracking-[.12em] text-[var(--accent)] uppercase">
+              <div className="mt-2.5 text-[12px] font-semibold text-[var(--text-primary)] dark:text-[var(--text-light)]">
                 {stat.label}
               </div>
-              <p className="mt-1 mb-0 text-[11.5px] leading-[1.5] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]">
+              <p className="mt-1 mb-0 font-mono text-[10px] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]">
                 {stat.note}
               </p>
             </div>
-          );
-        })}
+          ))}
+        </div>
+      </section>
+    );
+  }
+
+  if (variant === "dark-band") {
+    return (
+      <section className="relative overflow-hidden border-y border-slate-800 bg-slate-950 py-11 text-white">
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-0 opacity-20"
+          style={{
+            backgroundImage:
+              "linear-gradient(to right, rgba(148,163,184,0.22) 1px, transparent 1px), linear-gradient(to bottom, rgba(148,163,184,0.22) 1px, transparent 1px)",
+            backgroundSize: "36px 36px",
+          }}
+        />
+        <div className="relative mx-auto grid w-[min(1160px,calc(100%-48px))] grid-cols-4 gap-6 max-[850px]:grid-cols-2 max-[560px]:w-[calc(100%-32px)]">
+          {stats.map((stat, index) => (
+            <div
+              key={stat.label}
+              className="rounded-xl border border-slate-800/90 bg-slate-900/75 p-5 backdrop-blur-xs"
+            >
+              <div className="flex items-center justify-between font-mono text-[9.5px] text-slate-400">
+                <span>METRIC 0{index + 1}</span>
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+              </div>
+              <StatValue
+                value={stat.value}
+                className="mt-3 block whitespace-nowrap font-sans text-[clamp(28px,3.2vw,40px)] font-semibold leading-none tracking-[-.04em] text-white"
+              />
+              <div className="mt-2.5 text-[12px] font-medium text-slate-200">
+                {stat.label}
+              </div>
+              <div className="mt-1 font-mono text-[10px] text-slate-400">
+                {stat.note}
+              </div>
+            </div>
+          ))}
+        </div>
+      </section>
+    );
+  }
+
+  if (variant === "minimal") {
+    return (
+      <section className="border-b border-[var(--border-light)] bg-white py-10 dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)]">
+        <div className="mx-auto grid w-[min(1160px,calc(100%-48px))] grid-cols-4 gap-6 text-center max-[850px]:grid-cols-2 max-[560px]:w-[calc(100%-32px)]">
+          {stats.map((stat) => (
+            <div key={stat.label} className="px-2">
+              <StatValue
+                value={stat.value}
+                className="block whitespace-nowrap font-sans text-[clamp(30px,3.4vw,42px)] font-bold leading-none tracking-[-.04em] text-[var(--accent)]"
+              />
+              <div className="mt-2 text-[12.5px] font-semibold text-[var(--text-heading)] dark:text-[var(--text-light)]">
+                {stat.label}
+              </div>
+              <span className="mt-1.5 inline-block rounded-full border border-[var(--border-light)] bg-[var(--surface-hover)] px-2.5 py-0.5 font-mono text-[9.5px] text-[var(--text-muted)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] dark:text-[var(--text-muted-light)]">
+                {stat.note}
+              </span>
+            </div>
+          ))}
+        </div>
+      </section>
+    );
+  }
+
+  return (
+    <section className="border-b border-[var(--border-light)] bg-[var(--surface-hero)]/45 dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)]">
+      <div className="mx-auto grid w-[min(1160px,calc(100%-48px))] grid-cols-4 divide-x divide-[var(--border-light)] dark:divide-[var(--border-dark)] max-[850px]:grid-cols-2 max-[850px]:divide-x-0 max-[850px]:divide-y max-[560px]:w-[calc(100%-32px)]">
+        {stats.map((stat, index) => (
+          <div
+            key={stat.label}
+            className="group relative px-7 py-9 transition-colors hover:bg-white/75 dark:hover:bg-[var(--surface-raised-dark)]/60 first:pl-0 last:pr-0 max-[850px]:px-0 max-[850px]:py-6"
+          >
+            <div
+              aria-hidden="true"
+              className="absolute inset-x-0 top-0 h-[2px] scale-x-0 bg-[var(--accent)] transition-transform duration-300 origin-left group-hover:scale-x-100"
+            />
+
+            <div className="flex items-center justify-between gap-2">
+              <span className="font-mono text-[9.5px] font-semibold tracking-[.14em] text-[var(--text-muted)]/70 dark:text-[var(--text-muted-light)]/60">
+                0{index + 1}
+              </span>
+              <span
+                aria-hidden="true"
+                className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]/40 transition-colors group-hover:bg-[var(--accent)]"
+              />
+            </div>
+
+            <StatValue
+              value={stat.value}
+              className="mt-4 block whitespace-nowrap font-sans text-[clamp(34px,3.6vw,46px)] font-semibold leading-none tracking-[-.045em] text-[var(--text-hero)] dark:text-[var(--text-light)]"
+            />
+
+            <div className="mt-3 font-mono text-[9.5px] font-semibold tracking-[.12em] text-[var(--accent)] uppercase">
+              {stat.label}
+            </div>
+            <p className="mt-1 mb-0 text-[11.5px] leading-[1.5] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]">
+              {stat.note}
+            </p>
+          </div>
+        ))}
       </div>
     </section>
   );

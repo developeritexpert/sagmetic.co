@@ -2,13 +2,16 @@ import type { Metadata } from "next";
 import type { ComponentType } from "react";
 import { ApiSections } from "@/features/api/sections/api-sections";
 import { CybersecuritySections } from "@/features/cybersecurity/sections/cybersecurity-sections";
+import { DedicatedTeamsPageSections } from "@/features/dedicated-teams/sections/dedicated-teams-page-sections";
 import { DevopsPageSections } from "@/features/devops/sections/devops-page-sections";
 import { EnterprisePageSections } from "@/features/enterprise/sections/enterprise-sections";
 import { MobileSections } from "@/features/mobile/sections/mobile-sections";
 import { MvpSections } from "@/features/mvp/sections/mvp-sections";
+import { ProjectManagementPageSections } from "@/features/project-management/sections/project-management-page-sections";
 import { SaasSections } from "@/features/saas/sections/saas-sections";
 import { SoftwareModernizationSections } from "@/features/software-modernization/sections/software-modernization-sections";
 import { StaffingPageSections } from "@/features/staffing/sections/staffing-page-sections";
+import { TechnologyArchitecturePageSections } from "@/features/technology-architecture/sections/technology-architecture-page-sections";
 import { TestingPageSections } from "@/features/testing/sections/testing-page-sections";
 import { WebSections } from "@/features/web/sections/web-sections";
 
@@ -105,6 +108,30 @@ export const serviceSubPagesBySlug: Record<string, ServiceSubPageEntry> = {
         "Embed vetted senior full-stack, mobile, cloud, QA, and AI engineers into your team with US-hours overlap, your tools, and flexible ramp-off.",
     },
     Component: StaffingPageSections,
+  },
+  "dedicated-teams": {
+    metadata: {
+      title: "Dedicated Development Teams | Sagmetic",
+      description:
+        "Cross-functional engineering pods — tech lead, senior engineers, QA, and DevOps — working in your repo under one predictable monthly contract.",
+    },
+    Component: DedicatedTeamsPageSections,
+  },
+  "technology-architecture": {
+    metadata: {
+      title: "Technology Architecture & System Blueprints | Sagmetic",
+      description:
+        "Principal-level architecture blueprints, database & multi-tenancy modeling, integration contracts, and cloud topology before you commit build budget.",
+    },
+    Component: TechnologyArchitecturePageSections,
+  },
+  "project-management": {
+    metadata: {
+      title: "Technical Project Management & Delivery | Sagmetic",
+      description:
+        "Technical delivery leads who keep scope, dependencies, and working staging builds aligned every two weeks in your Linear or Jira.",
+    },
+    Component: ProjectManagementPageSections,
   },
 };
 
