@@ -71,9 +71,7 @@ export function BlueprintLayers() {
                 key={layer.id}
                 onMouseEnter={() => setHovered(index)}
                 onMouseLeave={() => setHovered(null)}
-                className={`relative grid grid-cols-[124px_1fr_134px] items-center gap-2 transition-opacity duration-200 max-[600px]:grid-cols-1 max-[600px]:gap-2 max-[600px]:py-2 ${
-                  hovered !== null && !isHighlighted ? "opacity-60" : "opacity-100"
-                }`}
+                className="relative grid grid-cols-[124px_1fr_134px] items-center gap-2 max-[600px]:grid-cols-1 max-[600px]:gap-2 max-[600px]:py-2"
               >
                 {/* Left Number + Title */}
                 <div className="flex items-start gap-2">

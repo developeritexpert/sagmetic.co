@@ -61,7 +61,6 @@ const SPECIALISTS: SpecialistNode[] = [
 
 export function StaffingIntegrationVisual() {
   const [hovered, setHovered] = useState<SpecialistId | null>(null);
-  const activeSpecialist = SPECIALISTS.find((s) => s.id === hovered) ?? null;
 
   return (
     <div className="relative mx-auto w-full max-w-[660px] lg:justify-self-end">
@@ -167,18 +166,14 @@ export function StaffingIntegrationVisual() {
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-2 sm:grid-rows-2 sm:h-full sm:gap-y-12 sm:gap-x-10">
               {SPECIALISTS.map((item) => {
                 const isActive = hovered === item.id;
-                const isOther = hovered !== null && !isActive;
 
                 return (
                   <div
                     key={item.id}
                     onMouseEnter={() => setHovered(item.id)}
-                    className={`relative cursor-pointer transition-all duration-300 ease-out ${item.positionClass} ${
-                      isActive
-                        ? "z-30 -translate-y-1 scale-[1.05]"
-                        : isOther
-                          ? "scale-[0.97] saturate-[0.85]"
-                          : "hover:-translate-y-0.5 hover:scale-[1.02]"
+                    onMouseLeave={() => setHovered(null)}
+                    className={`relative cursor-pointer transition-transform duration-300 ease-out ${item.positionClass} ${
+                      isActive ? "z-30 -translate-y-1 scale-[1.04]" : ""
                     }`}
                   >
                     <Image
@@ -203,16 +198,7 @@ export function StaffingIntegrationVisual() {
 
             {/* Center Hub ("Your Repo & Slack") */}
             <div className="flex justify-center sm:pointer-events-none sm:absolute sm:inset-0 sm:z-20 sm:items-center">
-              <div
-                style={
-                  activeSpecialist
-                    ? {
-                        filter: `drop-shadow(0 18px 30px ${activeSpecialist.color}35)`,
-                      }
-                    : undefined
-                }
-                className="animate-float-slow w-[165px] transition-all duration-300 sm:w-[178px]"
-              >
+              <div className="animate-float-slow w-[165px] sm:w-[178px]">
                 <Image
                   src="/staffing/hub.webp"
                   alt="Your Repo & Slack — Direct Sync · PR Webhooks"
@@ -227,19 +213,11 @@ export function StaffingIntegrationVisual() {
         </div>
 
         {/* Footer bar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-light)] px-5 py-2.5 font-mono text-[10px] text-[var(--text-muted)] dark:border-[var(--border-dark)] dark:text-[var(--text-muted-light)]">
+        <div className="flex items-center justify-between gap-2 border-t border-[var(--border-light)] px-5 py-2.5 font-mono text-[10px] text-[var(--text-muted)] dark:border-[var(--border-dark)] dark:text-[var(--text-muted-light)]">
           <span className="flex items-center gap-2">
             <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
             4 Senior Specialists · 1 Unified Team · Zero Agency Middle-Layer
           </span>
-          {activeSpecialist && (
-            <span
-              className="font-semibold"
-              style={{ color: activeSpecialist.color }}
-            >
-              {activeSpecialist.title.split(" — ")[0]}
-            </span>
-          )}
         </div>
       </div>
     </div>

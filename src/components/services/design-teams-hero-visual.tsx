@@ -178,12 +178,8 @@ function DedicatedTeamsVisual() {
         <div
           onMouseEnter={() => setHovered("tech-lead")}
           onMouseLeave={() => setHovered(null)}
-          className={`absolute top-[48%] left-1/2 z-30 w-[34%] -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-all duration-300 ${
-            hovered === "tech-lead"
-              ? "z-50 -translate-y-[52%] scale-[1.09]"
-              : hovered !== null
-                ? "scale-[0.97]"
-                : ""
+          className={`absolute top-[48%] left-1/2 z-30 w-[34%] -translate-x-1/2 -translate-y-1/2 cursor-pointer transition-transform duration-300 ${
+            hovered === "tech-lead" ? "z-50 -translate-y-[52%] scale-[1.07]" : ""
           }`}
         >
           <div className="relative aspect-[1634/1566] w-full">
@@ -201,18 +197,13 @@ function DedicatedTeamsVisual() {
         {/* 6 Orbiting 3D Glass Cards */}
         {cards.map((card) => {
           const isHovered = hovered === card.id;
-          const isOtherHovered = hovered !== null && !isHovered;
           return (
             <div
               key={card.id}
               onMouseEnter={() => setHovered(card.id)}
               onMouseLeave={() => setHovered(null)}
-              className={`absolute cursor-pointer transition-all duration-300 ${card.posClass} ${
-                isHovered
-                  ? "z-50 -translate-y-2.5 scale-[1.1]"
-                  : isOtherHovered
-                    ? "scale-[0.95] blur-[0.5px]"
-                    : ""
+              className={`absolute cursor-pointer transition-transform duration-300 ${card.posClass} ${
+                isHovered ? "z-50 -translate-y-2 scale-[1.07]" : ""
               }`}
             >
               <div className={`relative w-full ${card.aspectClass}`}>
