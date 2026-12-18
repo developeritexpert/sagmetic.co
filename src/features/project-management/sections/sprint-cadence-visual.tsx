@@ -165,8 +165,7 @@ export function SprintCadenceVisual() {
 
         <div className="relative grid grid-cols-2 items-center gap-x-8 gap-y-5 max-[480px]:gap-x-3 max-[480px]:gap-y-4">
           {MILESTONES.map((m, idx) => {
-            const isActive = idx === currentIdx;
-            const isOther = hovered !== null && hovered !== idx;
+            const isHovered = hovered === idx;
 
             return (
               <button
@@ -175,12 +174,8 @@ export function SprintCadenceVisual() {
                 onClick={() => setActive(idx)}
                 onMouseEnter={() => setHovered(idx)}
                 onMouseLeave={() => setHovered(null)}
-                className={`group relative flex cursor-pointer items-center justify-center transition-all duration-300 ease-out focus:outline-none ${
-                  isActive
-                    ? "z-20 -translate-y-1.5 scale-[1.04]"
-                    : isOther
-                      ? "scale-[0.96] saturate-[0.8]"
-                      : "hover:-translate-y-1"
+                className={`group relative flex cursor-pointer items-center justify-center transition-transform duration-300 ease-out focus:outline-none ${
+                  isHovered ? "z-20 -translate-y-1.5 scale-[1.04]" : ""
                 }`}
               >
                 <Image
@@ -189,7 +184,7 @@ export function SprintCadenceVisual() {
                   width={m.width}
                   height={m.height}
                   style={
-                    isActive
+                    isHovered
                       ? {
                           filter: `drop-shadow(0 14px 24px ${m.color}2e)`,
                         }
@@ -205,8 +200,8 @@ export function SprintCadenceVisual() {
       </div>
 
       {/* Footer readout */}
-      <div className="flex flex-wrap items-center justify-between gap-2 border-t border-[var(--border-light)] pt-3 dark:border-[var(--border-dark)]">
-        <span className="inline-flex items-center gap-1.5 rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10.5px] font-semibold text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
+      <div className="flex items-center justify-between gap-3 border-t border-[var(--border-light)] pt-3 dark:border-[var(--border-dark)]">
+        <span className="inline-flex shrink-0 items-center gap-1.5 rounded-md border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-[10.5px] font-semibold text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/10 dark:text-emerald-300">
           <span className="flex h-3.5 w-3.5 items-center justify-center rounded-full bg-emerald-500 text-white">
             <svg
               aria-hidden="true"
@@ -222,11 +217,11 @@ export function SprintCadenceVisual() {
           Deployment Successful
         </span>
 
-        <div className="flex items-center gap-3 font-mono text-[10px]">
-          <span className="font-semibold text-[var(--text-heading)] dark:text-[var(--text-light)]">
+        <div className="min-w-0 flex items-center gap-3 font-mono text-[10px]">
+          <span className="truncate font-semibold text-[var(--text-heading)] dark:text-[var(--text-light)]">
             {current.status}
           </span>
-          <span className="hidden text-[var(--text-muted)] sm:inline dark:text-[var(--text-muted-light)]">
+          <span className="hidden shrink-0 text-[var(--text-muted)] sm:inline dark:text-[var(--text-muted-light)]">
             {current.url}
           </span>
         </div>
