@@ -173,7 +173,7 @@ export function TechnologyArchitecturePageSections() {
   return (
     <>
       <ArchitectureHeroSection />
-      <ServiceStatsBar stats={stats} variant="dark-band" />
+      <ServiceStatsBar stats={stats} />
       <GridCardsSection data={architectureDomains} />
       <div id="deliverables">
         <ComparisonTableSection data={deliverablesTable} />

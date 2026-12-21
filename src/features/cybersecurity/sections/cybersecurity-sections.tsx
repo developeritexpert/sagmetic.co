@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { StatCounter } from "@/components/stat-counter";
+import { ServiceStatsBar } from "@/components/services/hero-and-stats";
 import { FaqAccordionSection } from "@/components/services/faq-accordion";
 import { PricingTableSection } from "@/components/services/engagements-and-pricing";
 import { BottomCtaSection } from "@/components/services/process-and-faq";
@@ -260,33 +260,13 @@ export function CybersecurityHero({
 }
 
 function SecurityStats() {
-  const stats = [
-    { value: "10 business days", target: 10, suffix: " business days", label: "To start a security engagement", note: "Assessment through first findings" },
-    { value: "100%", target: 100, suffix: "%", label: "Senior engineers, US-based", note: "On every security engagement" },
-    { value: "Every sprint", label: "Working software on a preview URL", note: "For remediation and build work alike" },
-    { value: "100%", target: 100, suffix: "%", label: "Code, reports, and findings you own", note: "From the first commit" },
+  const stats: ServicePageData["stats"] = [
+    { value: "10 days", label: "To start an engagement", note: "Assessment through first findings" },
+    { value: "100%", label: "Senior engineers, US-based", note: "On every security engagement" },
+    { value: "Every sprint", label: "Working preview URL", note: "For remediation and build work" },
+    { value: "100%", label: "Code & findings owned", note: "From the first commit" },
   ];
-  return (
-    <section className="border-b border-[var(--border-light)] bg-white px-6 py-8 dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)]">
-      <div className="mx-auto grid max-w-[1160px] grid-cols-4 divide-x divide-[var(--border-light)] overflow-hidden rounded-[4px] border border-[var(--border-light)] bg-[var(--surface-hero)] dark:divide-[var(--border-dark)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] max-[850px]:grid-cols-2 max-[560px]:grid-cols-1">
-        {stats.map((stat) => <div className="min-w-0 px-6 py-6 max-[850px]:border-b max-[850px]:border-[var(--border-light)] max-[560px]:last:border-b-0 dark:max-[850px]:border-[var(--border-dark)]" key={stat.label}>
-          {stat.target !== undefined ? (
-            <StatCounter
-              target={stat.target}
-              duration={1400}
-              suffix={stat.suffix}
-              finalValue={stat.value}
-              className="block whitespace-nowrap font-sans text-[clamp(25px,2.5vw,36px)] font-semibold leading-none tracking-[-.045em] text-[var(--text-heading)] dark:text-[var(--text-light)]"
-            />
-          ) : (
-            <strong className="block whitespace-nowrap font-sans text-[clamp(25px,2.5vw,36px)] font-semibold leading-none tracking-[-.045em] text-[var(--text-heading)] dark:text-[var(--text-light)]">{stat.value}</strong>
-          )}
-          <span className="mt-2 block font-mono text-[9px] font-semibold tracking-[.12em] text-[var(--text-muted)] uppercase dark:text-[var(--text-muted-light)]">{stat.label}</span>
-          <span className="mt-2 block text-[10px] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]">{stat.note}</span>
-        </div>)}
-      </div>
-    </section>
-  );
+  return <ServiceStatsBar stats={stats} />;
 }
 
 function CapabilitySection() {

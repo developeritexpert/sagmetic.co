@@ -223,33 +223,111 @@ export function EngineeringStandardsSection({
 
 export function BottomCtaSection({ bottomCta }: { bottomCta: ServicePageData["bottomCta"] }) {
   return (
-    <section className="border-t border-[var(--border-light)] bg-white bg-[linear-gradient(to_right,var(--grid-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--grid-line)_1px,transparent_1px)] bg-[length:48px_48px] py-16 dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)]">
-      <div className="mx-auto w-[min(920px,calc(100%-48px))] rounded-[6px] border border-[var(--border-light)] bg-white px-6 py-12 text-center shadow-[0_6px_24px_rgba(15,23,42,.03)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] max-[560px]:w-[calc(100%-32px)] max-[560px]:py-9">
-        {/* <div
-          className="mx-auto grid h-8 w-8 place-items-center rounded-[4px] bg-[var(--surface-logo)] font-mono text-[10px] font-bold tracking-[-.1em] text-white"
-          aria-hidden="true"
-        >
-          &lt;/&gt;
-        </div> */}
-        <h2 className="mt-4 mb-2.5 font-sans text-[clamp(24px,2.8vw,30px)] font-semibold tracking-[-.03em] text-[var(--text-heading)] dark:text-[var(--text-light)]">
-          {bottomCta.heading}
-        </h2>
-        <p className="mx-auto mb-6 max-w-[480px] text-[12.5px] leading-[1.6] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]">
-          {bottomCta.description}
-        </p>
-        <div className="flex flex-wrap items-center justify-center gap-3">
-          <Link
-            className="inline-flex min-h-10 items-center justify-center gap-2 rounded-[5px] border border-[var(--accent)] bg-[var(--accent)] px-5 text-[11.5px] font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
-            href={bottomCta.primaryCta.href}
+    <section className="bg-white py-16 dark:bg-[var(--surface-dark)] max-[560px]:py-12">
+      <div className="mx-auto w-[min(1160px,calc(100%-48px))] max-[560px]:w-[calc(100%-32px)]">
+        <div className="relative overflow-hidden rounded-3xl border border-slate-200 bg-white px-6 py-14 text-center shadow-[0_24px_60px_-20px_rgba(15,23,42,0.14),0_0_0_1px_rgba(15,23,42,0.03)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] sm:px-12 sm:py-16">
+          {/* Sweeping crimson & slate ribbon waves */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1200 380"
+            fill="none"
+            preserveAspectRatio="none"
+            className="pointer-events-none absolute inset-0 h-full w-full select-none dark:opacity-25"
           >
-            {bottomCta.primaryCta.label} <span aria-hidden="true">→</span>
-          </Link>
-          <Link
-            className="inline-flex min-h-10 items-center justify-center rounded-[5px] border border-[var(--border-light)] bg-white px-5 text-[11.5px] font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--surface-hover)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] dark:text-[var(--text-light)] dark:hover:bg-[var(--surface-hover-dark)]"
-            href={bottomCta.secondaryCta.href}
-          >
-            {bottomCta.secondaryCta.label}
-          </Link>
+            <defs>
+              <linearGradient id="ctaWaveTopLeft" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stopColor="#94a3b8" stopOpacity="0.28" />
+                <stop offset="100%" stopColor="#94a3b8" stopOpacity="0" />
+              </linearGradient>
+              <linearGradient id="ctaWaveTopRight" x1="1" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#dc2626" stopOpacity="0.92" />
+                <stop offset="50%" stopColor="#ef4444" stopOpacity="0.42" />
+                <stop offset="100%" stopColor="#fca5a5" stopOpacity="0" />
+              </linearGradient>
+              <linearGradient id="ctaWaveTopRightSoft" x1="1" y1="0" x2="0.1" y2="0.9">
+                <stop offset="0%" stopColor="#ef4444" stopOpacity="0.36" />
+                <stop offset="65%" stopColor="#fecaca" stopOpacity="0.16" />
+                <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+              </linearGradient>
+              <linearGradient id="ctaWaveBottomRed" x1="0" y1="1" x2="0.85" y2="0.4">
+                <stop offset="0%" stopColor="#b91c1c" stopOpacity="0.96" />
+                <stop offset="45%" stopColor="#dc2626" stopOpacity="0.78" />
+                <stop offset="75%" stopColor="#fca5a5" stopOpacity="0.22" />
+                <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+              </linearGradient>
+              <linearGradient id="ctaWaveBottomRose" x1="0" y1="1" x2="0.9" y2="0.5">
+                <stop offset="0%" stopColor="#ef4444" stopOpacity="0.42" />
+                <stop offset="55%" stopColor="#fecaca" stopOpacity="0.26" />
+                <stop offset="100%" stopColor="#94a3b8" stopOpacity="0.22" />
+              </linearGradient>
+              <linearGradient id="ctaWaveBottomSlate" x1="1" y1="1" x2="0.2" y2="0.4">
+                <stop offset="0%" stopColor="#94a3b8" stopOpacity="0.36" />
+                <stop offset="60%" stopColor="#cbd5e1" stopOpacity="0.22" />
+                <stop offset="100%" stopColor="#ffffff" stopOpacity="0" />
+              </linearGradient>
+            </defs>
+
+            {/* Top-left subtle slate curve */}
+            <path
+              d="M 0 0 L 420 0 C 290 65, 190 120, 0 115 Z"
+              fill="url(#ctaWaveTopLeft)"
+            />
+
+            {/* Top-right crimson ribbons */}
+            <path
+              d="M 650 0 L 1200 0 L 1200 185 C 1020 140, 860 55, 650 0 Z"
+              fill="url(#ctaWaveTopRightSoft)"
+            />
+            <path
+              d="M 880 0 L 1200 0 L 1200 115 C 1060 95, 985 40, 880 0 Z"
+              fill="url(#ctaWaveTopRight)"
+            />
+
+            {/* Bottom-right subtle slate wave */}
+            <path
+              d="M 680 380 C 890 340, 1020 220, 1200 205 L 1200 380 Z"
+              fill="url(#ctaWaveBottomSlate)"
+            />
+
+            {/* Bottom soft rose ribbon */}
+            <path
+              d="M 0 265 C 180 245, 340 315, 580 335 C 830 355, 1010 285, 1200 250 L 1200 380 L 0 380 Z"
+              fill="url(#ctaWaveBottomRose)"
+            />
+
+            {/* Bottom-left bold crimson wave */}
+            <path
+              d="M 0 305 C 175 290, 320 355, 620 362 C 810 366, 980 350, 1200 320 L 1200 380 L 0 380 Z"
+              fill="url(#ctaWaveBottomRed)"
+            />
+          </svg>
+
+          <div className="relative mx-auto max-w-[660px]">
+            <div className="inline-flex items-center rounded-full border border-[color-mix(in_srgb,var(--accent)_35%,transparent)] bg-white px-4 py-1 font-mono text-[10px] font-semibold tracking-[.14em] text-[var(--accent)] uppercase shadow-2xs dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)]">
+              LET&apos;S BUILD TOGETHER
+            </div>
+
+            <h2 className="mt-4 mb-3 font-sans text-[clamp(28px,3.6vw,44px)] font-bold leading-[1.1] tracking-[-.03em] text-[var(--text-heading)] dark:text-[var(--text-light)]">
+              {bottomCta.heading}
+            </h2>
+            <p className="mx-auto mb-7 max-w-[520px] text-[14.5px] leading-[1.6] text-[var(--text-body)] dark:text-[var(--text-muted-light)]">
+              {bottomCta.description}
+            </p>
+            <div className="flex flex-wrap items-center justify-center gap-3">
+              <Link
+                className="inline-flex min-h-11 items-center justify-center gap-2 rounded-full bg-[var(--accent)] px-6 text-[13px] font-semibold text-white shadow-sm transition-colors hover:bg-[var(--accent-hover)]"
+                href={bottomCta.primaryCta.href}
+              >
+                {bottomCta.primaryCta.label} <span aria-hidden="true">→</span>
+              </Link>
+              <Link
+                className="inline-flex min-h-11 items-center justify-center rounded-full border border-[var(--border-light)] bg-white px-6 text-[13px] font-semibold text-[var(--text-primary)] shadow-2xs transition-colors hover:bg-[var(--surface-hover)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] dark:text-[var(--text-light)] dark:hover:bg-[var(--surface-hover-dark)]"
+                href={bottomCta.secondaryCta.href}
+              >
+                {bottomCta.secondaryCta.label}
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </section>

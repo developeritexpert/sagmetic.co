@@ -165,7 +165,7 @@ export function ProjectManagementPageSections() {
   return (
     <>
       <ProjectManagementHeroSection />
-      <ServiceStatsBar stats={stats} variant="minimal" />
+      <ServiceStatsBar stats={stats} />
       <GridCardsSection data={pmCapabilities} />
       <ComparisonTableSection data={comparisonTable} />
       <TextGridSection data={habits} />
