@@ -206,7 +206,7 @@ export function DedicatedTeamsPageSections() {
   return (
     <>
       <ServiceHeroSection hero={hero} />
-      <ServiceStatsBar stats={stats} variant="cards" />
+      <ServiceStatsBar stats={stats} />
       <GridCardsSection data={podComposition} />
       <ComparisonTableSection data={modelComparison} />
       <TextGridSection data={operatingPrinciples} />

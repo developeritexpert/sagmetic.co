@@ -1,5 +1,6 @@
 import Link from "next/link";
-import { StatCounter } from "@/components/stat-counter";
+import { ServiceStatsBar } from "@/components/services/hero-and-stats";
+import type { ServicePageData } from "@/components/services/service-page.types";
 
 const hero = {
   badge: "Enterprise Software Development",
@@ -17,31 +18,26 @@ const hero = {
   ],
 };
 
-const stats = [
+const stats: ServicePageData["stats"] = [
   {
     value: "15–50",
-    startValue: 15,
-    target: 50,
-    prefix: "15–",
-    label: "Typical tools integrated per enterprise stack",
+    label: "Systems integrated per stack",
+    note: "ERP, CRM & identity providers",
   },
   {
     value: "10+ yrs",
-    target: 10,
-    suffix: "+ yrs",
-    label: "Average experience of assigned lead engineers",
+    label: "Assigned lead tenure",
+    note: "Senior in-house engineers",
   },
   {
     value: "100%",
-    target: 100,
-    suffix: "%",
-    label: "Source code, IP, and infrastructure ownership",
+    label: "Code & IP ownership",
+    note: "From the first commit",
   },
   {
     value: "SOC 2",
-    target: 2,
-    prefix: "SOC ",
-    label: "Security, RBAC, and audit-trail readiness",
+    label: "Security & RBAC readiness",
+    note: "Full audit-trail controls",
   },
 ];
 
@@ -180,26 +176,7 @@ export function EnterpriseHeroStatsSection() {
         </div>
       </section>
 
-      <section className="border-t border-[var(--border-light)] bg-white py-11 dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)]">
-        <div className="mx-auto grid w-[min(1160px,calc(100%-48px))] grid-cols-4 gap-6 text-center max-[760px]:grid-cols-2 max-[560px]:w-[calc(100%-32px)]">
-          {stats.map((stat) => (
-            <div key={stat.label}>
-              <StatCounter
-                target={stat.target}
-                startValue={stat.startValue}
-                duration={950}
-                prefix={stat.prefix}
-                suffix={stat.suffix}
-                finalValue={stat.value}
-                className="block font-sans text-[clamp(26px,3vw,36px)] font-semibold tracking-[-.035em] text-black dark:text-[var(--text-light)]"
-              />
-              <div className="mt-1.5 text-[11px] leading-[1.45] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]">
-                {stat.label}
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
+      <ServiceStatsBar stats={stats} />
     </>
   );
 }
