@@ -338,7 +338,7 @@ export function ServiceStatsBar({
         {stats.map((stat, index) => (
           <div
             key={stat.label}
-            className="group relative px-7 py-9 transition-colors hover:bg-white/75 dark:hover:bg-[var(--surface-raised-dark)]/60 first:pl-0 last:pr-0 max-[850px]:px-0 max-[850px]:py-6"
+            className="group relative min-w-0 px-6 py-9 transition-colors hover:bg-white/75 dark:hover:bg-[var(--surface-raised-dark)]/60 first:pl-0 last:pr-0 max-[850px]:px-0 max-[850px]:py-6"
           >
             <div
               aria-hidden="true"
@@ -357,7 +357,7 @@ export function ServiceStatsBar({
 
             <StatValue
               value={stat.value}
-              className="mt-4 block whitespace-nowrap font-sans text-[clamp(34px,3.6vw,46px)] font-semibold leading-none tracking-[-.045em] text-[var(--text-hero)] dark:text-[var(--text-light)]"
+              className="mt-4 block font-sans text-[clamp(26px,2.6vw,38px)] font-semibold leading-[1.08] tracking-[-.045em] text-[var(--text-hero)] dark:text-[var(--text-light)]"
             />
 
             <div className="mt-3 font-mono text-[9.5px] font-semibold tracking-[.12em] text-[var(--accent)] uppercase">

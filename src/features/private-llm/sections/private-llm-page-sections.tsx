@@ -1,20 +1,14 @@
+"use client";
+
 import Link from "next/link";
-import {
-  siMeta,
-  siMistralai,
-  siOllama,
-  siQwen,
-  siVllm,
-} from "simple-icons";
+import { useState } from "react";
 import {
   ServiceCoverageSection,
-  ServiceHeroSection,
   ServiceStatsBar,
 } from "@/components/services/hero-and-stats";
+import { LlmSystemsHero } from "@/components/services/llm-systems-hero";
 import { EngineeringPipeline } from "@/components/services/engineering-pipeline";
-import {
-  FaqAccordionSection,
-} from "@/components/services/faq-accordion";
+import { FaqAccordionSection } from "@/components/services/faq-accordion";
 import {
   GridCardsSection,
   NumberedStandardsSection,
@@ -28,12 +22,12 @@ import type {
   ServicePageData,
 } from "@/components/services/service-page.types";
 
-const hero: ServicePageData["hero"] = {
+const hero = {
   badge: "Private LLM Development",
-  titleSegments: [
-    { text: "Private AI, built around\n", tone: "default" },
-    { text: "your environment.", tone: "accent" },
-  ],
+  title: {
+    first: "Private AI, built around",
+    second: "your environment.",
+  },
   description:
     "Bring language-model workflows to your own cloud, private network, or datacenter. We connect a carefully selected model to your applications and data—with clear controls for access, evaluation, and ongoing operation.",
   primaryCta: { label: "Plan a private AI build", href: "/contact?topic=ai" },
@@ -43,23 +37,6 @@ const hero: ServicePageData["hero"] = {
     "Open-weight model options",
     "Code and operations you own",
   ],
-  visual: {
-    type: "tech-grid",
-    tiles: [
-      { label: "Llama", short: "L", accent: "#6658b4", brandIcon: siMeta },
-      { label: "Mistral", short: "Mi", accent: "#f28c28", brandIcon: siMistralai },
-      { label: "Qwen", short: "Q", accent: "#6b55d9", brandIcon: siQwen },
-      { label: "vLLM", short: "v", accent: "#2876bd", brandIcon: siVllm },
-      { label: "Ollama", short: "O", accent: "#202020", brandIcon: siOllama },
-      { label: "Python", short: "Py", iconSrc: "/icons-svg/python.svg" },
-      { label: "Docker", short: "D", iconSrc: "/icons-svg/docker.svg" },
-      { label: "Kubernetes", short: "K8s", iconSrc: "/icons-svg/kubernetes.svg" },
-      { label: "AWS", short: "AWS", iconSrc: "/icons-svg/aws.svg" },
-      { label: "Azure", short: "Az", iconSrc: "/icons-svg/azure.svg" },
-      { label: "Google Cloud", short: "GCP", iconSrc: "/icons-svg/google-cloud.svg" },
-      { label: "PostgreSQL", short: "PG", iconSrc: "/icons-svg/postgresql.svg" },
-    ],
-  },
 };
 
 const stats: ServicePageData["stats"] = [
@@ -77,19 +54,23 @@ const coverage: NonNullable<ServicePageData["coverage"]> = {
   items: [
     {
       title: "AWS",
-      description: "Deploy into your AWS account and connect to your existing network and identity controls.",
+      description:
+        "Deploy into your AWS account and connect to your existing network and identity controls.",
     },
     {
       title: "Microsoft Azure",
-      description: "Use your Azure environment, private networking, and enterprise identity setup.",
+      description:
+        "Use your Azure environment, private networking, and enterprise identity setup.",
     },
     {
       title: "Google Cloud",
-      description: "Run model services beside the data and platform services your team already operates.",
+      description:
+        "Run model services beside the data and platform services your team already operates.",
     },
     {
       title: "On-premise",
-      description: "Plan for self-managed infrastructure when connectivity or policy requires it.",
+      description:
+        "Plan for self-managed infrastructure when connectivity or policy requires it.",
     },
   ],
 };
@@ -179,6 +160,105 @@ const capabilities: GridCardsSectionData = {
   ],
 };
 
+const DEPLOYMENT_TIERS = {
+  cloud: [
+    {
+      name: "Single-VPC Pilot",
+      subtitle: "For focused internal workflows",
+      metric: "4–6 wks",
+      metricNote: "to production",
+      highlighted: false,
+      cta: "Scope a VPC pilot",
+      features: [
+        "Private model endpoint in your cloud",
+        "SSO & role-based access control",
+        "Single approved knowledge source",
+        "Baseline latency & accuracy evals",
+        "Terraform + deployment runbook",
+      ],
+    },
+    {
+      name: "Enterprise Private Cluster",
+      subtitle: "Full multi-workflow private AI platform",
+      metric: "6–10 wks",
+      metricNote: "end-to-end",
+      highlighted: true,
+      cta: "Plan enterprise build",
+      features: [
+        "Multi-model vLLM routing & fallback",
+        "Row-level ACLs across RAG indexes",
+        "Automated PII redaction & guardrails",
+        "CI/CD regression eval harness",
+        "OpenTelemetry audit & cost dashboards",
+        "Dedicated team handoff & training",
+      ],
+    },
+    {
+      name: "Dedicated Multi-Region",
+      subtitle: "For high-throughput global teams",
+      metric: "Custom",
+      metricNote: "SLA & scale",
+      highlighted: false,
+      cta: "Discuss architecture",
+      features: [
+        "Active-active regional GPU inference",
+        "Custom fine-tuned or quantized weights",
+        "Strict data residency per region",
+        "Zero-downtime model weight rollouts",
+        "24/7 observability & alerting hooks",
+      ],
+    },
+  ],
+  onprem: [
+    {
+      name: "Departmental Node",
+      subtitle: "Single-server local inference",
+      metric: "3–5 wks",
+      metricNote: "setup & test",
+      highlighted: false,
+      cta: "Scope local setup",
+      features: [
+        "Quantized open-weight model serving",
+        "Local vector index & document sync",
+        "Active Directory / LDAP auth",
+        "Zero external internet egress",
+        "Docker Compose & ops docs",
+      ],
+    },
+    {
+      name: "Air-Gapped Datacenter",
+      subtitle: "Sovereign & regulated environments",
+      metric: "8–12 wks",
+      metricNote: "full delivery",
+      highlighted: true,
+      cta: "Plan air-gapped build",
+      features: [
+        "Offline Kubernetes / bare-metal vLLM",
+        "Signed container & weight artifacts",
+        "Row-level ACLs & immutable audit logs",
+        "Offline eval suite & safety checks",
+        "Hardware sizing & GPU utilization tuning",
+        "On-site / remote engineer handoff",
+      ],
+    },
+    {
+      name: "Hybrid Edge + Core",
+      subtitle: "Sensitive local + burst cloud",
+      metric: "Custom",
+      metricNote: "policy routed",
+      highlighted: false,
+      cta: "Discuss hybrid routing",
+      features: [
+        "Policy gateway classifies sensitivity",
+        "Restricted prompts stay on-premise",
+        "Non-sensitive workloads burst to VPC",
+        "Unified audit trail across boundaries",
+        "Full infrastructure-as-code delivery",
+      ],
+    },
+  ],
+};
+
 const process: ProcessCardsSectionData = {
   eyebrow: "How we work",
   heading: "Prove the fit, then build for operations.",
@@ -254,6 +334,149 @@ const faq: ServicePageData["faq"] = {
   ],
 };
 
+function IconCheck({ className = "h-4 w-4" }: { className?: string }) {
+  return (
+    <svg
+      className={className}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="2.4"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M20 6L9 17l-5-5" />
+    </svg>
+  );
+}
+
+function DeploymentTiersSection() {
+  const [mode, setMode] = useState<"cloud" | "onprem">("cloud");
+  const tiers = DEPLOYMENT_TIERS[mode];
+
+  return (
+    <section
+      id="deployment-tiers"
+      className="border-b border-[var(--border-light)] bg-[#fafafa] py-20 dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] max-[560px]:py-14"
+    >
+      <div className="mx-auto w-[min(1160px,calc(100%-48px))] max-[560px]:w-[calc(100%-32px)]">
+        <div className="mx-auto max-w-[620px] text-center">
+          <p className="mb-2 font-mono text-[10px] font-semibold tracking-[.15em] text-[var(--accent)] uppercase">
+            Engagement models
+          </p>
+          <h2 className="m-0 font-sans text-[clamp(28px,3.6vw,42px)] font-bold leading-[1.1] tracking-[-.04em] text-[var(--text-heading)] dark:text-[var(--text-light)]">
+            Choose the boundary that fits your team
+          </h2>
+          <p className="mt-3 mb-0 text-[14px] leading-[1.65] text-[var(--text-body)] dark:text-[var(--text-muted-light)]">
+            Start with a focused VPC pilot or roll out a multi-model cluster with full
+            enterprise governance.
+          </p>
+
+          <div className="mt-6 inline-flex rounded-lg border border-[var(--border-light)] bg-white p-1 shadow-2xs dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)]">
+            <button
+              type="button"
+              onClick={() => setMode("cloud")}
+              className={`cursor-pointer rounded-md px-4 py-1.5 text-[12px] font-semibold transition-colors ${
+                mode === "cloud"
+                  ? "bg-[var(--accent)] text-white"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              Cloud VPC
+            </button>
+            <button
+              type="button"
+              onClick={() => setMode("onprem")}
+              className={`cursor-pointer rounded-md px-4 py-1.5 text-[12px] font-semibold transition-colors ${
+                mode === "onprem"
+                  ? "bg-[var(--accent)] text-white"
+                  : "text-[var(--text-muted)] hover:text-[var(--text-primary)]"
+              }`}
+            >
+              On-Premise
+            </button>
+          </div>
+        </div>
+
+        <div className="mt-12 grid grid-cols-3 items-stretch gap-6 max-[900px]:grid-cols-1">
+          {tiers.map((tier) => (
+            <div
+              key={tier.name}
+              className={`flex flex-col rounded-2xl p-7 transition-transform ${
+                tier.highlighted
+                  ? "bg-[var(--accent)] text-white shadow-[0_24px_60px_-16px_rgba(220,38,38,0.45)] md:-translate-y-2"
+                  : "border border-[var(--border-light)] bg-white text-[var(--text-primary)] shadow-xs dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] dark:text-[var(--text-light)]"
+              }`}
+            >
+              <div className="flex items-center justify-between gap-2">
+                <h3
+                  className={`m-0 font-sans text-[19px] font-bold ${
+                    tier.highlighted ? "text-white" : "text-[var(--text-heading)] dark:text-[var(--text-light)]"
+                  }`}
+                >
+                  {tier.name}
+                </h3>
+                {tier.highlighted && (
+                  <span className="rounded-full bg-white/20 px-2.5 py-0.5 font-mono text-[9.5px] font-semibold tracking-wider text-white uppercase">
+                    Most Common
+                  </span>
+                )}
+              </div>
+              <p
+                className={`mt-1 mb-0 text-[12.5px] ${
+                  tier.highlighted ? "text-white/85" : "text-[var(--text-muted)]"
+                }`}
+              >
+                {tier.subtitle}
+              </p>
+
+              <div className="my-6 flex items-baseline gap-2">
+                <span className="font-sans text-[34px] font-bold tracking-tight">
+                  {tier.metric}
+                </span>
+                <span
+                  className={`font-mono text-[11px] ${
+                    tier.highlighted ? "text-white/80" : "text-[var(--text-muted)]"
+                  }`}
+                >
+                  {tier.metricNote}
+                </span>
+              </div>
+
+              <Link
+                href="/contact?topic=ai"
+                className={`inline-flex min-h-10 items-center justify-center rounded-lg px-4 text-[12.5px] font-semibold transition-colors ${
+                  tier.highlighted
+                    ? "bg-[#0f1117] text-white hover:bg-black"
+                    : "bg-[#141720] text-white hover:bg-[var(--accent)]"
+                }`}
+              >
+                {tier.cta}
+              </Link>
+
+              <ul className="mt-6 mb-0 space-y-2.5 p-0 text-[13px]">
+                {tier.features.map((feat) => (
+                  <li key={feat} className="flex items-start gap-2.5">
+                    <IconCheck
+                      className={`mt-0.5 h-4 w-4 shrink-0 ${
+                        tier.highlighted ? "text-white" : "text-[var(--accent)]"
+                      }`}
+                    />
+                    <span className={tier.highlighted ? "text-white/95" : "text-[var(--text-body)] dark:text-[var(--text-muted-light)]"}>
+                      {feat}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function PrivateArchitectureSection() {
   return (
     <section
@@ -310,11 +533,12 @@ function ProjectCtaSection() {
 export function PrivateLlmPageSections() {
   return (
     <>
-      <ServiceHeroSection hero={hero} />
+      <LlmSystemsHero headingId="private-llm-heading" tone="red" {...hero} />
       <ServiceStatsBar stats={stats} />
       <ServiceCoverageSection coverage={coverage} />
       <PrivateArchitectureSection />
       <GridCardsSection data={capabilities} />
+      <DeploymentTiersSection />
       <NumberedStandardsSection data={safeguards} />
       <ProcessCardsSection data={process} />
       <FaqAccordionSection faq={faq} />

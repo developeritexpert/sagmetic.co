@@ -1,15 +1,16 @@
-import Link from "next/link";
-import { EngineeringPipeline } from "@/components/services/engineering-pipeline";
+"use client";
+
+import { useState } from "react";
+import { ServiceStatsBar } from "@/components/services/hero-and-stats";
+import { LlmSystemsHero } from "@/components/services/llm-systems-hero";
 import { FaqAccordionSection } from "@/components/services/faq-accordion";
+import { BottomCtaSection } from "@/components/services/process-and-faq";
 import {
-  GridCardsSection,
   NumberedStandardsSection,
   ProcessCardsSection,
 } from "@/components/services/extra-sections";
 import type {
-  GridCardsSectionData,
   NumberedStandardsSectionData,
-  PipelineStep,
   ProcessCardsSectionData,
   ServicePageData,
 } from "@/components/services/service-page.types";
@@ -31,51 +32,171 @@ const hero = {
   ],
 };
 
-const pipeline: PipelineStep[] = [
-  { label: "Ingest & normalize", tone: "default" },
-  { label: "Split & embed", tone: "teal" },
-  { label: "Retrieve & rerank", tone: "accent", highlighted: true },
-  { label: "Generate with evidence", tone: "emerald" },
+const stats: ServicePageData["stats"] = [
+  { value: "Hybrid + BM25", label: "RETRIEVAL", note: "Semantic + exact keyword match" },
+  { value: "Row-level ACL", label: "PERMISSIONS", note: "Filtered before prompt assembly" },
+  { value: "100% Cited", label: "GROUNDING", note: "Linked back to source chunks" },
+  { value: "Eval-gated", label: "QUALITY BAR", note: "Faithfulness & recall checked" },
 ];
 
-const capabilities: GridCardsSectionData = {
-  eyebrow: "The retrieval stack",
-  heading: "Build the pieces your corpus actually needs.",
-  description:
-    "From messy source files to ranked context, every stage affects whether a model can find the right evidence.",
-  items: [
-    {
-      title: "Document parsing",
-      description:
-        "Extract usable text and structure from documents, tables, scanned files, and other source formats.",
-    },
-    {
-      title: "Chunking and metadata",
-      description:
-        "Split content around meaning, not arbitrary character counts, and carry useful metadata into search.",
-    },
-    {
-      title: "Embeddings and indexes",
-      description:
-        "Choose embedding models and vector storage based on retrieval quality, scale, and your existing stack.",
-    },
-    {
-      title: "Hybrid retrieval",
-      description:
-        "Combine semantic and keyword matching when exact terms, identifiers, or names matter to the query.",
-    },
-    {
-      title: "Reranking",
-      description:
-        "Re-score candidate passages so the strongest supporting material reaches the model context window.",
-    },
-    {
-      title: "Citations and evaluation",
-      description:
-        "Connect generated responses to their sources and evaluate retrieval relevance and answer faithfulness.",
-    },
-  ],
-};
+const RAG_DEMOS = [
+  {
+    id: "compliance",
+    label: "Compliance",
+    query: "What is our retention window for EU customer audit logs?",
+    acl: "role:security · region:eu",
+    answer:
+      "EU customer audit logs are retained for 365 days in encrypted regional storage [1], then automatically purged unless placed under an active legal hold [2].",
+    chunks: [
+      {
+        id: "1",
+        doc: "soc2_retention_policy_v4.pdf",
+        section: "§3.2 Regional Log Retention",
+        score: "0.97",
+      },
+      {
+        id: "2",
+        doc: "gdpr_legal_hold_sop.md",
+        section: "§1.4 Automated Purge Exceptions",
+        score: "0.93",
+      },
+    ],
+  },
+  {
+    id: "engineering",
+    label: "Engineering",
+    query: "How do we handle idempotency keys on billing webhook retries?",
+    acl: "role:eng · repo:core-api",
+    answer:
+      "Every webhook handler checks the X-Idempotency-Key header against Redis for 24 hours [1] and returns the cached 200 payload on duplicate deliveries [2].",
+    chunks: [
+      {
+        id: "1",
+        doc: "payments_webhook_adr_019.md",
+        section: "§2.1 Deduplication Window",
+        score: "0.96",
+      },
+      {
+        id: "2",
+        doc: "billing_service_runbook.md",
+        section: "§4.0 Retry Semantics",
+        score: "0.91",
+      },
+    ],
+  },
+  {
+    id: "contracts",
+    label: "Contracts",
+    query: "Does the Northstar MSA allow subprocessors outside the US?",
+    acl: "role:legal · org:northstar",
+    answer:
+      "No — Addendum B restricts production data processing to US-East and US-West regions [1], requiring 30 days written notice before adding any new subprocessor [2].",
+    chunks: [
+      {
+        id: "1",
+        doc: "northstar_msa_2026_signed.pdf",
+        section: "Addendum B · Data Residency",
+        score: "0.98",
+      },
+      {
+        id: "2",
+        doc: "northstar_dpa_schedule_2.pdf",
+        section: "§6.3 Subprocessor Notice",
+        score: "0.94",
+      },
+    ],
+  },
+];
+
+const RETRIEVAL_STACK = [
+  {
+    step: "01",
+    stage: "INGESTION",
+    title: "Document parsing",
+    description:
+      "Extract usable text and structure from PDFs, tables, scanned files, and internal wikis without losing layout context.",
+    spec: "Layout-aware · Tables & OCR",
+  },
+  {
+    step: "02",
+    stage: "CHUNKING",
+    title: "Chunking & metadata",
+    description:
+      "Split content around headings and meaning—not arbitrary character counts—while carrying version and ACL tags.",
+    spec: "Semantic bounds · Versioned",
+  },
+  {
+    step: "03",
+    stage: "INDEXING",
+    title: "Embeddings & indexes",
+    description:
+      "Select embedding models and vector storage tuned for your corpus size, update cadence, and existing database stack.",
+    spec: "pgvector · Qdrant · Incremental",
+  },
+  {
+    step: "04",
+    stage: "SEARCH",
+    title: "Hybrid retrieval",
+    description:
+      "Combine dense semantic vectors with BM25 lexical matching when exact SKUs, clause IDs, or names matter.",
+    spec: "Dense + BM25 · ACL pre-filter",
+  },
+  {
+    step: "05",
+    stage: "RANKING",
+    title: "Cross-encoder reranking",
+    description:
+      "Re-score candidate passages so the highest-signal evidence reaches the model context window first.",
+    spec: "Top-50 → Top-6 · High precision",
+  },
+  {
+    step: "06",
+    stage: "GROUNDING",
+    title: "Citations & evaluation",
+    description:
+      "Link every claim back to its source passage and run automated faithfulness and recall suites before every release.",
+    spec: "Inline [1] cites · Golden evals",
+  },
+];
+
+const PIPELINE_STAGES = [
+  {
+    id: "ingest",
+    step: "01",
+    label: "Ingest & normalize",
+    timing: "Sync · Event-driven",
+    summary: "Parse raw PDFs, Markdown, and SQL records into clean markdown blocks with source, section, and permission metadata.",
+    input: "vendor_contract_v4.pdf (28 pages, 4 tables)",
+    output: "42 structured blocks · acl: [org:acme, role:legal]",
+  },
+  {
+    id: "embed",
+    step: "02",
+    label: "Split & embed",
+    timing: "~42ms / doc",
+    summary: "Generate dense embeddings alongside sparse BM25 tokens so both conceptual questions and exact identifiers match.",
+    input: "42 structured blocks + heading hierarchy",
+    output: "Dense 1536-d vectors + BM25 lexical index",
+  },
+  {
+    id: "retrieve",
+    step: "03",
+    label: "Retrieve & rerank",
+    timing: "31ms p95",
+    summary: "Apply row-level ACL filters before vector lookup, fuse semantic + keyword hits, and rerank down to the strongest passages.",
+    input: "Query + user token (org:acme, role:legal)",
+    output: "Top 5 verified chunks (score ≥ 0.91)",
+  },
+  {
+    id: "generate",
+    step: "04",
+    label: "Generate with evidence",
+    timing: "100% cited",
+    summary: "Assemble a strict grounded prompt that cites exact source IDs and refuses gracefully when evidence is missing.",
+    input: "Top 5 verified chunks + citation schema",
+    output: "Grounded answer with clickable [1] [2] sources",
+  },
+];
 
 const standards: NumberedStandardsSectionData = {
   eyebrow: "Built for trustworthy answers",
@@ -201,87 +322,18 @@ const faq: ServicePageData["faq"] = {
   ],
 };
 
-function RagHeroSection() {
-  return (
-    <section
-      aria-labelledby="rag-heading"
-      className="relative isolate overflow-hidden border-b border-[var(--border-light)] bg-[#f0f1ff] dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)]"
-    >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(73,66,201,.055)_1px,transparent_1px),linear-gradient(to_bottom,rgba(73,66,201,.055)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:linear-gradient(to_bottom,black,transparent)]"
-      />
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_62%_72%_at_50%_0%,rgba(73,66,201,.12),transparent_72%)]"
-      />
-      <svg
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 h-full w-full opacity-50 dark:opacity-30"
-        viewBox="0 0 1440 560"
-        preserveAspectRatio="xMidYMid slice"
-        fill="none"
-      >
-        <path
-          d="M-40 390C130 330 210 430 360 380S585 275 730 325s214 106 357 44 227-129 397-55"
-          stroke="var(--tone-4942c9)"
-          strokeOpacity=".22"
-          strokeWidth="1.5"
-        />
-        <path
-          d="M-35 435C135 375 230 475 375 425s216-103 359-53 211 107 357 45 226-129 392-55"
-          stroke="var(--tone-4942c9)"
-          strokeOpacity=".12"
-          strokeWidth="1"
-        />
-        <circle cx="360" cy="380" r="4" fill="var(--tone-4942c9)" fillOpacity=".42" />
-        <circle cx="730" cy="325" r="5" fill="var(--tone-4942c9)" fillOpacity=".55" />
-        <circle cx="1087" cy="369" r="4" fill="var(--tone-4942c9)" fillOpacity=".4" />
-      </svg>
-      <div className="relative mx-auto flex min-h-[520px] w-[min(1160px,calc(100%-48px))] flex-col items-center justify-center py-20 text-center max-[560px]:min-h-[500px] max-[560px]:w-[calc(100%-32px)] max-[560px]:py-16">
-        <p className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--border-light)] bg-white/80 px-3 py-1 font-mono text-[9px] font-semibold tracking-[.14em] text-[var(--text-muted)] uppercase dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] dark:text-[var(--text-muted-light)]">
-          <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
-          {hero.badge}
-        </p>
-        <h1
-          className="m-0 max-w-[920px] font-sans text-[clamp(44px,7vw,82px)] font-semibold leading-[.99] tracking-[-.055em] text-[var(--text-hero)] dark:text-[var(--text-light-hero)]"
-          id="rag-heading"
-        >
-          {hero.title.first}
-          <br />
-          <span className="text-[var(--tone-4942c9)]">{hero.title.second}</span>
-        </h1>
-        <p className="mt-6 mb-0 max-w-[680px] text-[15px] leading-[1.7] text-[var(--text-body)] dark:text-[var(--text-light-muted)] max-[560px]:text-[13px]">
-          {hero.description}
-        </p>
-        <div className="mt-8 flex flex-wrap justify-center gap-3">
-          <Link
-            className="inline-flex min-h-11 items-center gap-2 rounded-[5px] bg-[var(--accent)] px-5 text-[12px] font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
-            href={hero.primaryCta.href}
-          >
-            {hero.primaryCta.label} <span aria-hidden="true">→</span>
-          </Link>
-          <Link
-            className="inline-flex min-h-11 items-center rounded-[5px] border border-[var(--border-light)] bg-white/80 px-5 text-[12px] font-semibold text-[var(--text-primary)] transition-colors hover:bg-white dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] dark:text-[var(--text-light)]"
-            href={hero.secondaryCta.href}
-          >
-            {hero.secondaryCta.label}
-          </Link>
-        </div>
-        <ul className="mt-8 mb-0 flex flex-wrap justify-center gap-x-6 gap-y-2 p-0 text-[10px] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]">
-          {hero.highlights.map((item) => (
-            <li className="flex items-center gap-1.5" key={item}>
-              <span className="text-[var(--accent)]" aria-hidden="true">✓</span>
-              {item}
-            </li>
-          ))}
-        </ul>
-      </div>
-    </section>
-  );
-}
+const bottomCta: ServicePageData["bottomCta"] = {
+  heading: "Ready to ground your AI in trusted company knowledge?",
+  description:
+    "Share your document sources, permission requirements, and target accuracy bar — we will design a retrieval pipeline you can verify.",
+  primaryCta: { label: "Plan a RAG system", href: "/contact?topic=ai" },
+  secondaryCta: { label: "Explore Vector Databases", href: "/ai/vector-database" },
+};
 
 function RagProblemSection() {
+  const [activeTab, setActiveTab] = useState(RAG_DEMOS[0].id);
+  const current = RAG_DEMOS.find((d) => d.id === activeTab) ?? RAG_DEMOS[0];
+
   const challenges = [
     "Tables, scans, and complex files need structure-aware extraction.",
     "Content changes over time, so indexes need a reliable refresh path.",
@@ -290,30 +342,164 @@ function RagProblemSection() {
 
   return (
     <section className="border-b border-[var(--border-light)] bg-white py-20 dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] max-[560px]:py-12">
-      <div className="mx-auto grid w-[min(1160px,calc(100%-48px))] grid-cols-[.9fr_1.1fr] items-start gap-14 max-[900px]:grid-cols-1 max-[900px]:gap-7 max-[560px]:w-[calc(100%-32px)]">
+      <div className="mx-auto grid w-[min(1160px,calc(100%-48px))] grid-cols-[0.9fr_1.1fr] items-start gap-12 max-[960px]:grid-cols-1 max-[960px]:gap-8 max-[560px]:w-[calc(100%-32px)]">
         <div>
-          <p className="mb-3 font-mono text-[9px] font-semibold tracking-[.15em] text-[var(--accent)] uppercase">
+          <p className="mb-3 font-mono text-[9.5px] font-semibold tracking-[.15em] text-[var(--accent)] uppercase">
             Beyond the demo
           </p>
-          <h2 className="m-0 font-sans text-[clamp(30px,4vw,48px)] font-semibold leading-[1.06] tracking-[-.045em] text-[var(--text-heading)] dark:text-[var(--text-light)]">
+          <h2 className="m-0 font-sans text-[clamp(30px,4vw,46px)] font-semibold leading-[1.06] tracking-[-.045em] text-[var(--text-heading)] dark:text-[var(--text-light)]">
             Your knowledge base is messier than a demo dataset.
           </h2>
-        </div>
-        <div>
-          <p className="m-0 text-[15px] leading-[1.7] text-[var(--text-body)] dark:text-[var(--text-muted-light)]">
+          <p className="mt-4 mb-0 text-[14.5px] leading-[1.7] text-[var(--text-body)] dark:text-[var(--text-muted-light)]">
             Production retrieval has to make sense of the documents and systems
             your team actually uses. A plausible answer is not enough if it
-            comes from stale context, misses an important table, or exposes
-            material to the wrong person.
+            comes from stale context, misses a table, or exposes material to the
+            wrong person.
           </p>
           <ul className="mt-6 mb-0 divide-y divide-[var(--border-light)] border-y border-[var(--border-light)] p-0 dark:divide-[var(--border-dark)] dark:border-[var(--border-dark)]">
             {challenges.map((challenge, index) => (
-              <li className="grid grid-cols-[32px_1fr] gap-3 py-4 text-[12px] leading-[1.6] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]" key={challenge}>
-                <span className="font-mono text-[9px] font-semibold text-[var(--accent)]">0{index + 1}</span>
+              <li
+                key={challenge}
+                className="flex items-start gap-3 py-3.5 text-[13px] leading-[1.55] text-[var(--text-body)] dark:text-[var(--text-muted-light)]"
+              >
+                <span className="mt-0.5 font-mono text-[10px] font-semibold text-[var(--accent)]">
+                  0{index + 1}
+                </span>
                 <span>{challenge}</span>
               </li>
             ))}
           </ul>
+        </div>
+
+        {/* Interactive RAG Retrieval & Citation Inspector */}
+        <div className="overflow-hidden rounded-2xl border border-[var(--border-light)] bg-white shadow-[0_24px_60px_-24px_rgba(15,23,42,0.16)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)]">
+          <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border-light)] bg-[#fafafb] px-4 py-3 dark:border-[var(--border-dark)] dark:bg-[#141720]">
+            <span className="font-mono text-[10px] font-bold tracking-[.12em] text-[var(--text-heading)] uppercase dark:text-[var(--text-light)]">
+              GROUNDED RETRIEVAL PREVIEW
+            </span>
+            <div className="flex items-center gap-1">
+              {RAG_DEMOS.map((demo) => (
+                <button
+                  key={demo.id}
+                  type="button"
+                  onClick={() => setActiveTab(demo.id)}
+                  className={`cursor-pointer rounded-md px-2.5 py-1 font-mono text-[10px] font-semibold transition-colors ${
+                    activeTab === demo.id
+                      ? "bg-[var(--accent)] text-white"
+                      : "text-[var(--text-muted)] hover:bg-black/5 dark:hover:bg-white/10"
+                  }`}
+                >
+                  {demo.label}
+                </button>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-4 p-5">
+            <div className="rounded-xl border border-[var(--border-light)] bg-[#fcfcfd] p-3.5 dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)]">
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <span className="font-mono text-[9.5px] font-semibold tracking-wider text-[var(--text-muted)] uppercase">
+                  User Query
+                </span>
+                <span className="rounded-full bg-emerald-50 px-2 py-0.5 font-mono text-[9.5px] font-semibold text-emerald-700 dark:bg-emerald-950/50 dark:text-emerald-300">
+                  ACL: {current.acl}
+                </span>
+              </div>
+              <p className="mt-1.5 mb-0 text-[13.5px] font-medium text-[var(--text-heading)] dark:text-[var(--text-light)]">
+                &ldquo;{current.query}&rdquo;
+              </p>
+            </div>
+
+            <div className="rounded-xl border border-[var(--accent)]/20 bg-[#fff7f7] p-4 dark:border-[var(--accent)]/30 dark:bg-[var(--accent)]/10">
+              <div className="mb-1.5 flex items-center gap-2 font-mono text-[9.5px] font-semibold tracking-wider text-[var(--accent)] uppercase">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+                Verified Answer
+              </div>
+              <p className="m-0 text-[13px] leading-[1.65] text-[var(--text-primary)] dark:text-[var(--text-light)]">
+                {current.answer}
+              </p>
+            </div>
+
+            <div>
+              <div className="mb-2 font-mono text-[9.5px] font-semibold tracking-wider text-[var(--text-muted)] uppercase">
+                Retrieved &amp; Reranked Sources
+              </div>
+              <div className="space-y-2">
+                {current.chunks.map((chunk) => (
+                  <div
+                    key={chunk.id}
+                    className="flex items-center justify-between gap-3 rounded-lg border border-[var(--border-light)] bg-white px-3.5 py-2.5 dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)]"
+                  >
+                    <div className="min-w-0">
+                      <div className="flex items-center gap-2">
+                        <span className="inline-flex h-4 w-4 shrink-0 items-center justify-center rounded bg-[var(--accent)]/10 font-mono text-[9.5px] font-bold text-[var(--accent)]">
+                          {chunk.id}
+                        </span>
+                        <span className="truncate font-mono text-[11px] font-semibold text-[var(--text-heading)] dark:text-[var(--text-light)]">
+                          {chunk.doc}
+                        </span>
+                      </div>
+                      <div className="mt-0.5 pl-6 text-[11px] text-[var(--text-muted)]">
+                        {chunk.section}
+                      </div>
+                    </div>
+                    <span className="shrink-0 rounded bg-[#f4f4f5] px-2 py-0.5 font-mono text-[10px] font-semibold text-[var(--text-primary)] dark:bg-white/10 dark:text-[var(--text-light)]">
+                      score {chunk.score}
+                    </span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+function RetrievalStackSection() {
+  return (
+    <section className="bg-[#0f1117] py-20 text-white max-[560px]:py-14">
+      <div className="mx-auto w-[min(1160px,calc(100%-48px))] max-[560px]:w-[calc(100%-32px)]">
+        <div className="flex flex-wrap items-end justify-between gap-6">
+          <div className="max-w-[600px]">
+            <p className="mb-2.5 font-mono text-[10px] font-semibold tracking-[.15em] text-[var(--accent)] uppercase">
+              The retrieval stack
+            </p>
+            <h2 className="m-0 font-sans text-[clamp(28px,3.6vw,42px)] font-bold leading-[1.08] tracking-[-.04em] text-white">
+              Build the pieces your corpus actually needs.
+            </h2>
+          </div>
+          <p className="m-0 max-w-[400px] text-[13.5px] leading-[1.65] text-white/65">
+            From messy source files to ranked context, every stage affects whether
+            a model can find and cite the right evidence.
+          </p>
+        </div>
+
+        <div className="mt-12 grid grid-cols-3 gap-5 max-[900px]:grid-cols-2 max-[560px]:grid-cols-1">
+          {RETRIEVAL_STACK.map((item) => (
+            <div
+              key={item.step}
+              className="flex flex-col justify-between rounded-2xl border border-white/10 bg-[#161922] p-6 transition-colors hover:border-[var(--accent)]/50"
+            >
+              <div>
+                <div className="flex items-center justify-between gap-2">
+                  <span className="rounded-md bg-[var(--accent)]/15 px-2.5 py-1 font-mono text-[9.5px] font-semibold tracking-wider text-[var(--accent)]">
+                    {item.step} · {item.stage}
+                  </span>
+                </div>
+                <h3 className="mt-4 mb-2 font-sans text-[18px] font-semibold tracking-[-.02em] text-white">
+                  {item.title}
+                </h3>
+                <p className="m-0 text-[13.5px] leading-[1.65] text-white/65">
+                  {item.description}
+                </p>
+              </div>
+              <div className="mt-5 border-t border-white/10 pt-3 font-mono text-[10.5px] text-white/50">
+                {item.spec}
+              </div>
+            </div>
+          ))}
         </div>
       </div>
     </section>
@@ -321,58 +507,92 @@ function RagProblemSection() {
 }
 
 function RagPipelineSection() {
+  const [activeStage, setActiveStage] = useState(PIPELINE_STAGES[2].id);
+  const current = PIPELINE_STAGES.find((s) => s.id === activeStage) ?? PIPELINE_STAGES[0];
+
   return (
     <section
-      className="border-y border-[var(--border-light)] bg-[var(--surface-hero)]/45 py-16 dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] max-[560px]:py-12"
+      className="border-b border-[var(--border-light)] bg-[#fafafa] py-20 dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] max-[560px]:py-14"
       id="rag-pipeline"
     >
       <div className="mx-auto w-[min(1160px,calc(100%-48px))] max-[560px]:w-[calc(100%-32px)]">
-        <div className="max-w-[620px]">
-          <p className="mb-2 font-mono text-[9px] font-semibold tracking-[.15em] text-[var(--accent)] uppercase">
-            How retrieval works
+        <div className="max-w-[640px]">
+          <p className="mb-2 font-mono text-[9.5px] font-semibold tracking-[.15em] text-[var(--accent)] uppercase">
+            Retrieval pipeline
           </p>
-          <h2 className="m-0 font-sans text-[clamp(27px,3.2vw,38px)] font-semibold leading-[1.12] tracking-[-.04em] text-[var(--text-heading)] dark:text-[var(--text-light)]">
-            Build a reliable path from source to answer.
+          <h2 className="m-0 font-sans text-[clamp(27px,3.4vw,40px)] font-semibold leading-[1.1] tracking-[-.04em] text-[var(--text-heading)] dark:text-[var(--text-light)]">
+            Trace every answer from source document to citation.
           </h2>
-          <p className="mt-3 mb-0 text-[13px] leading-[1.65] text-[var(--text-body)] dark:text-[var(--text-muted-light)]">
-            Prepare knowledge for search, find the best supporting passages,
-            then return a response that makes its evidence visible.
+          <p className="mt-3 mb-0 text-[14px] leading-[1.65] text-[var(--text-body)] dark:text-[var(--text-muted-light)]">
+            Select any stage below to inspect how raw documents are parsed, filtered,
+            and verified before a model writes a single token.
           </p>
         </div>
-        <EngineeringPipeline steps={pipeline} />
-      </div>
-    </section>
-  );
-}
 
-function ProjectCtaSection() {
-  return (
-    <section className="border-t border-[var(--border-light)] bg-white py-16 dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] max-[560px]:py-12">
-      <div className="mx-auto flex w-[min(1160px,calc(100%-48px))] items-center justify-between gap-8 rounded-xl border border-[var(--border-light)] bg-[var(--surface-hero)]/55 p-8 dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] max-[700px]:flex-col max-[700px]:items-start max-[560px]:w-[calc(100%-32px)] max-[560px]:p-5">
-        <div className="max-w-[650px]">
-          <p className="mb-2 font-mono text-[9px] font-semibold tracking-[.15em] text-[var(--accent)] uppercase">
-            Start with your data
-          </p>
-          <h2 className="m-0 font-sans text-[clamp(26px,3vw,36px)] font-semibold leading-[1.12] tracking-[-.035em] text-[var(--text-heading)] dark:text-[var(--text-light)]">
-            Turn trusted knowledge into useful answers.
-          </h2>
-          <p className="mt-3 mb-0 text-[12px] leading-[1.65] text-[var(--text-body)] dark:text-[var(--text-muted-light)]">
-            Tell us what sources you need to connect and what a good answer
-            should look like. We&apos;ll help scope a measurable first release.
-          </p>
-          <Link
-            className="mt-4 inline-flex text-[11px] font-semibold text-[var(--accent)] hover:underline"
-            href="/ai/private-llm"
-          >
-            Need a private model deployment? <span className="ml-1" aria-hidden="true">→</span>
-          </Link>
+        {/* Interactive 4-stage selector */}
+        <div className="mt-10 grid grid-cols-4 gap-3 max-[860px]:grid-cols-2 max-[520px]:grid-cols-1">
+          {PIPELINE_STAGES.map((stage) => {
+            const isActive = stage.id === activeStage;
+            return (
+              <button
+                key={stage.id}
+                type="button"
+                onClick={() => setActiveStage(stage.id)}
+                className={`cursor-pointer rounded-xl border p-4 text-left transition-all ${
+                  isActive
+                    ? "border-[var(--accent)] bg-white shadow-[0_12px_30px_-14px_rgba(220,38,38,0.28)] dark:bg-[var(--surface-dark)]"
+                    : "border-[var(--border-light)] bg-white/70 hover:bg-white dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)]/60"
+                }`}
+              >
+                <div className="flex items-center justify-between gap-2">
+                  <span
+                    className={`font-mono text-[10px] font-bold ${
+                      isActive ? "text-[var(--accent)]" : "text-[var(--text-muted)]"
+                    }`}
+                  >
+                    STEP {stage.step}
+                  </span>
+                  <span className="rounded bg-black/[0.04] px-2 py-0.5 font-mono text-[9.5px] text-[var(--text-muted)] dark:bg-white/10">
+                    {stage.timing}
+                  </span>
+                </div>
+                <div className="mt-2 font-sans text-[14.5px] font-semibold text-[var(--text-heading)] dark:text-[var(--text-light)]">
+                  {stage.label}
+                </div>
+              </button>
+            );
+          })}
         </div>
-        <Link
-          className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-[5px] bg-[var(--accent)] px-5 text-[12px] font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
-          href="/contact?topic=ai"
-        >
-          Talk to an AI engineer <span aria-hidden="true">→</span>
-        </Link>
+
+        {/* Stage Trace Detail Card */}
+        <div className="mt-4 rounded-2xl border border-[var(--border-light)] bg-white p-6 shadow-xs dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)]">
+          <div className="grid grid-cols-[1.15fr_1fr] items-center gap-8 max-[820px]:grid-cols-1 max-[820px]:gap-5">
+            <div>
+              <div className="font-mono text-[10px] font-semibold tracking-[.12em] text-[var(--accent)] uppercase">
+                Stage {current.step} · {current.label}
+              </div>
+              <p className="mt-2 mb-0 text-[14px] leading-[1.7] text-[var(--text-body)] dark:text-[var(--text-muted-light)]">
+                {current.summary}
+              </p>
+            </div>
+            <div className="space-y-2.5 rounded-xl border border-[var(--border-light)] bg-[#fcfcfd] p-4 font-mono text-[11px] dark:border-[var(--border-dark)] dark:bg-[#12151e]">
+              <div className="flex items-start justify-between gap-3">
+                <span className="shrink-0 text-[var(--text-muted)]">INPUT</span>
+                <span className="text-right font-semibold text-[var(--text-heading)] dark:text-[var(--text-light)]">
+                  {current.input}
+                </span>
+              </div>
+              <div className="border-t border-[var(--border-light)] pt-2.5 dark:border-[var(--border-dark)]">
+                <div className="flex items-start justify-between gap-3">
+                  <span className="shrink-0 text-[var(--accent)]">OUTPUT</span>
+                  <span className="text-right font-semibold text-[var(--text-heading)] dark:text-[var(--text-light)]">
+                    {current.output}
+                  </span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );
@@ -381,14 +601,15 @@ function ProjectCtaSection() {
 export function RagPageSections() {
   return (
     <>
-      <RagHeroSection />
+      <LlmSystemsHero headingId="rag-heading" {...hero} />
+      <ServiceStatsBar stats={stats} />
       <RagProblemSection />
-      <GridCardsSection data={capabilities} />
+      <RetrievalStackSection />
       <RagPipelineSection />
       <NumberedStandardsSection data={standards} />
       <ProcessCardsSection data={process} />
-      <FaqAccordionSection faq={faq} />
-      <ProjectCtaSection />
+      <FaqAccordionSection faq={faq} variant="split" />
+      <BottomCtaSection bottomCta={bottomCta} />
     </>
   );
 }
