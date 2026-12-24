@@ -8,6 +8,7 @@ import {
 } from "@/components/services/hero-and-stats";
 import { LlmSystemsHero } from "@/components/services/llm-systems-hero";
 import { EngineeringPipeline } from "@/components/services/engineering-pipeline";
+import { BottomCtaSection } from "@/components/services/process-and-faq";
 import { FaqAccordionSection } from "@/components/services/faq-accordion";
 import {
   GridCardsSection,
@@ -503,33 +504,6 @@ function PrivateArchitectureSection() {
   );
 }
 
-function ProjectCtaSection() {
-  return (
-    <section className="border-t border-[var(--border-light)] bg-white py-16 dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] max-[560px]:py-12">
-      <div className="mx-auto flex w-[min(1160px,calc(100%-48px))] items-center justify-between gap-8 rounded-xl border border-[var(--border-light)] bg-[var(--surface-hero)]/55 p-8 dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] max-[700px]:flex-col max-[700px]:items-start max-[560px]:w-[calc(100%-32px)] max-[560px]:p-5">
-        <div className="max-w-[650px]">
-          <p className="mb-2 font-mono text-[9px] font-semibold tracking-[.15em] text-[var(--accent)] uppercase">
-            Start with your requirements
-          </p>
-          <h2 className="m-0 font-sans text-[clamp(26px,3vw,36px)] font-semibold leading-[1.12] tracking-[-.035em] text-[var(--text-heading)] dark:text-[var(--text-light)]">
-            Find the right boundary for your private AI system.
-          </h2>
-          <p className="mt-3 mb-0 text-[12px] leading-[1.65] text-[var(--text-body)] dark:text-[var(--text-muted-light)]">
-            Bring your use case, data constraints, and deployment preferences.
-            We&apos;ll help scope a sensible first step.
-          </p>
-        </div>
-        <Link
-          className="inline-flex min-h-11 shrink-0 items-center gap-2 rounded-[5px] bg-[var(--accent)] px-5 text-[12px] font-semibold text-white transition-colors hover:bg-[var(--accent-hover)]"
-          href="/contact?topic=ai"
-        >
-          Talk to an AI engineer <span aria-hidden="true">→</span>
-        </Link>
-      </div>
-    </section>
-  );
-}
-
 export function PrivateLlmPageSections() {
   return (
     <>
@@ -542,7 +516,15 @@ export function PrivateLlmPageSections() {
       <NumberedStandardsSection data={safeguards} />
       <ProcessCardsSection data={process} />
       <FaqAccordionSection faq={faq} />
-      <ProjectCtaSection />
+      <BottomCtaSection
+        bottomCta={{
+          heading: "Find the right boundary for your private AI system.",
+          description:
+            "Bring your use case, data constraints, and deployment preferences. We'll help scope a sensible first step.",
+          primaryCta: { label: "Talk to an AI engineer", href: "/contact?topic=ai" },
+          secondaryCta: { label: "Explore AI Services", href: "/ai" },
+        }}
+      />
     </>
   );
 }
