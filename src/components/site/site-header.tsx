@@ -10,6 +10,7 @@ import {
   siDeepseek,
   siDotnet,
   siFlutter,
+  siGo,
   siGooglecloud,
   siGooglegemini,
   siJavascript,
@@ -17,15 +18,19 @@ import {
   siLaravel,
   siMeta,
   siMistralai,
+  siMongodb,
+  siMysql,
   siNextdotjs,
   siNodedotjs,
   siOpenjdk,
   siPhp,
+  siPostgresql,
   siPython,
   siPytorch,
   siQwen,
   siReact,
-  siSnowflake,
+  siRedis,
+  siSupabase,
   siTensorflow,
   siVuedotjs,
   type SimpleIcon,
@@ -41,27 +46,104 @@ import {
 
 type MenuName = keyof typeof menuGroups | "Services" | "AI Development" | "Technologies";
 
+const megaMenuMeta: Record<
+  keyof typeof menuGroups,
+  {
+    eyebrow: string;
+    title: string;
+    body: string;
+    ctaLabel: string;
+    ctaHref: string;
+    footerLinks?: { label: string; href: string }[];
+  }
+> = {
+  Industries: {
+    eyebrow: "DOMAIN FIRST",
+    title: "We learn your workflow before we model it",
+    body: "Regulated, operational, or high-volume — the constraints belong in the schema, not in a training doc.",
+    ctaLabel: "Talk about your domain",
+    ctaHref: "/contact?topic=domain",
+  },
+  About: {
+    eyebrow: "REAL CONVERSATIONS",
+    title: "Talk with a technical lead",
+    body: "No SDR, no discovery gauntlet. The person on the call is the one who scopes the build.",
+    ctaLabel: "Request a call",
+    ctaHref: "/contact",
+    footerLinks: [
+      { label: "OPEN THE COST CALCULATOR", href: "/software-cost-calculator" },
+      { label: "ENGINEERING BLOG", href: "/engineering-blog" },
+      { label: "TALK TO AN ENGINEER", href: "/contact" },
+    ],
+  },
+};
+
 function MegaMenu({ name }: { name: keyof typeof menuGroups }) {
+  const meta = megaMenuMeta[name];
+
   return (
-    <div className="absolute left-0 top-full z-40 hidden w-screen border-b border-[var(--border-light)] bg-white/[.98] bg-[linear-gradient(to_right,var(--grid-line-strong)_1px,transparent_1px)] bg-[length:20%_100%] px-[max(6vw,calc((100vw-1160px)/2))] py-[34px] shadow-[0_16px_28px_var(--shadow-menu)] group-hover/nav:block group-focus-within/nav:block dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] dark:bg-none max-[760px]:fixed max-[760px]:top-[96px] max-[760px]:max-h-[calc(100vh-110px)] max-[760px]:overflow-y-auto max-[760px]:bg-white max-[760px]:px-[6vw] max-[760px]:py-6 dark:max-[760px]:bg-[var(--surface-dark)]">
-      <div className="mx-auto grid max-w-[1160px] grid-cols-3 gap-8 max-[760px]:grid-cols-2 max-[760px]:gap-x-5 max-[760px]:gap-y-[26px]">
+    <div className="fixed left-0 right-0 top-[60px] z-40 hidden border-b border-[var(--border-light)] bg-white/[.98] bg-[linear-gradient(to_right,var(--grid-line-strong)_1px,transparent_1px)] bg-[length:12.5%_100%] px-[max(6vw,calc((100vw-1160px)/2))] pt-7 pb-5 shadow-[0_16px_28px_var(--shadow-menu)] group-hover/nav:block group-focus-within/nav:block dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] dark:bg-none max-[760px]:top-[96px] max-[760px]:max-h-[calc(100vh-110px)] max-[760px]:overflow-y-auto max-[760px]:bg-white max-[760px]:px-[6vw] max-[760px]:py-6 dark:max-[760px]:bg-[var(--surface-dark)]">
+      <div className="mx-auto grid max-w-[1160px] grid-cols-[1fr_1fr_1fr_.86fr] gap-x-8 max-[900px]:grid-cols-3 max-[760px]:grid-cols-2 max-[760px]:gap-x-5 max-[760px]:gap-y-[26px]">
         {menuGroups[name].map((group) => (
-          <div className="flex flex-col items-start gap-[9px]" key={group.heading}>
+          <div className="flex flex-col items-start gap-[10px]" key={group.heading}>
             <h2 className="mb-1.5 font-mono text-[9px] font-bold tracking-[.16em] text-[var(--text-muted)] uppercase dark:text-[var(--text-muted-light)]">
               {group.heading}
             </h2>
             {group.links.map((label) => (
-              <a className="text-[11px] leading-[1.4] text-[var(--text-muted)] hover:text-[var(--accent)] dark:text-[var(--text-muted-light)]" href={pageHref(label)} key={label}>
-                {label}
+              <a
+                className="group/item inline-flex items-center gap-2 text-[11px] leading-[1.4] text-[var(--text-primary)] transition-colors hover:text-[var(--accent)] dark:text-[var(--text-light)]"
+                href={pageHref(label)}
+                key={label}
+              >
+                <span className="h-1.5 w-1.5 shrink-0 rounded-full bg-[var(--border-light)] transition-colors group-hover/item:bg-[var(--accent)]" aria-hidden="true" />
+                <span>{label}</span>
               </a>
             ))}
           </div>
         ))}
+
+        {/* Right Callout Card */}
+        <div className="flex flex-col justify-between rounded-xl border border-[var(--border-light)] bg-[#F8F8F7] p-5 dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] max-[900px]:col-span-3 max-[900px]:mt-4 max-[760px]:col-span-2">
+          <div>
+            <div className="font-mono text-[9px] font-semibold tracking-[.16em] text-[var(--text-muted)] uppercase dark:text-[var(--text-muted-light)]">
+              {meta.eyebrow}
+            </div>
+            <div className="mt-2 text-[14px] font-bold leading-snug text-[var(--text-primary)] dark:text-white">
+              {meta.title}
+            </div>
+            <p className="mt-2 text-[11px] leading-[1.55] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]">
+              {meta.body}
+            </p>
+          </div>
+          <a
+            href={meta.ctaHref}
+            className="mt-5 inline-flex w-fit items-center gap-2 rounded-[6px] border border-[var(--border-light)] bg-white px-3.5 py-2 text-[11px] font-semibold text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:text-[var(--accent)] dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] dark:text-white"
+          >
+            <span>{meta.ctaLabel}</span>
+            <span aria-hidden="true">&rarr;</span>
+          </a>
+        </div>
       </div>
-      <a className="mx-auto mt-7 flex max-w-[1160px] items-center justify-between border-t border-[var(--border-light)] pt-4 text-[10px] text-[var(--text-muted)] dark:border-[var(--border-dark)] dark:text-[var(--text-muted-light)]" href="/contact">
-        <span>Bring us the problem, not the spec</span>
-        <b className="font-semibold text-[var(--text-primary)] dark:text-white">Talk to an engineer <i className="ml-2 text-sm text-[var(--accent)] not-italic">↗</i></b>
-      </a>
+
+      {meta.footerLinks ? (
+        <div className="mx-auto mt-7 flex max-w-[1160px] flex-wrap items-center gap-x-8 gap-y-2 border-t border-[var(--border-light)] pt-4 font-mono text-[9.5px] font-semibold tracking-[.1em] text-[var(--text-muted)] dark:border-[var(--border-dark)] dark:text-[var(--text-muted-light)]">
+          {meta.footerLinks.map((f) => (
+            <a
+              key={f.label}
+              href={f.href}
+              className="inline-flex items-center gap-1.5 transition-colors hover:text-[var(--accent)]"
+            >
+              <span>{f.label}</span>
+              <span aria-hidden="true">&rarr;</span>
+            </a>
+          ))}
+        </div>
+      ) : (
+        <a className="mx-auto mt-7 flex max-w-[1160px] items-center justify-between border-t border-[var(--border-light)] pt-4 text-[10px] text-[var(--text-muted)] dark:border-[var(--border-dark)] dark:text-[var(--text-muted-light)]" href="/contact">
+          <span>Bring us the problem, not the spec</span>
+          <b className="font-semibold text-[var(--text-primary)] dark:text-white">Talk to an engineer <i className="ml-2 text-sm text-[var(--accent)] not-italic">↗</i></b>
+        </a>
+      )}
     </div>
   );
 }
@@ -234,6 +316,7 @@ const technologyIcons: Record<string, Pick<SimpleIcon, "hex" | "path">> = {
   "Node.js": siNodedotjs,
   PHP: siPhp,
   Laravel: siLaravel,
+  "Go (Golang)": siGo,
   JavaScript: siJavascript,
   React: siReact,
   Angular: siAngular,
@@ -243,9 +326,14 @@ const technologyIcons: Record<string, Pick<SimpleIcon, "hex" | "path">> = {
   Android: siAndroid,
   "React Native": siReact,
   Flutter: siFlutter,
+  Databases: siPostgresql,
+  PostgreSQL: siPostgresql,
+  Supabase: siSupabase,
+  MongoDB: siMongodb,
+  Redis: siRedis,
+  MySQL: siMysql,
   "Google Cloud": siGooglecloud,
   Databricks: siDatabricks,
-  Snowflake: siSnowflake,
   Kubernetes: siKubernetes,
 };
 

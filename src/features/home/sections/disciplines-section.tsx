@@ -89,9 +89,17 @@ export function DisciplinesSection() {
   return (
     <section className="mx-auto mt-[150px] w-[calc(100%-48px)] max-w-[1160px] border-t border-[var(--tone-171b1d)] bg-white bg-[linear-gradient(to_right,var(--grid-line)_1px,transparent_1px)] bg-[length:8.333%_100%] dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] max-[560px]:mt-8 max-[560px]:w-[calc(100%-32px)]">
       <div className="grid grid-cols-[26%_74%] border-b border-[var(--border-light)] px-[14px] py-5 dark:border-[var(--border-dark)] max-[760px]:grid-cols-[100px_1fr] max-[560px]:grid-cols-[58px_1fr] max-[560px]:px-[9px] max-[560px]:py-4">
-        <div className="pr-4 max-[760px]:pr-3">
-          <div className="font-sans text-[clamp(82px,10.2vw,136px)] leading-[.82] font-medium tracking-[-.09em] text-[var(--accent-number)] max-[560px]:text-[66px]">01</div>
-          <div className="mt-5 font-mono text-[9px] leading-[1.4] font-medium tracking-[.12em] text-[var(--text-muted)] uppercase dark:text-[var(--text-muted-light)] max-[560px]:mt-3 max-[560px]:text-[7px]">Software development services</div>
+        <div className="pr-4 pt-2 max-[760px]:pr-3">
+          <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--accent)] text-white shadow-sm max-[560px]:h-10 max-[560px]:w-10">
+            <svg className="h-6 w-6 max-[560px]:h-4 max-[560px]:w-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5" />
+              <rect x="14" y="3" width="7" height="7" rx="1.5" />
+              <rect x="3" y="14" width="7" height="7" rx="1.5" />
+              <rect x="14" y="14" width="7" height="7" rx="1.5" />
+            </svg>
+          </div>
+          <div className="mt-4 font-mono text-xs font-bold tracking-[.08em] text-[var(--text-primary)] uppercase dark:text-white max-[560px]:hidden">12 Disciplines</div>
+          <div className="mt-1 font-mono text-[11px] leading-[1.4] font-medium tracking-[.08em] text-[var(--text-secondary)] uppercase dark:text-zinc-300 max-[560px]:mt-2 max-[560px]:text-[8px]">Software development services</div>
         </div>
         <div className="pt-1">
           <h2 className="m-0 max-w-[850px] text-[clamp(42px,5vw,68px)] leading-[.98] font-medium tracking-[-.058em] text-[var(--text-heading)] dark:text-[var(--text-light)] max-[560px]:text-[35px]">
