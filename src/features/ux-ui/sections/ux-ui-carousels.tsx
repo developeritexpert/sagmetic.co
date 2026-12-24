@@ -8,23 +8,32 @@ const projects = [
   {
     name: "Analytics workspace",
     category: "Product design · Data",
+    summary:
+      "Unified telemetry, cohort retention, and real-time KPI filtering designed for operations teams working across dense datasets.",
     image: "/projects/analytics.webp",
     imageAlt: "Analytics product interface",
-    color: "bg-[#f0f2f4]",
+    accent: "from-sky-500/20 via-indigo-500/10 to-transparent",
+    pill: "border-sky-400/30 bg-sky-500/15 text-sky-300",
   },
   {
     name: "Property experience",
     category: "Web design · Real estate",
+    summary:
+      "High-conversion listing discovery, interactive valuation flows, and luxury editorial typography crafted for mobile and desktop.",
     image: "/projects/real-estate.webp",
     imageAlt: "Real estate website design",
-    color: "bg-[#f5efe8]",
+    accent: "from-amber-500/20 via-orange-500/10 to-transparent",
+    pill: "border-amber-400/30 bg-amber-500/15 text-amber-300",
   },
   {
     name: "Video collaboration",
     category: "Product design · Collaboration",
+    summary:
+      "Low-friction meeting rooms, live participant controls, and threaded side-notes engineered for distributed product teams.",
     image: "/projects/video-meet.webp",
     imageAlt: "Video collaboration product interface",
-    color: "bg-[#eaf0ef]",
+    accent: "from-emerald-500/20 via-teal-500/10 to-transparent",
+    pill: "border-emerald-400/30 bg-emerald-500/15 text-emerald-300",
   },
 ];
 
@@ -59,7 +68,7 @@ function CarouselArrow({
   return (
     <button
       aria-label={direction === "previous" ? "Previous slide" : "Next slide"}
-      className="grid h-10 w-10 place-items-center border border-[var(--border-light)] bg-white text-[var(--text-primary)] transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white disabled:cursor-not-allowed disabled:opacity-40 dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] dark:text-[var(--text-light)]"
+      className="grid h-10 w-10 place-items-center rounded-lg border border-white/15 bg-white/5 text-white transition-colors hover:border-[var(--accent)] hover:bg-[var(--accent)] hover:text-white disabled:cursor-not-allowed disabled:opacity-40"
       onClick={onClick}
       type="button"
     >
@@ -83,28 +92,32 @@ function CarouselArrow({
 
 export function ProjectCarousel() {
   const [activeSlide, setActiveSlide] = useState(0);
-  const slides = projects.map((_, index) => [
-    ...projects.slice(index),
-    ...projects.slice(0, index),
-  ]);
   const showSlide = (index: number) => {
-    setActiveSlide((index + slides.length) % slides.length);
+    setActiveSlide((index + projects.length) % projects.length);
   };
 
   return (
     <section
       aria-labelledby="ux-projects-heading"
-      className="border-y border-[var(--border-light)] bg-[#f7f7f5] py-20 dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] max-[760px]:py-14 max-[560px]:py-11"
+      className="relative overflow-hidden border-y border-slate-800 bg-[#0B0F17] py-20 text-white max-[760px]:py-14 max-[560px]:py-11"
       id="work"
     >
-      <div className="mx-auto w-[min(1160px,calc(100%-48px))] max-[560px]:w-[calc(100%-32px)]">
-        <div className="mb-8 flex items-end justify-between gap-6 max-[560px]:items-start max-[560px]:flex-col">
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0"
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse 65% 60% at 85% 15%, rgba(220, 38, 38, 0.18), transparent 65%), radial-gradient(circle at 15% 85%, rgba(56, 189, 248, 0.14), transparent 55%)",
+        }}
+      />
+      <div className="relative mx-auto w-[min(1160px,calc(100%-48px))] max-[560px]:w-[calc(100%-32px)]">
+        <div className="mb-10 flex items-end justify-between gap-6 max-[560px]:items-start max-[560px]:flex-col">
           <div>
-            <p className="mb-2 font-mono text-[9px] font-semibold tracking-[.15em] text-[var(--accent)] uppercase">
+            <p className="mb-2 font-mono text-[10px] font-semibold tracking-[.15em] text-red-400 uppercase">
               Selected work
             </p>
             <h2
-              className="m-0 text-[clamp(32px,4vw,48px)] leading-[1.05] font-semibold tracking-[-.05em] text-[var(--text-heading)] dark:text-[var(--text-light)]"
+              className="m-0 text-[clamp(32px,4vw,48px)] leading-[1.05] font-semibold tracking-[-.05em] text-white"
               id="ux-projects-heading"
             >
               Featured projects
@@ -112,7 +125,7 @@ export function ProjectCarousel() {
           </div>
           <div className="flex items-center gap-5">
             <Link
-              className="inline-flex items-center gap-2 pb-1 text-[10px] font-semibold text-[var(--text-primary)] transition-colors hover:text-[var(--accent)] dark:text-[var(--text-light)]"
+              className="inline-flex items-center gap-2 pb-1 text-[11px] font-semibold text-slate-300 transition-colors hover:text-white"
               href="/portfolio"
             >
               Recent projects <span aria-hidden="true">↗</span>
@@ -130,61 +143,69 @@ export function ProjectCarousel() {
           </div>
         </div>
 
-        <div aria-live="polite" className="overflow-hidden">
+        <div aria-live="polite" className="overflow-hidden rounded-2xl border border-white/10 bg-[#121824] shadow-2xl">
           <div
             className="flex transition-transform duration-700 ease-[cubic-bezier(.22,.68,0,1)] motion-reduce:transition-none"
             style={{ transform: `translateX(-${activeSlide * 100}%)` }}
           >
-            {slides.map((slide, slideIndex) => (
+            {projects.map((project, slideIndex) => (
               <div
                 aria-hidden={activeSlide !== slideIndex}
-                className="grid w-full shrink-0 grid-cols-3 gap-5 max-[760px]:grid-cols-1"
-                key={slideIndex}
+                className="grid w-full shrink-0 grid-cols-1 items-center gap-8 p-6 sm:p-8 lg:grid-cols-12"
+                key={project.name}
               >
-                {slide.map((project, itemIndex) => (
-                  <article className="group min-w-0" key={`${slideIndex}-${project.name}`}>
-                    <div className={`relative aspect-[1.18] overflow-hidden ${project.color}`}>
-                      <Image
-                        alt={project.imageAlt}
-                        className="object-cover transition-transform duration-500 group-hover:scale-[1.035]"
-                        fill
-                        sizes="(max-width: 760px) calc(100vw - 32px), 360px"
-                        src={project.image}
-                      />
-                      <span className="absolute top-3 left-3 grid h-8 w-8 place-items-center border border-white/60 bg-white/80 font-mono text-[8px] text-[#303638] backdrop-blur-sm">
-                        0{itemIndex + 1}
+                <div className={`relative aspect-[16/10] overflow-hidden rounded-xl border border-white/10 bg-gradient-to-br p-2 lg:col-span-7 ${project.accent}`}>
+                  <div className="relative h-full w-full overflow-hidden rounded-lg">
+                    <Image
+                      alt={project.imageAlt}
+                      className="object-cover"
+                      fill
+                      sizes="(max-width: 1024px) calc(100vw - 64px), 640px"
+                      src={project.image}
+                    />
+                  </div>
+                </div>
+
+                <div className="flex flex-col justify-between lg:col-span-5">
+                  <div>
+                    <div className="flex items-center justify-between gap-3">
+                      <span className={`inline-flex rounded-full border px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider ${project.pill}`}>
+                        {project.category}
+                      </span>
+                      <span className="font-mono text-xs font-bold text-slate-500">
+                        0{slideIndex + 1} / 0{projects.length}
                       </span>
                     </div>
-                    <div className="flex items-start justify-between gap-3 pt-4">
-                      <div>
-                        <h3 className="m-0 text-[14px] font-semibold tracking-[-.025em] text-[var(--text-heading)] dark:text-[var(--text-light)]">
-                          {project.name}
-                        </h3>
-                        <p className="mt-1 mb-0 font-mono text-[8px] tracking-[.08em] text-[var(--text-muted)] uppercase dark:text-[var(--text-muted-light)]">
-                          {project.category}
-                        </p>
-                      </div>
-                      <span
-                        aria-hidden="true"
-                        className="grid h-8 w-8 shrink-0 place-items-center border border-[var(--border-light)] text-[var(--text-primary)] transition-colors group-hover:border-[var(--accent)] group-hover:bg-[var(--accent)] group-hover:text-white dark:border-[var(--border-dark)] dark:text-[var(--text-light)]"
-                      >
-                        ↗
-                      </span>
-                    </div>
-                  </article>
-                ))}
+
+                    <h3 className="mt-5 text-2xl font-extrabold tracking-tight text-white sm:text-3xl">
+                      {project.name}
+                    </h3>
+                    <p className="mt-3 text-sm leading-relaxed text-slate-300 sm:text-base">
+                      {project.summary}
+                    </p>
+                  </div>
+
+                  <div className="mt-8 border-t border-white/10 pt-5">
+                    <Link
+                      href="/portfolio"
+                      className="inline-flex items-center gap-2 font-mono text-xs font-semibold text-red-400 transition-colors hover:text-white"
+                    >
+                      Inspect full case study <span aria-hidden="true">↗</span>
+                    </Link>
+                  </div>
+                </div>
               </div>
             ))}
           </div>
         </div>
 
-        <div className="mt-6 flex justify-center gap-2" aria-label="Project slides">
-          {slides.map((_, index) => (
+        <div className="mt-7 flex justify-center gap-2" aria-label="Project slides">
+          {projects.map((project, index) => (
             <button
               aria-current={activeSlide === index ? "true" : undefined}
-              aria-label={`Show project slide ${index + 1}`}
-              className={`h-2 rounded-full transition-all ${activeSlide === index ? "w-6 bg-[var(--accent)]" : "w-2 bg-[var(--border-light)] hover:bg-[var(--accent)] dark:bg-[var(--border-dark)]"}`}
-              key={index}
+              aria-label={`Show ${project.name}`}
+              className={`h-2 rounded-full transition-all ${activeSlide === index ? "w-7 bg-[var(--accent)]" : "w-2 bg-white/20 hover:bg-white/40"}`}
+              key={project.name}
               onClick={() => showSlide(index)}
               type="button"
             />

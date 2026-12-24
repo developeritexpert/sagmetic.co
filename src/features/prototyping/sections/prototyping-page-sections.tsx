@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
+import { BottomCtaSection } from "@/components/services/process-and-faq";
 import { ViewportAnimation } from "@/components/viewport-animation";
 
 const capabilities = [
@@ -501,35 +502,6 @@ function PrototypeExamplesSection() {
   );
 }
 
-function StartCtaSection() {
-  return (
-    <section className="relative isolate overflow-hidden border-t border-[#303a3d] bg-[#111719] py-20 text-white max-[760px]:py-14 max-[560px]:py-11">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_90%_at_78%_50%,rgba(220,46,39,.17),transparent_70%),linear-gradient(to_right,rgba(255,255,255,.035)_1px,transparent_1px)] bg-[size:auto,58px_100%]" />
-      <ViewportAnimation className="prototype-reveal">
-        <div className="relative mx-auto flex w-[min(1160px,calc(100%-48px))] items-end justify-between gap-10 max-[760px]:items-start max-[760px]:flex-col max-[760px]:gap-6 max-[560px]:w-[calc(100%-32px)]">
-          <div className="max-w-[730px]">
-            <p className="mb-3 font-mono text-[9px] font-semibold tracking-[.15em] text-[#ff938b] uppercase">Ready to explore the idea?</p>
-            <h2 className="m-0 text-[clamp(36px,5.2vw,62px)] leading-[1.02] font-semibold tracking-[-.06em]">
-              Give your next product a first draft.
-            </h2>
-            <p className="mt-4 mb-0 max-w-[590px] text-[12px] leading-[1.75] text-[#c3cccc]">
-              Bring a question, a sketch, or a product flow that needs a fresh
-              look. We&apos;ll help you shape a prototype that makes the next
-              decision easier.
-            </p>
-          </div>
-          <Link
-            className="inline-flex min-h-12 shrink-0 items-center gap-4 bg-[var(--accent)] px-5 text-[11px] font-semibold text-white transition-all duration-300 hover:-translate-y-0.5 hover:bg-[var(--accent-deep)] hover:shadow-[0_10px_30px_rgba(220,46,39,.25)]"
-            href="/contact?topic=prototyping"
-          >
-            Start a conversation <ArrowIcon />
-          </Link>
-        </div>
-      </ViewportAnimation>
-    </section>
-  );
-}
-
 export function PrototypingPageSections() {
   return (
     <>
@@ -539,7 +511,15 @@ export function PrototypingPageSections() {
       <CapabilitySection />
       <ProcessSection />
       <PrototypeExamplesSection />
-      <StartCtaSection />
+      <BottomCtaSection
+        bottomCta={{
+          heading: "Give your next product a first draft.",
+          description:
+            "Bring a question, a sketch, or a product flow that needs a fresh look. We'll help you shape a prototype that makes the next decision easier.",
+          primaryCta: { label: "Start a conversation", href: "/contact?topic=prototyping" },
+          secondaryCta: { label: "View Case Studies", href: "/portfolio" },
+        }}
+      />
     </>
   );
 }

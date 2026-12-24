@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { BottomCtaSection } from "@/components/services/process-and-faq";
+import ScrollStack, { ScrollStackItem } from "@/components/ui/ScrollStack";
 
 const KEY_METRICS = [
   { value: "315", label: "Builds Shipped" },
@@ -26,7 +27,7 @@ const ACCORDION_CASES = [
     id: "groupon",
     brand: "Groupon",
     logo: "/clients/groupon.svg",
-    image: "/agent-development/production-stack.webp",
+    image: "/ai-devlopment/edge-network.webp",
     overlay: "from-[#09090B] via-[#09090B]/85 to-[#09090B]/30",
     metric: "4.1x Faster Sync",
     category: "GLOBAL SUPPLY CHAIN & MERCHANT OPS",
@@ -60,18 +61,18 @@ const ACCORDION_CASES = [
     id: "pepsico",
     brand: "PepsiCo",
     logo: "/clients/pepsi.svg",
-    image: "/ai-devlopment/edge-network.webp",
-    overlay: "from-[#18181B] via-[#18181B]/85 to-[#18181B]/30",
+    image: "",
+    overlay: "",
     metric: "Real-Time Fleet",
     category: "DISTRIBUTION & FIELD TELEMETRY",
     summary:
       "Delivered real-time route visibility, distributor reporting portals, and mobile field-sync applications for regional operations teams.",
     tags: ["TypeScript", "Python", "PostgreSQL", "GCP"],
-    bg: "bg-[#18181B]",
+    bg: "bg-[#1E1B4B]",
     text: "text-white",
-    muted: "text-zinc-300",
+    muted: "text-indigo-100",
     pill: "bg-white/10 text-white border-white/20",
-    tabBg: "bg-[#18181B] text-white",
+    tabBg: "bg-[#1E1B4B] text-white",
   },
   {
     id: "emoov",
@@ -106,6 +107,40 @@ const ACCORDION_CASES = [
     muted: "text-slate-700",
     pill: "bg-white/85 text-[#1E40AF] border-blue-300",
     tabBg: "bg-[#BFDBFE] text-[#1E3A8A]",
+  },
+  {
+    id: "oracle",
+    brand: "Oracle",
+    logo: "/clients/oracle.png",
+    image: "/agent-development/production-stack.webp",
+    overlay: "from-[#D1FAE5] via-[#D1FAE5]/88 to-[#D1FAE5]/35",
+    metric: "Zero-Downtime",
+    category: "CLOUD DATA & MIGRATION",
+    summary:
+      "Modernized legacy enterprise reporting pipelines into modular TypeScript APIs with automated reconciliation and multi-region failover.",
+    tags: ["TypeScript", "PostgreSQL", "Kubernetes", "Terraform"],
+    bg: "bg-[#D1FAE5]",
+    text: "text-[#09090B]",
+    muted: "text-emerald-950/80",
+    pill: "bg-white/85 text-[#065F46] border-emerald-300",
+    tabBg: "bg-[#A7F3D0] text-[#065F46]",
+  },
+  {
+    id: "lawco",
+    brand: "LAW.co",
+    logo: "/clients/lawco.svg",
+    image: "/ai-devlopment/team-sandbox.webp",
+    overlay: "from-[#EDE9FE] via-[#EDE9FE]/88 to-[#EDE9FE]/35",
+    metric: "Citation RAG",
+    category: "LEGALTECH & DOCUMENT AI",
+    summary:
+      "Engineered tenant-isolated legal document review, contract redlining, and citation-grounded RAG workflows for enterprise counsel.",
+    tags: ["Next.js", "Python", "pgvector", "Claude"],
+    bg: "bg-[#EDE9FE]",
+    text: "text-[#09090B]",
+    muted: "text-violet-950/80",
+    pill: "bg-white/85 text-[#5B21B6] border-violet-300",
+    tabBg: "bg-[#DDD6FE] text-[#5B21B6]",
   },
 ];
 
@@ -332,13 +367,11 @@ export function PortfolioPageSections() {
   const [activeAccordion, setActiveAccordion] = useState(0);
   const [activeWebIdx, setActiveWebIdx] = useState(0);
   const [activeMilestone, setActiveMilestone] = useState(0);
-  const [activeStackIdx, setActiveStackIdx] = useState(0);
   const [barsVisible, setBarsVisible] = useState(false);
 
   const barsRef = useRef<HTMLDivElement | null>(null);
   const pageSectionRef = useRef<HTMLElement | null>(null);
   const pageCardRef = useRef<HTMLDivElement | null>(null);
-  const stackSectionRef = useRef<HTMLElement | null>(null);
 
   useEffect(() => {
     let rafId = 0;
@@ -352,20 +385,14 @@ export function PortfolioPageSections() {
         const vh = window.innerHeight || 900;
         // Late-start IN animation only (no OUT animation):
         // Stays tilted until rect.top passes 68% of viewport, stands upright by 20%
-        const start = vh * 0.68;
-        const end = vh * 0.2;
-        const progress = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
-        const tilt = 1 - progress;
-        cardEl.style.transform = `perspective(1500px) rotateX(${(tilt * 34).toFixed(2)}deg) scale(${(0.92 + progress * 0.08).toFixed(3)}) translateY(${(tilt * 24).toFixed(1)}px)`;
-      }
-
-      const stackEl = stackSectionRef.current;
-      if (stackEl) {
-        const rect = stackEl.getBoundingClientRect();
-        const scrollable = Math.max(1, stackEl.offsetHeight - (window.innerHeight || 900));
-        const stackPct = Math.min(1, Math.max(0, -rect.top / scrollable));
-        const nextIdx = stackPct < 0.34 ? 0 : stackPct < 0.68 ? 1 : 2;
-        setActiveStackIdx((prev) => (prev === nextIdx ? prev : nextIdx));
+        const start = vh * 0.72;
+        const end = -vh * 0.05;
+        const raw = Math.min(1, Math.max(0, (start - rect.top) / (start - end)));
+        const eased = 1 - Math.pow(1 - raw, 2.2);
+        const tilt = 1 - eased;
+        const deg = tilt * 48;
+        const sc = 0.86 + eased * 0.14;
+        cardEl.style.transform = `perspective(900px) rotateX(${deg.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
       }
     };
 
@@ -433,62 +460,68 @@ export function PortfolioPageSections() {
         }
       `}</style>
 
-      {/* SECTION 01 — ATMOSPHERIC HERO + INFINITE CLIENT MARQUEE (#overview) */}
+      {/* SECTION 01 — SPLIT HERO WITH CASE-STUDY COLLAGE + AURA (#overview) */}
       <section
         id="overview"
         className="relative overflow-hidden border-b border-[#E4E4E2] bg-[#FAF9F7]"
       >
-        {/* Full-bleed Hero Background Image */}
-        <img
-          src="/work/hero.webp"
-          alt=""
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-0 h-full w-full object-cover object-bottom"
-        />
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#FAF9F7]/75 via-[#FAF9F7]/25 to-white/65"
+          className="pointer-events-none absolute inset-0"
+          style={{
+            backgroundImage:
+              "radial-gradient(ellipse 55% 65% at 75% 45%, rgba(220, 38, 38, 0.14), transparent 70%), radial-gradient(circle at 20% 20%, rgba(220, 38, 38, 0.06), transparent 45%)",
+          }}
         />
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white/90 to-transparent"
-        />
+        <div className="relative z-10 mx-auto w-[min(1240px,calc(100%-48px))] pt-4 pb-10 max-[560px]:w-[calc(100%-32px)] lg:pt-5 lg:pb-12">
+          <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-12">
+            <div className="lg:col-span-6 lg:pt-4">
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-[var(--border-light)] bg-white px-3 py-1 font-mono text-[10px] font-medium tracking-[.04em] text-[var(--text-muted)]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
+                <span>Selected Work &amp; Case Studies · 315+ Production Builds</span>
+              </div>
 
-        <div className="relative z-10 mx-auto w-[min(1160px,calc(100%-48px))] pt-14 pb-16 max-[560px]:w-[calc(100%-32px)] lg:pt-20 lg:pb-24">
-          <div className="max-w-4xl">
-            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-[var(--border-light)] bg-white px-3 py-1 font-mono text-[10px] font-medium tracking-[.04em] text-[var(--text-muted)]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" aria-hidden="true" />
-              <span>Selected Work &amp; Case Studies · 315+ Production Builds</span>
+              <h1 className="text-4xl font-extrabold leading-[1.02] tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[60px]">
+                Software designed for{" "}
+                <span className="text-[var(--accent)]">real-world scale</span>,
+                not slide decks.
+              </h1>
+
+              <p className="mt-5 max-w-xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+                Custom software, AI platforms, and web engineering{" "}
+                <span className="rounded bg-[var(--accent-soft)] px-2 py-0.5 font-semibold text-[var(--accent)]">
+                  shipped to production
+                </span>{" "}
+                for Groupon, Staples, PepsiCo, emoov, Monumetric, and venture-backed
+                founders.
+              </p>
+
+              <div className="mt-7 flex flex-wrap items-center gap-3.5">
+                <Link
+                  href="/contact?topic=portfolio"
+                  className="inline-flex min-h-10 items-center justify-center rounded-[6px] bg-[var(--accent)] px-5 text-[12.5px] font-semibold text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]"
+                >
+                  Start a Project &rarr;
+                </Link>
+                <a
+                  href="#flagship"
+                  className="inline-flex min-h-10 items-center justify-center rounded-[6px] border border-[var(--border-light)] bg-white px-5 text-[12.5px] font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--surface-hover)]"
+                >
+                  Explore Case Studies
+                </a>
+              </div>
             </div>
 
-            <h1 className="text-4xl font-extrabold leading-[1.02] tracking-tight text-[var(--text-primary)] sm:text-6xl lg:text-[64px]">
-              Software designed for{" "}
-              <span className="text-[var(--accent)]">real-world scale</span>,
-              not slide decks.
-            </h1>
-
-            <p className="mt-6 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
-              Custom software, AI platforms, and web engineering{" "}
-              <span className="rounded bg-[var(--accent-soft)] px-2 py-0.5 font-semibold text-[var(--accent)]">
-                shipped to production
-              </span>{" "}
-              for Groupon, Staples, PepsiCo, emoov, Monumetric, and venture-backed
-              founders.
-            </p>
-
-            <div className="mt-8 flex flex-wrap items-center gap-3.5">
-              <Link
-                href="/contact?topic=portfolio"
-                className="inline-flex min-h-10 items-center justify-center rounded-[6px] bg-[var(--accent)] px-5 text-[12.5px] font-semibold text-white shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:bg-[var(--accent-hover)]"
-              >
-                Start a Project &rarr;
-              </Link>
-              <a
-                href="#flagship"
-                className="inline-flex min-h-10 items-center justify-center rounded-[6px] border border-[var(--border-light)] bg-white px-5 text-[12.5px] font-semibold text-[var(--text-primary)] transition-colors hover:bg-[var(--surface-hover)]"
-              >
-                Explore Case Studies
-              </a>
+            <div className="relative lg:col-span-6">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-6 rounded-full bg-gradient-to-tr from-[#DC2626]/20 via-amber-400/10 to-sky-400/15 blur-3xl"
+              />
+              <img
+                src="/work/hero-bg.webp"
+                alt="Sagmetic Infotech production case studies collage"
+                className="relative mx-auto -my-4 h-auto w-full max-w-[630px] object-contain mix-blend-multiply"
+              />
             </div>
           </div>
         </div>
@@ -533,16 +566,20 @@ export function PortfolioPageSections() {
                 >
                   {isActive ? (
                     <>
-                      <img
-                        src={item.image}
-                        alt=""
-                        aria-hidden="true"
-                        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right transition-transform duration-700 group-hover:scale-105"
-                      />
-                      <div
-                        aria-hidden="true"
-                        className={`pointer-events-none absolute inset-0 bg-gradient-to-r ${item.overlay}`}
-                      />
+                      {item.image ? (
+                        <>
+                          <img
+                            src={item.image}
+                            alt=""
+                            aria-hidden="true"
+                            className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right transition-transform duration-700 group-hover:scale-105"
+                          />
+                          <div
+                            aria-hidden="true"
+                            className={`pointer-events-none absolute inset-0 bg-gradient-to-r ${item.overlay}`}
+                          />
+                        </>
+                      ) : null}
 
                       <div className="relative z-10 flex h-full w-full flex-col justify-between">
                         <div className="flex w-full items-start justify-between gap-4">
@@ -871,12 +908,12 @@ export function PortfolioPageSections() {
             </div>
           </div>
 
-          {/* Standalone White Page Card (No Monitor Frame — Stands Up Smoothly On Scroll In) */}
+          {/* Standalone White Page Card (Compact Centered Perspective Showcase) */}
           <div
             ref={pageCardRef}
-            className="mx-auto origin-bottom rounded-2xl border border-white/60 bg-white text-[#09090B] shadow-[0_32px_80px_rgba(0,0,0,0.28)] will-change-transform"
+            className="mx-auto max-w-[920px] origin-bottom rounded-2xl border border-white/60 bg-white text-[#09090B] shadow-[0_32px_80px_rgba(0,0,0,0.28)] transition-transform duration-150 ease-out will-change-transform"
             style={{
-              transform: "perspective(1500px) rotateX(34deg) scale(0.92) translateY(24px)",
+              transform: "perspective(900px) rotateX(48deg) scale(0.86)",
             }}
           >
             {/* Minimal Page Top Nav */}
@@ -1043,40 +1080,29 @@ export function PortfolioPageSections() {
         </div>
       </section>
 
-      {/* SECTION 06 — 3 LIGHT-BLUE SCROLL-STACKING CARDS */}
-      <section
-        ref={stackSectionRef}
-        className="border-b border-[#E4E4E2] bg-white lg:h-[210vh]"
-      >
-        <div className="mx-auto w-[min(1160px,calc(100%-48px))] py-16 max-[560px]:w-[calc(100%-32px)] lg:sticky lg:top-16 lg:py-12">
-          <div className="mb-4 flex flex-wrap items-end justify-between gap-4">
-            <div className="max-w-2xl">
-              <div className="mb-2 font-mono text-xs font-semibold uppercase tracking-widest text-blue-600">
-                WHY IT HOLDS UP
-              </div>
-              <h2 className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-                Three engineering layers built to outlast launch
-              </h2>
+      {/* SECTION 06 — 3 LIGHT-BLUE REACT BITS SCROLLSTACK CARDS */}
+      <section className="border-b border-[#E4E4E2] bg-white pt-16 pb-12 lg:pt-24 lg:pb-16">
+        <div className="mx-auto w-[min(1160px,calc(100%-48px))] max-[560px]:w-[calc(100%-32px)]">
+          <div className="mb-10 max-w-2xl">
+            <div className="mb-2 font-mono text-xs font-semibold uppercase tracking-widest text-blue-600">
+              WHY IT HOLDS UP
             </div>
-
-            <div className="flex items-center gap-2 font-mono text-xs text-slate-500">
-              {[0, 1, 2].map((step) => (
-                <button
-                  key={step}
-                  type="button"
-                  onClick={() => setActiveStackIdx(step)}
-                  className={`h-2 rounded-full transition-all duration-300 ${
-                    activeStackIdx === step
-                      ? "w-7 bg-blue-600"
-                      : "w-2 bg-blue-200 hover:bg-blue-300"
-                  }`}
-                  aria-label={`Focus layer ${step + 1}`}
-                />
-              ))}
-            </div>
+            <h2 className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
+              Four engineering layers built to outlast launch
+            </h2>
           </div>
 
-          <div className="relative mx-auto h-[520px] w-full sm:h-[440px] lg:h-[430px]">
+          <ScrollStack
+            useWindowScroll
+            itemDistance={64}
+            itemStackDistance={46}
+            stackPosition="16%"
+            itemScale={0.035}
+            baseScale={0.92}
+            dimAmount={0.06}
+            holdDistance={140}
+            smoothScroll={false}
+          >
             {[
               {
                 num: "01",
@@ -1111,58 +1137,52 @@ export function PortfolioPageSections() {
                   "100% Git & infrastructure ownership",
                 ],
               },
-            ].map((card, idx) => {
-              const offset = idx - activeStackIdx;
-              const absOffset = Math.abs(offset);
-              const isActive = offset === 0;
-              const zIndex = 30 - absOffset * 10;
-              const translateY = offset * 48;
+              {
+                num: "04",
+                tag: "AI & SCALE READINESS",
+                title: "Built-in evals, FinOps & seamless handover",
+                desc: "As traffic and AI usage grow, you stay in control. Automated cost guardrails, model eval harnesses, and clear documentation let your internal team scale effortlessly.",
+                points: [
+                  "Automated LLM evals & prompt regression gates",
+                  "Cloud FinOps & query cost optimization",
+                  "Clean runbooks & internal team onboarding",
+                ],
+              },
+            ].map((card) => (
+              <ScrollStackItem
+                key={card.num}
+                itemClassName="!h-auto !min-h-[16rem] !border !border-blue-200 !bg-[#EFF6FF] !p-7 sm:!p-9"
+              >
+                <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
+                  <div className="lg:col-span-7">
+                    <div className="flex items-center gap-3">
+                      <span className="inline-flex rounded-full border border-blue-200 bg-white px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-blue-700">
+                        {card.num} &bull; {card.tag}
+                      </span>
+                    </div>
+                    <h3 className="mt-3 text-2xl font-extrabold leading-snug tracking-tight text-[#0F172A] sm:text-3xl">
+                      {card.title}
+                    </h3>
+                    <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-700 sm:text-base">
+                      {card.desc}
+                    </p>
+                  </div>
 
-              return (
-                <div
-                  key={card.num}
-                  onClick={() => setActiveStackIdx(idx)}
-                  style={{
-                    zIndex,
-                    transform: `translateY(${translateY}px)`,
-                  }}
-                  className={`absolute inset-x-0 top-24 cursor-pointer rounded-3xl border p-7 transition-all duration-500 ease-out sm:p-9 ${
-                    isActive
-                      ? "border-blue-300 bg-[#EFF6FF] shadow-[0_22px_50px_rgba(37,99,235,0.14)]"
-                      : "border-blue-200 bg-[#DBEAFE] shadow-md"
-                  }`}
-                >
-                  <div className="grid grid-cols-1 items-center gap-6 lg:grid-cols-12">
-                    <div className="lg:col-span-7">
-                      <div className="flex items-center gap-3">
-                        <span className="inline-flex rounded-full border border-blue-200 bg-white px-3 py-1 font-mono text-[10px] font-bold uppercase tracking-wider text-blue-700">
-                          {card.num} &bull; {card.tag}
-                        </span>
+                  <div className="space-y-2 lg:col-span-5">
+                    {card.points.map((pt) => (
+                      <div
+                        key={pt}
+                        className="flex items-center gap-3 rounded-xl border border-blue-200/80 bg-white/95 px-4 py-2.5 text-xs font-semibold text-[#0F172A] sm:text-sm"
+                      >
+                        <span className="h-2 w-2 shrink-0 rounded-full bg-blue-600" />
+                        <span>{pt}</span>
                       </div>
-                      <h3 className="mt-3 text-2xl font-extrabold leading-snug tracking-tight text-[#0F172A] sm:text-3xl">
-                        {card.title}
-                      </h3>
-                      <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-700 sm:text-base">
-                        {card.desc}
-                      </p>
-                    </div>
-
-                    <div className="space-y-2 lg:col-span-5">
-                      {card.points.map((pt) => (
-                        <div
-                          key={pt}
-                          className="flex items-center gap-3 rounded-xl border border-blue-200/80 bg-white/95 px-4 py-2.5 text-xs font-semibold text-[#0F172A] sm:text-sm"
-                        >
-                          <span className="h-2 w-2 shrink-0 rounded-full bg-blue-600" />
-                          <span>{pt}</span>
-                        </div>
-                      ))}
-                    </div>
+                    ))}
                   </div>
                 </div>
-              );
-            })}
-          </div>
+              </ScrollStackItem>
+            ))}
+          </ScrollStack>
         </div>
       </section>
 

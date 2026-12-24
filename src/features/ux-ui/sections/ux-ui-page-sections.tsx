@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Image from "next/image";
+import { BottomCtaSection } from "@/components/services/process-and-faq";
 import { ViewportAnimation } from "@/components/viewport-animation";
 import {
   DesignPrinciplesCarousel,
@@ -146,11 +147,17 @@ function ProductPreview() {
 function UxUiHero() {
   return (
     <section className="relative overflow-hidden border-b border-[var(--border-light)] bg-[#fbfaf8] dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)]">
+      <img
+        src="/UI-Ux/hero%20bg.webp"
+        alt=""
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 h-full w-full object-cover object-right"
+      />
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(24,30,32,.035)_1px,transparent_1px),linear-gradient(to_bottom,rgba(24,30,32,.035)_1px,transparent_1px)] bg-[size:56px_56px] [mask-image:linear-gradient(to_bottom,black,transparent)]"
+        className="pointer-events-none absolute inset-0 bg-gradient-to-r from-[#fbfaf8] via-[#fbfaf8]/80 to-transparent max-[900px]:from-[#fbfaf8]/95 max-[900px]:via-[#fbfaf8]/85"
       />
-      <div className="relative mx-auto grid min-h-[650px] w-[min(1160px,calc(100%-48px))] grid-cols-[1fr_1.04fr] items-center gap-10 py-16 max-[900px]:min-h-0 max-[900px]:grid-cols-1 max-[900px]:gap-3 max-[900px]:py-14 max-[560px]:w-[calc(100%-32px)] max-[560px]:py-11">
+      <div className="relative mx-auto flex min-h-[650px] w-[min(1160px,calc(100%-48px))] items-center py-16 max-[900px]:min-h-0 max-[900px]:py-14 max-[560px]:w-[calc(100%-32px)] max-[560px]:py-11">
         <div className="relative z-10 max-w-[535px]">
           <p className="mb-6 flex items-center gap-2 font-mono text-[9px] font-semibold tracking-[.15em] text-[var(--accent)] uppercase max-[560px]:mb-4">
             <span className="h-px w-7 bg-[var(--accent)]" />
@@ -186,7 +193,6 @@ function UxUiHero() {
             ))}
           </div>
         </div>
-        <ProductPreview />
       </div>
     </section>
   );
@@ -197,50 +203,14 @@ function JourneySection() {
     <section className="bg-white py-24 dark:bg-[var(--surface-dark)] max-[760px]:py-16 max-[560px]:py-12">
       <ViewportAnimation className="ux-ui-reveal">
         <div className="mx-auto grid w-[min(1160px,calc(100%-48px))] grid-cols-[.92fr_1.08fr] items-center gap-16 max-[900px]:grid-cols-1 max-[900px]:gap-9 max-[560px]:w-[calc(100%-32px)]">
-          <div className="relative min-h-[360px] overflow-hidden border border-[var(--border-light)] bg-[#f7f6f3] p-8 dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)] max-[560px]:min-h-[280px] max-[560px]:p-5">
-            <div
-              aria-hidden="true"
-              className="absolute inset-0 bg-[radial-gradient(ellipse_at_55%_45%,rgba(220,46,39,.14),transparent_58%),linear-gradient(to_right,var(--grid-line)_1px,transparent_1px),linear-gradient(to_bottom,var(--grid-line)_1px,transparent_1px)] bg-[size:auto,36px_36px,36px_36px]"
+          <div className="relative aspect-[4/3] overflow-hidden rounded-2xl border border-[var(--border-light)] bg-[#f7f6f3] shadow-sm dark:border-[var(--border-dark)] dark:bg-[var(--surface-raised-dark)]">
+            <Image
+              alt="Customer journey and UX architecture"
+              className="object-cover"
+              fill
+              sizes="(max-width: 900px) calc(100vw - 32px), 520px"
+              src="/UI-Ux/2.webp"
             />
-            <div className="relative grid h-full min-h-[300px] place-items-center max-[560px]:min-h-[230px]">
-              <div className="absolute h-[190px] w-[190px] rounded-full border border-dashed border-[var(--accent)]/30 motion-safe:animate-[rotate-full_36s_linear_infinite] max-[560px]:h-[150px] max-[560px]:w-[150px]" />
-              <div className="absolute h-[132px] w-[132px] rounded-full border border-[var(--accent)]/20 max-[560px]:h-[104px] max-[560px]:w-[104px]" />
-              <div className="relative grid h-[76px] w-[76px] place-items-center rounded-full bg-[var(--accent)] text-center text-[10px] leading-tight font-semibold text-white shadow-[0_8px_24px_rgba(220,46,39,.25)] max-[560px]:h-16 max-[560px]:w-16">
-                Your
-                <br />
-                customer
-              </div>
-              {[
-                ["Discover", "top-[15%] left-[12%]"],
-                ["Explore", "top-[14%] right-[8%]"],
-                ["Choose", "right-[5%] bottom-[15%]"],
-                ["Return", "bottom-[13%] left-[12%]"],
-              ].map(([label, position]) => (
-                <span
-                  className={`absolute ${position} rounded-full border border-[var(--border-light)] bg-white px-3 py-2 font-mono text-[8px] font-medium tracking-[.08em] text-[var(--text-muted)] uppercase shadow-sm dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] dark:text-[var(--text-muted-light)]`}
-                  key={label}
-                >
-                  {label}
-                </span>
-              ))}
-            </div>
-            <div className="relative border-t border-[var(--border-light)] pt-4 dark:border-[var(--border-dark)]">
-              <p className="mb-3 font-mono text-[8px] font-semibold tracking-[.12em] text-[var(--text-muted)] uppercase dark:text-[var(--text-muted-light)]">
-                A few teams we&apos;ve worked with
-              </p>
-              <div className="flex items-center justify-between gap-4">
-                {clientLogos.slice(0, 4).map((logo) => (
-                  <Image
-                    alt={logo.name}
-                    className="h-5 max-w-[72px] object-contain grayscale opacity-60"
-                    height={40}
-                    key={logo.name}
-                    src={logo.src}
-                    width={120}
-                  />
-                ))}
-              </div>
-            </div>
           </div>
           <div>
             <p className="mb-3 font-mono text-[9px] font-semibold tracking-[.15em] text-[var(--accent)] uppercase">
@@ -369,34 +339,6 @@ function OutcomesSection() {
   );
 }
 
-function ContactCtaSection() {
-  return (
-    <section className="relative overflow-hidden bg-[#171b1d] py-[82px] text-white max-[760px]:py-14 max-[560px]:py-11">
-      <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-[linear-gradient(to_right,rgba(255,255,255,.055)_1px,transparent_1px),linear-gradient(to_bottom,rgba(255,255,255,.04)_1px,transparent_1px)] bg-[size:56px_56px]" />
-      <ViewportAnimation className="ux-ui-reveal">
-        <div className="relative mx-auto flex w-[min(1160px,calc(100%-48px))] items-end justify-between gap-10 max-[760px]:items-start max-[760px]:flex-col max-[760px]:gap-6 max-[560px]:w-[calc(100%-32px)]">
-          <div className="max-w-[720px]">
-            <p className="mb-3 font-mono text-[9px] font-semibold tracking-[.15em] text-[#ff938b] uppercase">Bring us the rough idea.</p>
-            <h2 className="m-0 text-[clamp(36px,5.2vw,62px)] leading-[1.02] font-semibold tracking-[-.06em]">
-              Let&apos;s make it feel right.
-            </h2>
-            <p className="mt-4 mb-0 max-w-[590px] text-[13px] leading-[1.7] text-[#c2c8c8]">
-              Share what you&apos;re working on and what your customers need.
-              We&apos;ll help you find a clear, useful direction for the next step.
-            </p>
-          </div>
-          <Link
-            className="inline-flex min-h-12 shrink-0 items-center gap-4 bg-[var(--accent)] px-5 text-[11px] font-semibold text-white transition-colors hover:bg-[var(--accent-deep)]"
-            href="/contact?topic=design"
-          >
-            Contact us <ArrowIcon />
-          </Link>
-        </div>
-      </ViewportAnimation>
-    </section>
-  );
-}
-
 export function UxUiPageSections() {
   return (
     <>
@@ -411,7 +353,15 @@ export function UxUiPageSections() {
       <ViewportAnimation className="ux-ui-reveal">
         <DesignPrinciplesCarousel />
       </ViewportAnimation>
-      <ContactCtaSection />
+      <BottomCtaSection
+        bottomCta={{
+          heading: "Let's make it feel right.",
+          description:
+            "Share what you're working on and what your customers need. We'll help you find a clear, useful direction for the next step.",
+          primaryCta: { label: "Contact us", href: "/contact?topic=design" },
+          secondaryCta: { label: "Explore Services", href: "/services" },
+        }}
+      />
     </>
   );
 }
