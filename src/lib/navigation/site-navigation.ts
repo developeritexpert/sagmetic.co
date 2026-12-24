@@ -109,7 +109,7 @@ export const technologyMenuColumns: TechnologyMenuColumn[] = [
           { label: "PHP", mark: "Ph" },
           { label: "Laravel", mark: "La" },
           { label: "JavaScript", mark: "JS" },
-          { label: "SQL", mark: "SQL" },
+          { label: "Go (Golang)", mark: "Go" },
         ],
       },
       {
@@ -136,6 +136,13 @@ export const technologyMenuColumns: TechnologyMenuColumn[] = [
           { label: "Flutter", mark: "Fl", description: "Cross-platform applications" },
         ],
       },
+      {
+        heading: "Data & DevOps",
+        links: [
+          { label: "Databricks", mark: "Db", description: "Analytics and ML workloads" },
+          { label: "Kubernetes", mark: "K8", description: "Container orchestration" },
+        ],
+      },
     ],
     footer: { label: "Mobile development", path: "Mobile Development" },
   },
@@ -150,11 +157,13 @@ export const technologyMenuColumns: TechnologyMenuColumn[] = [
         ],
       },
       {
-        heading: "Data & DevOps",
+        heading: "Databases",
         links: [
-          { label: "Databricks", mark: "Db", description: "Analytics and ML workloads" },
-          { label: "Snowflake", mark: "Sf", description: "Cloud data platform" },
-          { label: "Kubernetes", mark: "K8", description: "Container orchestration" },
+          {
+            label: "Databases",
+            mark: "DB",
+            description: "PostgreSQL, Supabase, NoSQL & Time-Series",
+          },
         ],
       },
     ],
@@ -165,10 +174,11 @@ export const menuGroups = {
   Industries: [
     { heading: "Commercial", links: ["Financial Services", "eCommerce & Retail", "Marketing Agencies", "Real Estate", "Automotive"] },
     { heading: "Regulated", links: ["Healthcare & HIPAA", "Legal", "Government", "Education", "Banking"] },
+    { heading: "By company size", links: ["Startups & MVPs", "Small Business", "Enterprise", "Agriculture"] },
   ],
   About: [
     { heading: "Sagmetic.co", links: ["About", "Work Portfolio", "Careers", "Locations", "Contact"] },
-    { heading: "Tools & reading", links: ["Software Cost Calculator", "Project Scope Template", "Engineering Blog", "Graphics", "Open Source"] },
+    { heading: "Tools & reading", links: ["Software Cost Calculator", "Project Scope Template", "Engineering Blog", "Statistics", "Open Source"] },
     { heading: "Compare", links: ["Custom Software vs. SaaS", "In-House vs. Outsourced", "MVP vs. Full Product", "AI vs. Traditional Development"] },
   ],
 } as const;
@@ -219,6 +229,11 @@ const exactPaths: Record<string, string> = {
   "Financial Services": "/finance",
   "eCommerce & Retail": "/ecommerce",
   "Marketing Agencies": "/marketing-agencies",
+  "Startups & MVPs": "/mvp",
+  "Small Business": "/services",
+  Enterprise: "/enterprise",
+  Agriculture: "/industries",
+  Statistics: "/about",
   "Real Estate": "/real-estate",
   Automotive: "/automotive",
   "Healthcare & HIPAA": "/healthcare",
@@ -246,6 +261,8 @@ const exactPaths: Record<string, string> = {
   "C# / .NET": "/c-sharp-dot-net",
   TensorFlow: "/ai/tensorflow",
   "Node.js": "/nodejs",
+  Laravel: "/laravel",
+  "Go (Golang)": "/golang",
   React: "/react",
   Angular: "/angular",
   "Next.js": "/next-js",
@@ -260,8 +277,8 @@ const exactPaths: Record<string, string> = {
   Azure: "/azure",
   "Google Cloud": "/google-cloud",
   Databricks: "/databricks",
-  Snowflake: "/snowflake",
   Kubernetes: "/kubernetes",
+  Databases: "/databases",
 };
 
 export function pageHref(label: string) {

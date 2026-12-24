@@ -269,7 +269,7 @@ export function MistralPageSections() {
         >
           <div className="absolute -inset-12 bg-[radial-gradient(circle_at_62%_48%,rgba(249,115,22,0.28),rgba(220,38,38,0.16)_45%,transparent_76%)] blur-2xl" />
           <Image
-            src="/mistral/Mistral.png"
+            src="/mistral/Mistral.webp"
             alt=""
             fill
             priority

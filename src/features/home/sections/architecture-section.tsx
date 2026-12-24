@@ -37,9 +37,16 @@ export function ArchitectureSection() {
       className="mx-auto mt-[150px] w-[calc(100%-48px)] max-w-[1160px] border-t border-[var(--tone-171b1d)] pb-[clamp(80px,11vw,160px)] dark:border-[var(--border-dark)] max-[560px]:mt-20 max-[560px]:w-[calc(100%-32px)]"
     >
       <div className="grid grid-cols-12 pt-[14px] max-[760px]:block">
-        <div className="col-span-3 px-[14px] max-[760px]:px-0">
-          <p className="m-0 font-sans text-[clamp(82px,10.2vw,136px)] leading-[.82] font-medium tracking-[-.09em] text-[var(--accent-number)] max-[560px]:text-[66px]">02</p>
-          <p className="mt-5 mb-0 font-mono text-[9px] font-medium tracking-[.12em] text-[var(--text-muted)] uppercase dark:text-[var(--text-muted-light)] max-[560px]:mt-3 max-[560px]:text-[7px]">Anatomy of a build</p>
+        <div className="col-span-3 px-[14px] pt-2 max-[760px]:px-0">
+          <div className="inline-flex h-14 w-14 items-center justify-center rounded-2xl bg-[var(--accent)] text-white shadow-sm">
+            <svg className="h-6 w-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M12 2L2 7l10 5 10-5-10-5z" />
+              <path d="M2 17l10 5 10-5" />
+              <path d="M2 12l10 5 10-5" />
+            </svg>
+          </div>
+          <p className="mt-4 mb-0 font-mono text-xs font-bold tracking-[.08em] text-[var(--text-primary)] uppercase dark:text-white">System Design</p>
+          <p className="mt-1 mb-0 font-mono text-[11px] font-medium tracking-[.08em] text-[var(--text-secondary)] uppercase dark:text-zinc-300 max-[560px]:text-[9px]">Anatomy of a build</p>
         </div>
         <div className="col-span-9 px-[14px] max-[760px]:mt-6 max-[760px]:px-0">
           <h2 className="m-0 max-w-[850px] text-[clamp(42px,5vw,68px)] leading-[.98] font-medium tracking-[-.058em] text-[var(--text-heading)] dark:text-[var(--text-light)] max-[560px]:text-[35px]">
@@ -56,7 +63,7 @@ export function ArchitectureSection() {
         className={`architecture-figure mt-[clamp(40px,5vw,72px)] mb-0 border border-[var(--tone-171b1d)] bg-white dark:border-[var(--border-dark)] dark:bg-[var(--surface-dark)] ${isVisible ? "is-visible" : ""}`}
       >
         <div className="flex items-center justify-between border-b border-[var(--tone-171b1d)] px-[14px] py-[10px] font-mono text-[9px] font-medium tracking-[.12em] text-[var(--text-muted)] uppercase dark:border-[var(--border-dark)] dark:text-[var(--text-muted-light)]">
-          <span>Fig. 02 / Reference architecture</span>
+          <span>Reference architecture</span>
           <span>Rev. 2026.Q4</span>
         </div>
 
