@@ -196,7 +196,7 @@ export async function checkQuota(redis: Redis, key: string, limit = 120) {
   return { allowed: Number(count) <= limit, remaining: Math.max(0, limit - Number(count)) };
 }`,
     lines: [
-      { num: 1, content: <CMT>// cache/rate_limiter.ts</CMT> },
+      { num: 1, content: <CMT>{"// cache/rate_limiter.ts"}</CMT> },
       {
         num: 2,
         content: (

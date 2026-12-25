@@ -45,15 +45,18 @@ export function ArchitectureSection() {
               <path d="M2 12l10 5 10-5" />
             </svg>
           </div>
-          <p className="mt-4 mb-0 font-mono text-xs font-bold tracking-[.08em] text-[var(--text-primary)] uppercase dark:text-white">System Design</p>
-          <p className="mt-1 mb-0 font-mono text-[11px] font-medium tracking-[.08em] text-[var(--text-secondary)] uppercase dark:text-zinc-300 max-[560px]:text-[9px]">Anatomy of a build</p>
+          <p className="mt-4 mb-0 font-mono text-xs font-bold tracking-[.08em] text-[var(--text-primary)] uppercase dark:text-white">System Design &amp; Architecture</p>
+          <p className="mt-1 mb-0 font-mono text-[11px] font-medium tracking-[.08em] text-[var(--text-secondary)] uppercase dark:text-zinc-300 max-[560px]:text-[9px]">Behind every great product</p>
         </div>
         <div className="col-span-9 px-[14px] max-[760px]:mt-6 max-[760px]:px-0">
           <h2 className="m-0 max-w-[850px] text-[clamp(42px,5vw,68px)] leading-[.98] font-medium tracking-[-.058em] text-[var(--text-heading)] dark:text-[var(--text-light)] max-[560px]:text-[35px]">
-            What you get is a system, not a screen
+            Behind every great product is a well-built system
           </h2>
-          <p className="mt-6 mb-0 max-w-[680px] text-[clamp(16px,1.8vw,23px)] leading-[1.42] tracking-[-.015em] text-[var(--text-body)] dark:text-[var(--text-muted-light)] max-[560px]:mt-4 max-[560px]:text-[14px] max-[560px]:leading-[1.5]">
-            Clients talk to a gateway, the gateway talks to services that own the business rules, and those services own their data. Underneath sits the part nobody demos and everybody needs: pipelines, monitoring, infrastructure as code, and access control.
+          <p className="mt-6 mb-0 max-w-[700px] text-[clamp(16px,1.8vw,22px)] leading-[1.42] tracking-[-.015em] text-[var(--text-body)] dark:text-[var(--text-muted-light)] max-[560px]:mt-4 max-[560px]:text-[14px] max-[560px]:leading-[1.5]">
+            A successful digital product takes more than a great interface. It needs reliable applications, connected services, organized data and infrastructure that work together.
+          </p>
+          <p className="mt-4 mb-0 max-w-[700px] text-[clamp(14px,1.35vw,17px)] leading-[1.5] text-[var(--text-muted)] dark:text-[var(--text-muted-light)] max-[560px]:text-[13px]">
+            Sagmetic brings these components together through thoughtful software architecture, seamless integrations and scalable technology solutions built around your business requirements.
           </p>
         </div>
       </div>

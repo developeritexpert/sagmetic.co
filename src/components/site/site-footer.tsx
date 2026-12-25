@@ -25,8 +25,8 @@ export function SiteFooter() {
       </div>
       <div className="mx-auto flex max-w-[1160px] items-center justify-between gap-[30px] border-t border-[var(--border-light)] py-[22px] pb-[25px] dark:border-[var(--border-dark)] max-[760px]:items-start max-[760px]:flex-col max-[760px]:gap-[17px] max-[760px]:py-[19px]">
         <div className="flex max-w-[440px] items-center gap-[13px]">
-          <a className="" href="/" aria-label="Sagmetic.co home">
-          <img src="https://sagmetic.com/v2/public/website_frontend/images/sagmetic.svg" alt="" /></a>
+          <Link className="" href="/" aria-label="Sagmetic.co home">
+          <img src="https://sagmetic.com/v2/public/website_frontend/images/sagmetic.svg" alt="" /></Link>
           <p className="m-0 text-[10px] leading-[1.55] text-[var(--text-muted)] dark:text-[var(--text-muted-light)]">Sagmetic.co is a software development company. Senior engineers, fixed scope, code you own.</p>
         </div>
         <div className="flex gap-2 max-[760px]:w-full">
@@ -37,9 +37,9 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-[1160px] items-center justify-between border-t border-[var(--border-light)] pt-[15px] font-mono text-[8px] tracking-[.14em] text-[var(--text-muted)] uppercase dark:border-[var(--border-dark)] dark:text-[var(--text-muted-light)] max-[760px]:items-start max-[760px]:flex-col max-[760px]:gap-[13px]">
         <span>© 2026 Sagmetic.co</span>
         <nav className="flex flex-wrap gap-[22px] max-[760px]:gap-[17px]" aria-label="Footer links">
-          <a className="hover:text-[var(--accent)]" href="/graphics">Graphics</a>
-          <a className="hover:text-[var(--accent)]" href="/privacy-policy">Privacy</a>
-          <a className="hover:text-[var(--accent)]" href="/terms">Terms</a>
+          <Link className="hover:text-[var(--accent)]" href="/graphics">Graphics</Link>
+          <Link className="hover:text-[var(--accent)]" href="/privacy-policy">Privacy</Link>
+          <Link className="hover:text-[var(--accent)]" href="/terms">Terms</Link>
           <a className="hover:text-[var(--accent)]" href="/sitemap.xml">Sitemap</a>
         </nav>
       </div>
