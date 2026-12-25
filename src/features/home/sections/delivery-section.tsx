@@ -32,6 +32,7 @@ const deliveryStages = [
 export function DeliverySection() {
   const figureRef = useRef<HTMLElement>(null);
   const [isVisible, setIsVisible] = useState(false);
+  const [activeTooltip, setActiveTooltip] = useState<number | null>(null);
 
   useEffect(() => {
     const figure = figureRef.current;
@@ -134,12 +135,13 @@ export function DeliverySection() {
         `}</style>
 
         <div className="hidden px-5 py-8 min-[760px]:block">
-          <svg
-            className="block h-auto w-full"
-            viewBox="0 0 1160 300"
-            role="img"
-            aria-label="Four delivery stages: align, design, build, and release, connected in sequence"
-          >
+          <div className="relative">
+            <svg
+              className="block h-auto w-full"
+              viewBox="0 0 1160 300"
+              role="img"
+              aria-label="Four delivery stages: align, design, build, and release, connected in sequence"
+            >
             <style>{`
               .delivery-stroke { fill: none; stroke: var(--border-dark, #394245); stroke-width: 1.4; vector-effect: non-scaling-stroke; }
               .delivery-stage-box { fill: var(--surface-hero, #f7f7f5); stroke: var(--tone-171b1d, #171b1d); stroke-width: 1; vector-effect: non-scaling-stroke; }
@@ -208,7 +210,66 @@ export function DeliverySection() {
                 />
               );
             })}
-          </svg>
+            </svg>
+
+            {/* Top-corner tooltip triggers for each stage */}
+            {deliveryStages.map((stage, index) => {
+              const x = 10 + index * 300;
+              const leftPct = ((x + 218) / 1160) * 100;
+              const topPct = (94 / 300) * 100;
+              const isOpen = activeTooltip === index;
+
+              return (
+                <div
+                  key={stage.number}
+                  className="delivery-copy absolute -translate-x-1/2 -translate-y-1/2"
+                  style={{
+                    left: `${leftPct}%`,
+                    top: `${topPct}%`,
+                    animationDelay: `${index * 0.45 + 0.45}s`,
+                  }}
+                  onMouseEnter={() => setActiveTooltip(index)}
+                  onMouseLeave={() => setActiveTooltip(null)}
+                >
+                  <button
+                    type="button"
+                    aria-label={`${stage.title} details`}
+                    aria-expanded={isOpen}
+                    onFocus={() => setActiveTooltip(index)}
+                    onBlur={() => setActiveTooltip(null)}
+                    onClick={() => setActiveTooltip(isOpen ? null : index)}
+                    className={`flex h-5 w-5 items-center justify-center rounded-full border font-mono text-[10px] font-bold transition-colors ${
+                      isOpen
+                        ? "border-[var(--accent)] bg-[var(--accent)] text-white"
+                        : "border-zinc-300 bg-white text-zinc-500 hover:border-[var(--accent)] hover:text-[var(--accent)] dark:border-zinc-600 dark:bg-zinc-800 dark:text-zinc-300"
+                    }`}
+                  >
+                    i
+                  </button>
+
+                  {isOpen && (
+                    <div
+                      role="tooltip"
+                      className={`pointer-events-none absolute bottom-full z-20 mb-2.5 w-60 rounded-lg border border-zinc-200 bg-[#09090B] p-3 text-left text-white shadow-lg dark:border-zinc-700 ${
+                        index === deliveryStages.length - 1
+                          ? "right-0"
+                          : index === 0
+                            ? "left-0"
+                            : "left-1/2 -translate-x-1/2"
+                      }`}
+                    >
+                      <div className="font-mono text-[9px] font-semibold tracking-[.12em] text-red-400 uppercase">
+                        {stage.number} · {stage.title}
+                      </div>
+                      <p className="mt-1 mb-0 text-[11px] leading-[1.45] text-zinc-200">
+                        {stage.detail}
+                      </p>
+                    </div>
+                  )}
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         <ol className="m-0 list-none p-0 min-[760px]:hidden">
