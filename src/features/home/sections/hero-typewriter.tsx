@@ -43,11 +43,16 @@ export function HeroTypewriter() {
 
   return (
     <p
-      className="hero-typewriter m-0 min-h-45 max-w-[570px] text-[clamp(16px,1.517vw,20.49px)] leading-[1.4] tracking-[-.012em] max-[760px]:max-w-none max-[760px]:text-sm max-[760px]:leading-[1.6] dark:text-[var(--text-light-hero)]"
+      className="hero-typewriter relative m-0 max-w-[580px] text-[clamp(13px,1.1vw,15.5px)] leading-[1.52] tracking-[-.01em] max-[760px]:max-w-none max-[760px]:text-[13px] max-[760px]:leading-[1.55] dark:text-[var(--text-light-hero)]"
       aria-label={HERO_PARAGRAPH}
     >
-      <span aria-hidden="true">{text}</span>
-      {isTyping && <span className="hero-typewriter-cursor" aria-hidden="true" />}
+      <span className="invisible block select-none" aria-hidden="true">
+        {HERO_PARAGRAPH}
+      </span>
+      <span className="absolute inset-0" aria-hidden="true">
+        {text}
+        {isTyping && <span className="hero-typewriter-cursor" aria-hidden="true" />}
+      </span>
     </p>
   );
 }
