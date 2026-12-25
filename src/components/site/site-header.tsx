@@ -139,10 +139,10 @@ function MegaMenu({ name }: { name: keyof typeof menuGroups }) {
           ))}
         </div>
       ) : (
-        <a className="mx-auto mt-7 flex max-w-[1160px] items-center justify-between border-t border-[var(--border-light)] pt-4 text-[10px] text-[var(--text-muted)] dark:border-[var(--border-dark)] dark:text-[var(--text-muted-light)]" href="/contact">
+        <Link className="mx-auto mt-7 flex max-w-[1160px] items-center justify-between border-t border-[var(--border-light)] pt-4 text-[10px] text-[var(--text-muted)] dark:border-[var(--border-dark)] dark:text-[var(--text-muted-light)]" href="/contact">
           <span>Bring us the problem, not the spec</span>
           <b className="font-semibold text-[var(--text-primary)] dark:text-white">Talk to an engineer <i className="ml-2 text-sm text-[var(--accent)] not-italic">↗</i></b>
-        </a>
+        </Link>
       )}
     </div>
   );
@@ -229,9 +229,9 @@ function ServicesMenu() {
       </div>
 
       <nav className="mx-auto mt-6 flex max-w-[1160px] items-center justify-between border-t border-[var(--border-light)] pt-4 dark:border-[var(--border-dark)] max-[760px]:mt-5 max-[760px]:flex-wrap max-[760px]:gap-x-5 max-[760px]:gap-y-3" aria-label="Service links">
-        <a className="inline-flex items-center gap-2 text-[9px] font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--accent)] dark:text-[var(--text-muted-light)]" href="/services">All software development services <ArrowIcon /></a>
-        <a className="inline-flex items-center gap-2 text-[9px] font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--accent)] dark:text-[var(--text-muted-light)]" href="/software-cost-calculator">How we price work <ArrowIcon /></a>
-        <a className="inline-flex items-center gap-2 text-[9px] font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--accent)] dark:text-[var(--text-muted-light)]" href="/contact">Talk to an engineer <ArrowIcon /></a>
+        <Link className="inline-flex items-center gap-2 text-[9px] font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--accent)] dark:text-[var(--text-muted-light)]" href="/services">All software development services <ArrowIcon /></Link>
+        <Link className="inline-flex items-center gap-2 text-[9px] font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--accent)] dark:text-[var(--text-muted-light)]" href="/software-cost-calculator">How we price work <ArrowIcon /></Link>
+        <Link className="inline-flex items-center gap-2 text-[9px] font-semibold text-[var(--text-muted)] transition-colors hover:text-[var(--accent)] dark:text-[var(--text-muted-light)]" href="/contact">Talk to an engineer <ArrowIcon /></Link>
       </nav>
     </div>
   );
@@ -452,13 +452,13 @@ export function SiteHeader() {
   return (
     <header className={`sticky top-0 z-50 w-full border-b border-[var(--border-light)] backdrop-blur-sm transition-colors duration-200 dark:border-[var(--border-dark)] ${backgroundClass}`}>
       <div className="mx-auto flex h-[60px] w-[min(1160px,calc(100%-48px))] items-center gap-[clamp(20px,3vw,44px)] max-[1050px]:w-[calc(100%-32px)] max-[1050px]:gap-5 max-[760px]:h-auto max-[760px]:min-h-[59px] max-[760px]:w-[calc(100%-28px)] max-[760px]:flex-wrap max-[760px]:gap-3 max-[760px]:py-[9px]">
-        <a className="flex h-15 w-[138px] flex-none items-center overflow-hidden max-[1050px]:w-[120px] max-[760px]:order-1 max-[760px]:w-[132px]" href="/" aria-label="Sagmetic home">
+        <Link className="flex h-15 w-[138px] flex-none items-center overflow-hidden max-[1050px]:w-[120px] max-[760px]:order-1 max-[760px]:w-[132px]" href="/" aria-label="Sagmetic home">
           <img
             className="block h-auto max-h-14 w-full object-contain object-left"
             src="https://Sagmetic.com/v2/public/website_frontend/images/sagmetic.svg"
             alt="Sagmetic"
           />
-        </a>
+        </Link>
         <nav className="flex h-full flex-1 items-center justify-start gap-[21px] max-[1050px]:gap-[10px] max-[760px]:order-3 max-[760px]:min-h-7 max-[760px]:w-full max-[760px]:flex-none max-[760px]:justify-start max-[760px]:gap-[23px] max-[760px]:overflow-x-auto max-[760px]:scrollbar-none">
           <MenuItem label="Services" />
           <MenuItem label="AI Development" />

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { HeroTypewriter } from "./hero-typewriter";
 
 export function HeroIntroSection() {
@@ -35,10 +36,10 @@ export function HeroIntroSection() {
         <div className="grid grid-cols-[.72fr_1.28fr] gap-[9vw] pt-[18px] max-[760px]:grid-cols-1 max-[760px]:gap-6 max-[760px]:pt-3">
           <ol className="m-0 list-none p-0">
             {[
-              "Fixed-price scopes",
-              "You own the code",
-              "US-based senior team",
-              "12+ years shipping",
+              "13+ years of software engineering experience",
+              "50+ skilled technology professionals",
+              "5,500+ projects delivered worldwide",
+              "99.9% on-time project delivery",
             ].map((promise, index) => (
               <li className="grid min-h-[51px] grid-cols-[44px_1fr] items-center border-b border-[var(--line-hero-soft)] max-[760px]:min-h-[45px] dark:border-white/30" key={promise}>
                 <span className="font-mono text-[9px] font-semibold text-[var(--text-body)] dark:text-[var(--text-light-hero)]">{String(index + 1).padStart(2, "0")}</span>
@@ -53,8 +54,8 @@ export function HeroIntroSection() {
               <HeroTypewriter />
           
             <div className="mt-[5px] flex flex-wrap items-center gap-3 max-[760px]:flex-col max-[760px]:items-stretch">
-              <a className="inline-flex min-h-11 min-w-[220px] items-center justify-center gap-[17px] border border-[var(--accent)] bg-[var(--accent)] px-[18px] text-[9px] font-semibold tracking-[.035em] text-white uppercase hover:bg-[var(--accent-hover)] max-[760px]:min-h-[47px] max-[760px]:justify-between" href="/contact">Scope your project <span aria-hidden="true">→</span></a>
-              <a className="inline-flex min-h-11 min-w-[260px] items-center justify-center gap-[17px] border border-[var(--accent)] bg-white/75 px-[18px] text-[9px] font-semibold tracking-[.035em] text-[var(--text-body)] uppercase hover:bg-white max-[760px]:min-h-[47px] max-[760px]:justify-between dark:bg-[var(--surface-dark-translucent)] dark:text-white dark:hover:bg-[var(--surface-dark-button)]" href="/services">Software development services</a>
+              <Link className="inline-flex min-h-11 min-w-[220px] items-center justify-center gap-[17px] border border-[var(--accent)] bg-[var(--accent)] px-[18px] text-[9px] font-semibold tracking-[.035em] text-white uppercase hover:bg-[var(--accent-hover)] max-[760px]:min-h-[47px] max-[760px]:justify-between" href="/contact">Discuss Your Project <span aria-hidden="true">→</span></Link>
+              <Link className="inline-flex min-h-11 min-w-[260px] items-center justify-center gap-[17px] border border-[var(--accent)] bg-white/75 px-[18px] text-[9px] font-semibold tracking-[.035em] text-[var(--text-body)] uppercase hover:bg-white max-[760px]:min-h-[47px] max-[760px]:justify-between dark:bg-[var(--surface-dark-translucent)] dark:text-white dark:hover:bg-[var(--surface-dark-button)]" href="/services">See Our Services</Link>
             </div>
           </div>
         </div>

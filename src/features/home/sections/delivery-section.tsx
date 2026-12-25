@@ -6,22 +6,26 @@ const deliveryStages = [
   {
     number: "01",
     title: "Align",
-    detail: "Scope,  success metrics",
+    subtitle: "Requirements · Scope · Goals",
+    detail: "Understand your business, define project requirements and establish a clear direction.",
   },
   {
     number: "02",
     title: "Design",
-    detail: "Product flows and technical ",
+    subtitle: "UX/UI · Architecture · Planning",
+    detail: "Shape the user experience and technical foundation before development begins.",
   },
   {
     number: "03",
     title: "Build",
-    detail: "Reviewed,  working software",
+    subtitle: "Development · Integration · Testing",
+    detail: "Develop your solution, connect essential systems and validate functionality.",
   },
   {
     number: "04",
     title: "Release",
-    detail: "Launch, handoff, production ",
+    subtitle: "Deployment · Handover · Launch",
+    detail: "Prepare your product for production and complete the delivery and handover.",
   },
 ];
 
@@ -62,15 +66,15 @@ export function DeliverySection() {
               <path d="M5 17h14" />
             </svg>
           </div>
-          <p className="mt-4 mb-0 font-mono text-xs font-bold tracking-[.08em] text-[var(--text-primary)] uppercase dark:text-white">4 Checkpoints</p>
-          <p className="mt-1 mb-0 font-mono text-[11px] font-medium tracking-[.08em] text-[var(--text-secondary)] uppercase dark:text-zinc-300 max-[560px]:text-[9px]">How we deliver software</p>
+          <p className="mt-4 mb-0 font-mono text-xs font-bold tracking-[.08em] text-[var(--text-primary)] uppercase dark:text-white">Our Development Process</p>
+          <p className="mt-1 mb-0 font-mono text-[11px] font-medium tracking-[.08em] text-[var(--text-secondary)] uppercase dark:text-zinc-300 max-[560px]:text-[9px]">Align · Design · Build · Release</p>
         </div>
         <div className="col-span-9 px-[14px] max-[760px]:mt-6 max-[760px]:px-0">
           <h2 className="m-0 max-w-[850px] text-[clamp(42px,5vw,68px)] leading-[.98] font-medium tracking-[-.058em] text-[var(--text-heading)] dark:text-[var(--text-light)] max-[560px]:text-[35px]">
-            A clear path from first conversation to live product
+            From first conversation to a product ready for the real world
           </h2>
-          <p className="mt-6 mb-0 max-w-[680px] text-[clamp(16px,1.8vw,23px)] leading-[1.42] tracking-[-.015em] text-[var(--text-body)] dark:text-[var(--text-muted-light)] max-[560px]:mt-4 max-[560px]:text-[14px] max-[560px]:leading-[1.5]">
-            Every build moves through the same visible checkpoints. You know what is being decided, what is being built, and what is ready to ship.
+          <p className="mt-6 mb-0 max-w-[700px] text-[clamp(16px,1.8vw,22px)] leading-[1.42] tracking-[-.015em] text-[var(--text-body)] dark:text-[var(--text-muted-light)] max-[560px]:mt-4 max-[560px]:text-[14px] max-[560px]:leading-[1.5]">
+            Each initiative progresses along a defined roadmap, extending from initial requirement analysis through design, execution, and deployment. We maintain continuous alignment and transparency as your digital product comes to life.
           </p>
         </div>
       </div>
@@ -141,7 +145,7 @@ export function DeliverySection() {
               .delivery-stage-box { fill: var(--surface-hero, #f7f7f5); stroke: var(--tone-171b1d, #171b1d); stroke-width: 1; vector-effect: non-scaling-stroke; }
               .delivery-stage-number { fill: var(--accent-deep, #b81026); font-family: var(--font-ibm-plex-mono), ui-monospace, monospace; font-size: 11px; font-weight: 600; letter-spacing: 1px; }
               .delivery-stage-title { fill: var(--text-primary, #16191b); font-family: var(--font-schibsted-grotesk), ui-sans-serif, sans-serif; font-size: 24px; font-weight: 600; }
-              .delivery-stage-detail { fill: var(--text-muted, #737a7c); font-family: var(--font-ibm-plex-mono), ui-monospace, monospace; font-size: 11px; }
+              .delivery-stage-detail { fill: var(--text-muted, #737a7c); font-family: var(--font-ibm-plex-mono), ui-monospace, monospace; font-size: 9.5px; letter-spacing: -0.02em; }
               [data-theme="dark"] .delivery-stage-box { fill: var(--surface-raised-dark, #1a2225); }
               [data-theme="dark"] .delivery-stage-title { fill: var(--text-light, #f4f5f4); }
               [data-theme="dark"] .delivery-stage-detail { fill: var(--text-muted-light, #adb6b7); }
@@ -180,11 +184,11 @@ export function DeliverySection() {
                   </text>
                   <text
                     className="delivery-copy delivery-stage-detail"
-                    x={x + 18}
+                    x={x + 15}
                     y="181"
                     style={{ animationDelay: `${revealAt + 0.58}s` }}
                   >
-                    {stage.detail}
+                    {stage.subtitle}
                   </text>
                 </g>
               );

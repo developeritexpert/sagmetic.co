@@ -928,13 +928,13 @@ export function PortfolioPageSections() {
                 <span>Case Studies</span>
                 <span>Security</span>
               </div>
-              <a
+              <Link
                 href="/contact"
                 className="inline-flex items-center gap-1.5 rounded-full bg-[#09090B] px-4 py-1.5 text-[11px] font-semibold text-white transition-colors hover:bg-[#DC2626]"
               >
                 Get started
                 <span className="h-1.5 w-1.5 rounded-full bg-[#DC2626]" />
-              </a>
+              </Link>
             </div>
 
             {/* Centered Page Hero */}

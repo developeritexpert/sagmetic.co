@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 
 const HERO_PARAGRAPH =
-  "Sagmetic.co is a  software development company that builds custom software, web and mobile applications and AI systems for businesses that have outgrown the tools they can buy. Senior engineers, a fixed scope and price agreed before the first commit, and a codebase that belongs to you on day one.";
+  "Sagmetic Infotech is a global software development company building custom software, web and mobile applications, SaaS platforms, and AI-powered solutions. We help startups, growing businesses, and enterprises turn complex ideas into reliable digital products through thoughtful engineering, modern technologies, and end-to-end development expertise. Senior engineers, a fixed scope and price agreed before the first commit, and a codebase that belongs to you on day one.";
 
 export function HeroTypewriter() {
   const [text, setText] = useState(HERO_PARAGRAPH);
@@ -11,15 +11,8 @@ export function HeroTypewriter() {
 
   useEffect(() => {
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    if (reduceMotion) {
-      setText(HERO_PARAGRAPH);
-      setIsTyping(false);
-      return;
-    }
-
     let characterIndex = 0;
     let timeoutId: ReturnType<typeof setTimeout>;
-    setText("");
 
     const writeNextCharacter = () => {
       characterIndex += 1;
@@ -35,7 +28,16 @@ export function HeroTypewriter() {
       timeoutId = setTimeout(writeNextCharacter, delay);
     };
 
-    timeoutId = setTimeout(writeNextCharacter, 70);
+    timeoutId = setTimeout(() => {
+      if (reduceMotion) {
+        setText(HERO_PARAGRAPH);
+        setIsTyping(false);
+        return;
+      }
+      setText("");
+      timeoutId = setTimeout(writeNextCharacter, 70);
+    }, 0);
+
     return () => clearTimeout(timeoutId);
   }, []);
 

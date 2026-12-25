@@ -3,61 +3,104 @@
 import { useState } from "react";
 import Link from "next/link";
 import { BottomCtaSection } from "@/components/services/process-and-faq";
+import {
+  WORKFLOW_POINTS,
+  WorkflowCompareCard,
+  type FocusGroup,
+} from "./workflow-compare-card";
 
 const WEEKLY_TIMELINE = [
   {
-    phase: "Discovery & Scope",
+    phase: "Discovery & Planning",
     weeks: "Week 1",
     barLeft: "0%",
     barWidth: "18%",
-    detail: "Domain modeling, risk audit, and milestone plan locked.",
+    detail:
+      "Requirements gathering, project scope, technical assessment, and milestone planning.",
   },
   {
-    phase: "Architecture & Contracts",
+    phase: "Architecture & Design",
     weeks: "Week 2",
     barLeft: "14%",
     barWidth: "20%",
-    detail: "Postgres schemas, typed API contracts, and CI/CD repo setup.",
+    detail:
+      "Application architecture, database planning, UI/UX design, and technical specifications.",
   },
   {
-    phase: "Core Vertical Slices",
+    phase: "Core Development",
     weeks: "Weeks 3–5",
     barLeft: "30%",
     barWidth: "36%",
-    detail: "Working features shipped to live staging URLs every week.",
+    detail:
+      "Frontend and backend development, core features, and application functionality.",
   },
   {
-    phase: "Integrations & AI Pipelines",
+    phase: "Integrations & Automation",
     weeks: "Weeks 5–7",
     barLeft: "56%",
     barWidth: "24%",
-    detail: "Payments, ERP/CRM webhooks, RAG/eval harnesses, and queues.",
+    detail:
+      "API integrations, CRM/ERP connections, payment gateways, and automated workflows.",
   },
   {
-    phase: "Hardening & Evals",
-    weeks: "Week 7–8",
+    phase: "Testing & Refinement",
+    weeks: "Weeks 7–8",
     barLeft: "72%",
     barWidth: "16%",
-    detail: "Load testing, RBAC penetration checks, and Playwright suites.",
+    detail:
+      "Functional testing, API testing, bug fixes, and performance optimization.",
   },
   {
     phase: "Launch & Handover",
     weeks: "Week 8+",
     barLeft: "85%",
     barWidth: "15%",
-    detail: "Zero-downtime deploy, OpenTelemetry alerts, and full Git IP.",
+    detail:
+      "Production deployment, final checks, documentation, and project handover.",
   },
 ];
 
 const RELEASE_GATES = [
-  { step: "01", name: "Typecheck", desc: "Strict TypeScript & schema validation" },
-  { step: "02", name: "Lint & Format", desc: "Zero warnings policy on every PR" },
-  { step: "03", name: "Unit Suite", desc: "Domain logic & edge-case coverage" },
-  { step: "04", name: "Integration", desc: "Real Postgres & API contract tests" },
-  { step: "05", name: "Security Scan", desc: "SAST, dependency & secret checks" },
-  { step: "06", name: "Preview URL", desc: "Isolated staging per pull request" },
-  { step: "07", name: "Canary", desc: "Progressive rollout & health probes" },
-  { step: "08", name: "Telemetry", desc: "OpenTelemetry traces & error budgets" },
+  {
+    step: "01",
+    name: "Code Validation",
+    desc: "Review code structure, consistency, and development standards.",
+  },
+  {
+    step: "02",
+    name: "Code Quality",
+    desc: "Identify code issues and maintain clean, maintainable software.",
+  },
+  {
+    step: "03",
+    name: "Unit Testing",
+    desc: "Validate individual components, functions, and application logic.",
+  },
+  {
+    step: "04",
+    name: "Integration Testing",
+    desc: "Verify APIs, connected systems, and data exchange.",
+  },
+  {
+    step: "05",
+    name: "Security Review",
+    desc: "Review authentication, access controls, and application security.",
+  },
+  {
+    step: "06",
+    name: "Functional Testing",
+    desc: "Check application features, workflows, and user interactions.",
+  },
+  {
+    step: "07",
+    name: "Performance Testing",
+    desc: "Evaluate application responsiveness, stability, and performance.",
+  },
+  {
+    step: "08",
+    name: "Integration Testing",
+    desc: "Monitor application health, errors, and performance after deployment.",
+  },
 ];
 
 const HIRING_MODELS = [
@@ -67,126 +110,141 @@ const HIRING_MODELS = [
     desc: "Best for MVPs, v1 platforms, and well-defined integrations with a clear launch window and fixed milestone pricing.",
     bullets: [
       "48-hour architecture & milestone blueprint",
-      "Weekly staging demos with senior lead",
+      "Weekly staging demos with the senior lead",
       "30-day post-launch warranty included",
     ],
     featured: false,
-    cta: "Scope a Fixed Build",
+    cta: "Scope a Project",
     href: "/contact?model=fixed",
   },
   {
     tag: "MOST POPULAR",
-    title: "Dedicated Engineering Pod",
-    desc: "Embed a senior full-stack, AI, and DevOps pod directly into your Slack, Linear, and GitHub—shipping production PRs from week one.",
+    title: "Dedicated Engineering Team",
+    desc: "Extend your development capacity with dedicated professionals working on your product, platform or ongoing technology roadmap.",
     bullets: [
-      "Senior engineers only — zero junior handoffs",
+      "Senior engineers only—zero junior handoffs",
       "Predictable monthly cadence, scale up or down",
       "100% Git, cloud, and IP ownership",
     ],
     featured: true,
-    cta: "Build Your Pod",
+    cta: "Build Your Team",
     href: "/contact?model=pod",
   },
   {
-    tag: "FRACTIONAL & AUDIT",
+    tag: "ADVISORY",
     title: "AI & Architecture Advisory",
-    desc: "Unblock performance bottlenecks, rescue stalled codebases, or establish AI evals and cloud guardrails for your internal team.",
+    desc: "Turn complex technical requirements into a practical plan for software architecture, system integration, and AI-powered solutions.",
     bullets: [
-      "Deep codebase, DB & security audit",
-      "Hands-on refactoring & PR pairing",
-      "LLM evals, FinOps & SOC 2 readiness",
+      "Software architecture and technical guidance",
+      "AI, LLM, and RAG solution planning",
+      "Integration and modernization recommendations",
     ],
     featured: false,
-    cta: "Book an Audit",
+    cta: "Discuss Your Requirements",
     href: "/contact?model=advisory",
   },
 ];
 
 const HARD_DOMAINS = [
   {
-    domain: "FinTech & Algorithmic Trading",
-    constraint: "Sub-10ms order routing, immutable ledger audits, and idempotent settlement.",
+    domain: "SaaS & Digital Products",
+    constraint:
+      "Multi-feature platforms, subscription-based applications, user management, and scalable product architecture.",
   },
   {
-    domain: "Healthcare & HIPAA Platforms",
-    constraint: "Encrypted PHI pipelines, role-scoped access, and EHR/HL7 interoperability.",
+    domain: "E-commerce & Commerce Platforms",
+    constraint:
+      "Custom storefronts, payment integrations, inventory workflows, and connected commerce systems.",
   },
   {
-    domain: "Enterprise Commerce & ERP",
-    constraint: "High-concurrency inventory sync, multi-warehouse routing, and Shopify Plus.",
+    domain: "CRM, ERP & Business Platforms",
+    constraint:
+      "Connected business applications, customer management systems, and automated operational workflows.",
   },
   {
-    domain: "AdTech & High-Throughput Data",
-    constraint: "Billions of monthly events queried in sub-second ClickHouse & BigQuery pipelines.",
+    domain: "AI & Intelligent Applications",
+    constraint:
+      "AI agents, LLM-powered applications, RAG systems, and intelligent workflow automation.",
   },
   {
-    domain: "LegalTech & Virtual Data Rooms",
-    constraint: "Citation-grounded RAG, tenant isolation, and redlining audit trails.",
+    domain: "Data-Driven Applications",
+    constraint:
+      "Database-backed platforms, analytics dashboards, reporting systems, and data integrations.",
   },
   {
-    domain: "PropTech & IoT Hardware Cloud",
-    constraint: "Live MQTT fleet telemetry, automated scheduling, and landlord-tenant workflows.",
+    domain: "Cloud & Connected Systems",
+    constraint:
+      "Cloud applications, API integrations, infrastructure management, and application monitoring.",
   },
 ];
 
 const COMPARISON_ROWS = [
   {
-    criteria: "Time to First Production PR",
-    sagmetic: "3–5 Business Days",
-    offshore: "3–6 Weeks",
-    inhouse: "3–5 Months (Hiring)",
+    criteria: "Team Availability",
+    sagmetic: "Access to 50+ skilled professionals",
+    offshore: "Depends on team capacity",
+    inhouse: "Requires recruitment",
   },
   {
-    criteria: "Engineer Seniority",
-    sagmetic: "Senior & Staff Leads Only",
-    offshore: "Mixed / Rotating Juniors",
-    inhouse: "Depends on Recruiting",
+    criteria: "Technical Expertise",
+    sagmetic: "Multiple technology and development capabilities",
+    offshore: "Depends on agency specializations",
+    inhouse: "Depends on hired talent",
   },
   {
-    criteria: "Architecture & Code Quality",
-    sagmetic: "Typed, Tested, Audited",
-    offshore: "Often Rushed / Brittle",
-    inhouse: "High (If Staffed Right)",
+    criteria: "Engagement Flexibility",
+    sagmetic: "Project-based, dedicated teams and staff augmentation",
+    offshore: "Varies by provider",
+    inhouse: "Primarily permanent employment",
   },
   {
     criteria: "IP & Repository Ownership",
-    sagmetic: "100% Yours Day One",
-    offshore: "Varies by Contract",
-    inhouse: "100% Yours",
+    sagmetic: "100% client-owned from day one",
+    offshore: "Depends on contract terms",
+    inhouse: "Managed internally",
   },
   {
-    criteria: "Cost Predictability",
-    sagmetic: "Transparent Fixed / Pod",
-    offshore: "Hidden Rework Costs",
-    inhouse: "High Fixed Overhead",
+    criteria: "Development Capacity",
+    sagmetic: "Scale resources based on project requirements",
+    offshore: "Depends on available resources",
+    inhouse: "Limited by internal team size",
+  },
+  {
+    criteria: "Cost Structure",
+    sagmetic: "Based on project scope or team engagement",
+    offshore: "Varies by pricing model",
+    inhouse: "Salaries, benefits, and overhead",
   },
 ];
 
 const HOME_FAQS = [
   {
-    q: "How fast can Sagmetic start on a new build?",
-    a: "We typically kick off discovery within 48 hours of scoping and merge the first production-ready PRs within the first week.",
+    q: "1. How quickly can Sagmetic start a new software project?",
+    a: "We can get your project started within 48 working hours after the initial requirements and necessary details are confirmed. Our team aligns on the project scope, priorities, and next steps so development can move forward without unnecessary delays.",
   },
   {
-    q: "Who owns the source code, cloud accounts, and IP?",
-    a: "You do, 100% from day one. All code is committed directly into your GitHub/GitLab repositories and deployed to your cloud accounts.",
+    q: "2. Who owns the source code and intellectual property after development?",
+    a: "You own 100% of the source code and intellectual property from day one. All project code, deliverables, and associated rights are yours, giving you full ownership and control over your software.",
   },
   {
-    q: "Can you work alongside our internal engineering team?",
-    a: "Yes. Most of our engagements pair directly with internal CTOs, VPs of Engineering, and product teams via shared Slack, Linear, and PR reviews.",
+    q: "3. Can Sagmetic work alongside our existing development team?",
+    a: "Yes. Through dedicated development teams and IT staff augmentation, you can extend your existing technical capabilities with developers who work on your project requirements and development priorities.",
   },
   {
-    q: "How do you prevent AI-generated or rushed code debt?",
-    a: "Every pull request goes through strict TypeScript/schema checks, automated integration tests, security scanning, and mandatory senior engineer sign-off.",
+    q: "4. How does Sagmetic maintain software quality during development?",
+    a: "We use appropriate testing approaches, including functional, manual, automated, performance, and API testing, to validate application functionality, integrations, and overall software quality.",
   },
   {
-    q: "Do you handle post-launch support and handover?",
-    a: "Yes—every build includes runbooks, OpenTelemetry observability, and either a clean internal handover or ongoing SLA maintenance.",
+    q: "5. Does Sagmetic provide post-launch software support and maintenance?",
+    a: "Yes. Software maintenance and support are among Sagmetic's services. This can include bug fixes, application improvements, performance optimization, and ongoing technical updates, depending on the agreed scope.",
   },
 ];
 
 export function ExpandedHomeSections() {
   const [openFaq, setOpenFaq] = useState<number | null>(0);
+  const [workflowSplit, setWorkflowSplit] = useState<number>(38);
+  const [activeWorkflowGroup, setActiveWorkflowGroup] =
+    useState<FocusGroup | null>(null);
 
   return (
     <>
@@ -199,51 +257,50 @@ export function ExpandedHomeSections() {
                 ENGINEERING WORKFLOW
               </div>
               <h2 className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-                Built around your process, not a rigid agency template
+                No rigid playbooks. Just the right way to build.
               </h2>
               <p className="mt-4 text-sm leading-relaxed text-[var(--text-secondary)] sm:text-base">
-                Instead of forcing your team into black-box status meetings, we
-                work inside your repositories, issue tracker, and CI/CD
-                pipelines—shipping small, verifiable slices every week.
+                Every product comes with different challenges. We adapt our
+                engineering approach to your requirements, bringing together the
+                right expertise, technologies, and development practices to move
+                your project forward.
               </p>
 
-              <ul className="mt-7 space-y-3 text-sm text-[var(--text-primary)]">
-                {[
-                  "Direct Slack & Linear collaboration with the engineers writing code",
-                  "Schema-first API contracts before frontend & backend diverge",
-                  "Every feature backed by automated integration & regression tests",
-                  "Clean documentation so your internal team can take over anytime",
-                ].map((item) => (
-                  <li key={item} className="flex items-start gap-3">
-                    <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[var(--accent)]" />
-                    <span>{item}</span>
-                  </li>
-                ))}
+              <ul className="mt-7 space-y-2 text-sm text-[var(--text-primary)]">
+                {WORKFLOW_POINTS.map((point) => {
+                  const isActive = activeWorkflowGroup === point.id;
+                  return (
+                    <li
+                      key={point.id}
+                      onMouseEnter={() => setActiveWorkflowGroup(point.id)}
+                      onMouseLeave={() => setActiveWorkflowGroup(null)}
+                      className={`flex cursor-default items-start gap-3 rounded-lg px-2.5 py-1.5 transition-colors duration-150 ${
+                        isActive ? "bg-[#FEF2F2]" : "hover:bg-[#FAF9F7]"
+                      }`}
+                    >
+                      <span
+                        className={`mt-1.5 h-2 w-2 shrink-0 rounded-full transition-transform duration-150 ${
+                          isActive
+                            ? "scale-125 bg-[var(--accent)]"
+                            : "bg-[var(--accent)]"
+                        }`}
+                      />
+                      <span>{point.text}</span>
+                    </li>
+                  );
+                })}
               </ul>
             </div>
 
             <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-2xl border border-zinc-800 bg-[#09090B] text-zinc-200 shadow-lg">
-                <div className="flex items-center justify-between border-b border-zinc-800 bg-[#141417] px-4 py-3 font-mono text-[11px] text-zinc-400">
-                  <span>ci/release-contract.ts</span>
-                  <span className="rounded bg-emerald-500/15 px-2 py-0.5 text-[10px] font-semibold text-emerald-400">
-                    ALL GATES PASSING
-                  </span>
-                </div>
-                <pre className="overflow-x-auto p-5 font-mono text-xs leading-relaxed text-zinc-300">
-                  <code>{`export const productionGate = definePipeline({
-  repo: "client/core-platform",
-  checks: ["typecheck", "vitest", "playwright", "sast"],
-  reviewersRequired: 2,
-  previewDeploy: "per-pull-request",
-  telemetry: {
-    provider: "opentelemetry",
-    p99LatencyBudgetMs: 120,
-  },
-  ownership: "100% client-owned-git",
-});`}</code>
-                </pre>
-              </div>
+              <WorkflowCompareCard
+                split={workflowSplit}
+                onChangeSplit={setWorkflowSplit}
+                activeGroup={activeWorkflowGroup}
+                onHoverGroup={setActiveWorkflowGroup}
+                onResetSplit={() => setWorkflowSplit(38)}
+                isDefaultSplit={workflowSplit === 38}
+              />
             </div>
           </div>
         </div>
@@ -254,14 +311,16 @@ export function ExpandedHomeSections() {
         <div className="mx-auto w-[min(1160px,calc(100%-48px))] max-[560px]:w-[calc(100%-32px)]">
           <div className="mb-10 max-w-2xl">
             <div className="mb-2 font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
-              PREDICTABLE CADENCE
+              PROJECT TRANSPARENCY
             </div>
             <h2 className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-              A software development process you can audit week by week
+              Stay in the loop. Know what&apos;s moving.
             </h2>
             <p className="mt-3 text-sm text-[var(--text-secondary)] sm:text-base">
-              Clear weekly milestones from initial domain blueprint to
-              production launch—no vague &ldquo;90% done&rdquo; updates.
+              Software development shouldn&apos;t feel like a black box. We keep
+              you connected to the work through clear communication, visible
+              progress, and regular opportunities to review what&apos;s being
+              built.
             </p>
           </div>
 
@@ -304,7 +363,7 @@ export function ExpandedHomeSections() {
               RELEASE DISCIPLINE
             </div>
             <h2 className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-              Eight automated gates between written and deployed
+              Eight quality checks before your product goes live
             </h2>
           </div>
 
@@ -399,11 +458,17 @@ export function ExpandedHomeSections() {
         <div className="mx-auto w-[min(1160px,calc(100%-48px))] max-[560px]:w-[calc(100%-32px)]">
           <div className="mb-10 max-w-2xl">
             <div className="mb-2 font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
-              DOMAIN DEPTH
+              DOMAIN EXPERTISE
             </div>
             <h2 className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-              Domains where the constraints are the hard part
+              Technology challenges need more than off-the-shelf solutions
             </h2>
+            <p className="mt-3 text-sm text-[var(--text-secondary)] sm:text-base">
+              From connected business platforms to AI-powered applications,
+              Sagmetic brings software engineering, integrations, and
+              infrastructure capabilities together to solve complex technical
+              requirements.
+            </p>
           </div>
 
           <div className="divide-y divide-[#E4E4E2] overflow-hidden rounded-2xl border border-[#E4E4E2]">
@@ -429,10 +494,10 @@ export function ExpandedHomeSections() {
         <div className="mx-auto w-[min(1160px,calc(100%-48px))] max-[560px]:w-[calc(100%-32px)]">
           <div className="mb-10 max-w-2xl">
             <div className="mb-2 font-mono text-xs font-semibold uppercase tracking-widest text-[var(--accent)]">
-              HONEST COMPARISON
+              CHOOSING THE RIGHT DEVELOPMENT PARTNER
             </div>
             <h2 className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-              Sagmetic vs. typical offshore shops vs. hiring in-house
+              Sagmetic vs. an Offshore Agency vs. an In-House Team
             </h2>
           </div>
 
@@ -444,7 +509,9 @@ export function ExpandedHomeSections() {
                   <th className="px-6 py-4 font-bold text-[var(--accent)]">
                     Sagmetic Infotech
                   </th>
-                  <th className="px-6 py-4 font-semibold">Offshore Shop</th>
+                  <th className="px-6 py-4 font-semibold">
+                    Typical Offshore Agency
+                  </th>
                   <th className="px-6 py-4 font-semibold">In-House Hiring</th>
                 </tr>
               </thead>
@@ -479,7 +546,7 @@ export function ExpandedHomeSections() {
               COMMON QUESTIONS
             </div>
             <h2 className="text-3xl font-extrabold tracking-tight text-[var(--text-primary)] sm:text-4xl">
-              Hiring a software development partner
+              Hiring a Software Development Partner
             </h2>
           </div>
 
