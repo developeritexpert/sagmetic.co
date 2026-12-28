@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { ServiceStatsBar } from "@/components/services/hero-and-stats";
 import { FaqAccordionSection } from "@/components/services/faq-accordion";
@@ -14,6 +15,7 @@ export function CommercialIndustryPage({
 }) {
   const [activeStage, setActiveStage] = useState<number>(-1);
   const [isSimulating, setIsSimulating] = useState(false);
+  const [hasSimulated, setHasSimulated] = useState(false);
   const [consoleLines, setConsoleLines] = useState<string[]>([
     config.consoleIdle,
   ]);
@@ -28,6 +30,7 @@ export function CommercialIndustryPage({
     const resetTimer = window.setTimeout(() => {
       setConsoleLines([]);
       setActiveStage(0);
+      setHasSimulated(true);
     }, 0);
     timers.push(resetTimer);
 
@@ -52,8 +55,144 @@ export function CommercialIndustryPage({
 
   return (
     <>
-      {/* 1. SPLIT HERO WITH INTERACTIVE WORKFLOW VISUALIZER */}
-      <section className="relative overflow-hidden border-b border-[var(--border-light)] bg-[#FAF9F7] py-14 lg:py-20">
+      {/* 1. HERO SECTION */}
+      {config.heroImage && config.heroVariant === "editorial" ? (
+        <section className="relative overflow-hidden border-b border-[var(--border-light)] bg-[#FAF9F7] pt-14 pb-12 lg:pt-20 lg:pb-16">
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0"
+            style={{
+              backgroundImage:
+                "radial-gradient(ellipse 75% 55% at 50% 0%, rgba(220, 46, 39, 0.12), transparent 72%), radial-gradient(ellipse 45% 45% at 15% 25%, rgba(220, 46, 39, 0.06), transparent 70%), radial-gradient(ellipse 45% 45% at 85% 20%, rgba(15, 23, 42, 0.05), transparent 70%), linear-gradient(to right, rgba(9,9,11,0.045) 1px, transparent 1px), linear-gradient(to bottom, rgba(9,9,11,0.045) 1px, transparent 1px)",
+              backgroundSize: "100% 100%, 100% 100%, 100% 100%, 48px 48px, 48px 48px",
+            }}
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute -top-28 left-1/2 h-80 w-[760px] -translate-x-1/2 rounded-full bg-[radial-gradient(circle,rgba(220,46,39,0.14),rgba(220,46,39,0.04)_55%,transparent_75%)] blur-3xl"
+          />
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-x-0 bottom-0 h-44 bg-gradient-to-t from-black/[0.035] to-transparent"
+          />
+
+          {/* Full-Width Sweeping Architectural Waves */}
+          <svg
+            aria-hidden="true"
+            viewBox="0 0 1440 420"
+            preserveAspectRatio="none"
+            fill="none"
+            className="pointer-events-none absolute inset-x-0 top-6 h-[380px] w-full"
+          >
+            <path
+              d="M -40 290 C 240 160, 460 95, 720 175 C 980 255, 1210 140, 1480 65"
+              stroke="#DC2E27"
+              strokeOpacity="0.22"
+              strokeWidth="1.5"
+            />
+            <path
+              d="M -40 360 C 260 270, 520 380, 820 285 C 1090 200, 1280 140, 1480 105"
+              stroke="#DC2E27"
+              strokeOpacity="0.14"
+              strokeWidth="1.35"
+            />
+            <circle cx="180" cy="212" r="4" fill="#DC2E27" fillOpacity="0.35" />
+            <circle cx="340" cy="155" r="3.5" fill="#DC2E27" fillOpacity="0.28" />
+            <circle cx="1110" cy="186" r="4" fill="#DC2E27" fillOpacity="0.35" />
+            <circle cx="1290" cy="118" r="3.5" fill="#DC2E27" fillOpacity="0.28" />
+          </svg>
+
+          <div className="relative z-10 w-full px-4 sm:px-8 lg:px-12">
+            {/* Centered Editorial Header */}
+            <div className="mx-auto max-w-4xl text-center">
+              <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-red-200 bg-[#FEF2F2] px-3.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-[var(--accent)]">
+                <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
+                <span>{config.eyebrow}</span>
+              </div>
+
+              <h1 className="text-4xl font-extrabold leading-[1.03] tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[62px]">
+                {config.titlePrefix}
+                <span className="text-[var(--accent)]">{config.titleHighlight}</span>.
+              </h1>
+
+              <p className="mx-auto mt-5 max-w-2xl text-base leading-relaxed text-[var(--text-secondary)] sm:text-lg">
+                {config.subtitle}
+              </p>
+
+              <div className="mt-8 flex flex-wrap items-center justify-center gap-3.5">
+                <Link
+                  href={`/contact?topic=${config.topic}`}
+                  className="inline-flex min-h-11 items-center justify-center rounded-[6px] bg-[var(--accent)] px-6 text-xs font-semibold text-white shadow-xs transition-colors hover:bg-[var(--accent-hover)]"
+                >
+                  {config.primaryCta} &rarr;
+                </Link>
+                <a
+                  href="#workloads"
+                  className="inline-flex min-h-11 items-center justify-center rounded-[6px] border border-[var(--border-light)] bg-white px-6 text-xs font-semibold text-[var(--text-primary)] transition-colors hover:bg-[#F3F3F1]"
+                >
+                  {config.secondaryCta}
+                </a>
+              </div>
+            </div>
+
+            {/* Full-Width Showcase Image Below */}
+            <div className="mt-10 overflow-hidden rounded-2xl border border-[#E4E4E2] bg-white shadow-md">
+              <div className="relative h-[340px] w-full sm:h-[440px] lg:h-[520px]">
+                <Image
+                  src={config.heroImage.src}
+                  alt={config.heroImage.alt}
+                  fill
+                  priority
+                  sizes="100vw"
+                  className="object-cover"
+                />
+                <div className="pointer-events-none absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-black/75 via-black/30 to-transparent" />
+                <div className="absolute inset-x-4 bottom-4 flex flex-wrap items-center justify-between gap-3">
+                  <span className="rounded-full border border-white/25 bg-black/65 px-3.5 py-1.5 font-mono text-[10px] font-bold uppercase tracking-wider text-white backdrop-blur-md">
+                    {config.badge} &bull; {isSimulating ? "Tracing..." : config.visualizerStatus}
+                  </span>
+                  <button
+                    type="button"
+                    disabled={isSimulating}
+                    onClick={() => setIsSimulating(true)}
+                    className="inline-flex items-center gap-2 rounded-full bg-[var(--accent)] px-4 py-1.5 font-mono text-[11px] font-semibold text-white shadow-md transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60"
+                  >
+                    <span>&#9654;</span>
+                    <span>{isSimulating ? "Running..." : config.simulateLabel}</span>
+                  </button>
+                </div>
+              </div>
+
+              {hasSimulated && (
+                <div className="border-t border-zinc-800 bg-[#09090B] px-5 py-3 font-mono text-[11px] leading-relaxed text-zinc-200">
+                  {consoleLines.map((line, i) => (
+                    <div
+                      key={`${line}-${i}`}
+                      className={line.startsWith("//") ? "text-zinc-400" : "text-emerald-400"}
+                    >
+                      {line}
+                    </div>
+                  ))}
+                </div>
+              )}
+
+              <div className="grid grid-cols-2 divide-x divide-y divide-[#E4E4E2] border-t border-[#E4E4E2] bg-white font-mono sm:grid-cols-4 sm:divide-y-0">
+                {config.telemetry.map((t) => (
+                  <div key={t.label} className="px-5 py-4">
+                    <div className="text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                      {t.label}
+                    </div>
+                    <div className={`mt-0.5 text-sm font-bold ${t.accent ? "text-[var(--accent)]" : "text-[var(--text-primary)]"}`}>
+                      {t.value}
+                    </div>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </section>
+      ) : (
+        <section className="relative overflow-hidden border-b border-[var(--border-light)] bg-[#FAF9F7] py-12 lg:py-16">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
@@ -64,16 +203,22 @@ export function CommercialIndustryPage({
           }}
         />
 
-        <div className="relative z-10 mx-auto w-[min(1160px,calc(100%-48px))] max-[560px]:w-[calc(100%-32px)]">
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
+        <div
+          className={`relative z-10 ${
+            config.heroImage
+              ? "w-full px-4 sm:px-8 lg:px-12"
+              : "mx-auto w-[min(1160px,calc(100%-48px))] max-[560px]:w-[calc(100%-32px)]"
+          }`}
+        >
+          <div className="grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-10">
             {/* Left Copy */}
-            <div className="lg:col-span-6">
+            <div className={config.heroImage ? "lg:col-span-4" : "lg:col-span-6"}>
               <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-red-200 bg-[#FEF2F2] px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-widest text-[var(--accent)]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[var(--accent)]" />
                 <span>{config.eyebrow}</span>
               </div>
 
-              <h1 className="text-4xl font-extrabold leading-[1.03] tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[56px]">
+              <h1 className="text-4xl font-extrabold leading-[1.03] tracking-tight text-[var(--text-primary)] sm:text-5xl lg:text-[54px]">
                 {config.titlePrefix}
                 <span className="text-[var(--accent)]">
                   {config.titleHighlight}
@@ -101,122 +246,202 @@ export function CommercialIndustryPage({
               </div>
             </div>
 
-            {/* Right Interactive Pipeline Visualizer */}
-            <div className="lg:col-span-6">
-              <div className="overflow-hidden rounded-2xl border border-[#E4E4E2] bg-white shadow-sm">
-                <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E4E2] px-5 py-3.5">
-                  <div className="flex items-center gap-2">
-                    <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
-                    <span className="font-mono text-xs font-bold text-[#09090B]">
-                      {config.visualizerTitle}
-                    </span>
-                  </div>
-                  <span className="rounded bg-[#FAF9F7] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)] ring-1 ring-[#E4E4E2]">
-                    {isSimulating ? "Tracing Flow..." : config.visualizerStatus}
-                  </span>
-                </div>
+            {/* Right Interactive Pipeline Visualizer or Full-Bleed Hero Image */}
+            {config.heroImage ? (
+              <div className="lg:col-span-8">
+                <div className="relative h-[420px] w-full overflow-hidden rounded-2xl border border-[#E4E4E2] bg-[#09090B] shadow-lg sm:h-[520px] lg:h-[620px]">
+                  <Image
+                    src={config.heroImage.src}
+                    alt={config.heroImage.alt}
+                    fill
+                    priority
+                    sizes="(max-width: 1024px) 100vw, 66vw"
+                    className="object-cover"
+                  />
 
-                {/* 4 Telemetry Cells */}
-                <div className="grid grid-cols-2 divide-x divide-y divide-[#E4E4E2] border-b border-[#E4E4E2] font-mono sm:grid-cols-4 sm:divide-y-0">
-                  {config.telemetry.map((t) => (
-                    <div key={t.label} className="p-3.5">
-                      <div className="text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
-                        {t.label}
-                      </div>
-                      <div
-                        className={`mt-0.5 text-sm font-bold ${
-                          t.accent
-                            ? "text-[var(--accent)]"
-                            : "text-[var(--text-primary)]"
-                        }`}
-                      >
-                        {t.value}
-                      </div>
+                  {/* Top Floating Bar */}
+                  <div className="absolute inset-x-4 top-4 flex flex-wrap items-center justify-between gap-2">
+                    <div className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-black/65 px-3.5 py-1.5 backdrop-blur-md">
+                      <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
+                      <span className="font-mono text-[10px] font-bold uppercase tracking-wider text-white">
+                        {config.badge} &bull; {isSimulating ? "Tracing..." : config.visualizerStatus}
+                      </span>
                     </div>
-                  ))}
-                </div>
 
-                {/* 4 Sequential Nodes */}
-                <div className="space-y-2.5 bg-[#FAF9F7] p-5">
-                  {config.flowNodes.map((node, idx) => {
-                    const isActive = activeStage === idx;
-                    const isPassed = activeStage > idx;
-                    return (
-                      <div
-                        key={node.title}
-                        className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 transition-all duration-200 ${
-                          isActive
-                            ? "-translate-y-0.5 border-[var(--accent)] bg-[#FEF2F2] shadow-[0_0_0_3px_rgba(220,38,38,0.12)]"
-                            : isPassed
-                              ? "border-emerald-300 bg-white"
-                              : "border-[#E4E4E2] bg-white"
-                        }`}
-                      >
-                        <div className="flex items-center gap-3">
-                          <span
-                            className={`h-2.5 w-2.5 shrink-0 rounded-full transition-colors ${
-                              isActive
-                                ? "bg-[var(--accent)]"
-                                : isPassed
-                                  ? "bg-emerald-500"
-                                  : "bg-zinc-300"
+                    <button
+                      type="button"
+                      disabled={isSimulating}
+                      onClick={() => setIsSimulating(true)}
+                      className="inline-flex items-center gap-2 rounded-full border border-white/25 bg-[var(--accent)] px-4 py-1.5 font-mono text-[11px] font-semibold text-white shadow-md transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60"
+                    >
+                      <span>&#9654;</span>
+                      <span>
+                        {isSimulating ? "Running..." : config.simulateLabel}
+                      </span>
+                    </button>
+                  </div>
+
+                  {/* Bottom Gradient Scrim + Telemetry + Optional Live Trace */}
+                  <div className="pointer-events-none absolute inset-x-0 bottom-0 h-56 bg-gradient-to-t from-black/85 via-black/45 to-transparent" />
+
+                  <div className="absolute inset-x-3 bottom-3 space-y-2.5">
+                    {hasSimulated && (
+                      <div className="max-h-24 overflow-y-auto rounded-xl border border-white/15 bg-black/80 p-3 font-mono text-[11px] leading-relaxed text-zinc-200 backdrop-blur-md">
+                        {consoleLines.map((line, i) => (
+                          <div
+                            key={`${line}-${i}`}
+                            className={
+                              line.startsWith("//")
+                                ? "text-zinc-400"
+                                : "text-emerald-400"
+                            }
+                          >
+                            {line}
+                          </div>
+                        ))}
+                      </div>
+                    )}
+
+                    <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
+                      {config.telemetry.map((t) => (
+                        <div
+                          key={t.label}
+                          className="rounded-xl border border-white/20 bg-black/60 px-3.5 py-2.5 font-mono backdrop-blur-md"
+                        >
+                          <div className="text-[9.5px] uppercase tracking-wider text-zinc-300">
+                            {t.label}
+                          </div>
+                          <div
+                            className={`mt-0.5 text-sm font-bold ${
+                              t.accent ? "text-[#ff8a84]" : "text-white"
                             }`}
-                          />
-                          <div>
-                            <div className="text-xs font-bold text-[#09090B] sm:text-sm">
-                              {node.title}
-                            </div>
-                            <div className="font-mono text-[10px] text-[var(--text-secondary)]">
-                              {node.subtitle}
-                            </div>
+                          >
+                            {t.value}
                           </div>
                         </div>
-                        <span className="hidden rounded border border-[#E4E4E2] bg-[#FAF9F7] px-2 py-0.5 font-mono text-[9.5px] font-semibold text-[var(--text-muted)] sm:inline">
-                          {node.badge}
-                        </span>
-                      </div>
-                    );
-                  })}
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div className="lg:col-span-6">
+                <div className="overflow-hidden rounded-2xl border border-[#E4E4E2] bg-white shadow-sm">
+                  <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#E4E4E2] px-5 py-3.5">
+                    <div className="flex items-center gap-2">
+                      <span className="h-2 w-2 rounded-full bg-[var(--accent)]" />
+                      <span className="font-mono text-xs font-bold text-[#09090B]">
+                        {config.visualizerTitle}
+                      </span>
+                    </div>
+                    <span className="rounded bg-[#FAF9F7] px-2.5 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-[var(--text-muted)] ring-1 ring-[#E4E4E2]">
+                      {isSimulating ? "Tracing Flow..." : config.visualizerStatus}
+                    </span>
+                  </div>
 
-                  {/* Dark Console */}
-                  <div className="mt-3 h-24 overflow-y-auto rounded-xl border border-zinc-800 bg-[#09090B] p-3 font-mono text-[11px] leading-relaxed text-zinc-300">
-                    {consoleLines.map((line, i) => (
-                      <div
-                        key={`${line}-${i}`}
-                        className={
-                          line.startsWith("//")
-                            ? "text-zinc-500"
-                            : "text-emerald-400"
-                        }
-                      >
-                        {line}
+                  {/* 4 Telemetry Cells */}
+                  <div className="grid grid-cols-2 divide-x divide-y divide-[#E4E4E2] border-b border-[#E4E4E2] font-mono sm:grid-cols-4 sm:divide-y-0">
+                    {config.telemetry.map((t) => (
+                      <div key={t.label} className="p-3.5">
+                        <div className="text-[10px] uppercase tracking-wider text-[var(--text-muted)]">
+                          {t.label}
+                        </div>
+                        <div
+                          className={`mt-0.5 text-sm font-bold ${
+                            t.accent
+                              ? "text-[var(--accent)]"
+                              : "text-[var(--text-primary)]"
+                          }`}
+                        >
+                          {t.value}
+                        </div>
                       </div>
                     ))}
                   </div>
-                </div>
 
-                {/* Action Bar */}
-                <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E4E4E2] bg-white px-5 py-3.5">
-                  <span className="font-mono text-[11px] text-[var(--text-muted)]">
-                    {config.badge} &bull; Production Blueprint
-                  </span>
-                  <button
-                    type="button"
-                    disabled={isSimulating}
-                    onClick={() => setIsSimulating(true)}
-                    className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 font-mono text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60"
-                  >
-                    <span>&#9654;</span>
-                    <span>
-                      {isSimulating ? "Running..." : config.simulateLabel}
+                  {/* 4 Sequential Nodes */}
+                  <div className="space-y-2.5 bg-[#FAF9F7] p-5">
+                    {config.flowNodes.map((node, idx) => {
+                      const isActive = activeStage === idx;
+                      const isPassed = activeStage > idx;
+                      return (
+                        <div
+                          key={node.title}
+                          className={`flex items-center justify-between gap-3 rounded-xl border px-4 py-3 transition-all duration-200 ${
+                            isActive
+                              ? "-translate-y-0.5 border-[var(--accent)] bg-[#FEF2F2] shadow-[0_0_0_3px_rgba(220,38,38,0.12)]"
+                              : isPassed
+                                ? "border-emerald-300 bg-white"
+                                : "border-[#E4E4E2] bg-white"
+                          }`}
+                        >
+                          <div className="flex items-center gap-3">
+                            <span
+                              className={`h-2.5 w-2.5 shrink-0 rounded-full transition-colors ${
+                                isActive
+                                  ? "bg-[var(--accent)]"
+                                  : isPassed
+                                    ? "bg-emerald-500"
+                                    : "bg-zinc-300"
+                              }`}
+                            />
+                            <div>
+                              <div className="text-xs font-bold text-[#09090B] sm:text-sm">
+                                {node.title}
+                              </div>
+                              <div className="font-mono text-[10px] text-[var(--text-secondary)]">
+                                {node.subtitle}
+                              </div>
+                            </div>
+                          </div>
+                          <span className="hidden rounded border border-[#E4E4E2] bg-[#FAF9F7] px-2 py-0.5 font-mono text-[9.5px] font-semibold text-[var(--text-muted)] sm:inline">
+                            {node.badge}
+                          </span>
+                        </div>
+                      );
+                    })}
+
+                    {/* Dark Console */}
+                    <div className="mt-3 h-24 overflow-y-auto rounded-xl border border-zinc-800 bg-[#09090B] p-3 font-mono text-[11px] leading-relaxed text-zinc-300">
+                      {consoleLines.map((line, i) => (
+                        <div
+                          key={`${line}-${i}`}
+                          className={
+                            line.startsWith("//")
+                              ? "text-zinc-500"
+                              : "text-emerald-400"
+                          }
+                        >
+                          {line}
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Action Bar */}
+                  <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[#E4E4E2] bg-white px-5 py-3.5">
+                    <span className="font-mono text-[11px] text-[var(--text-muted)]">
+                      {config.badge} &bull; Production Blueprint
                     </span>
-                  </button>
+                    <button
+                      type="button"
+                      disabled={isSimulating}
+                      onClick={() => setIsSimulating(true)}
+                      className="inline-flex items-center gap-2 rounded-lg bg-[var(--accent)] px-4 py-2 font-mono text-xs font-semibold text-white transition-colors hover:bg-[var(--accent-hover)] disabled:opacity-60"
+                    >
+                      <span>&#9654;</span>
+                      <span>
+                        {isSimulating ? "Running..." : config.simulateLabel}
+                      </span>
+                    </button>
+                  </div>
                 </div>
               </div>
-            </div>
+            )}
           </div>
         </div>
       </section>
+      )}
 
       {/* 2. LEGACY 4-COLUMN STATS BAR */}
       <ServiceStatsBar stats={config.stats} />
