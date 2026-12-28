@@ -53,6 +53,11 @@ export interface CommercialIndustryConfig {
   subtitle: string;
   primaryCta: string;
   secondaryCta: string;
+  heroImage?: {
+    src: string;
+    alt: string;
+  };
+  heroVariant?: "split" | "editorial";
   visualizerTitle: string;
   visualizerStatus: string;
   telemetry: {
