@@ -177,7 +177,7 @@ export const menuGroups = {
     { heading: "By company size", links: ["Startups & MVPs", "Small Business", "Enterprise", "Agriculture"] },
   ],
   About: [
-    { heading: "Sagmetic.co", links: ["About", "Work Portfolio", "Careers", "Locations", "Contact"] },
+    { heading: "Sagmetic.co", links: ["About", "Careers", "Locations", "Contact"] },
     { heading: "Tools & reading", links: ["Software Cost Calculator", "Project Scope Template", "Engineering Blog", "Statistics", "Open Source"] },
     { heading: "Compare", links: ["Custom Software vs. SaaS", "In-House vs. Outsourced", "MVP vs. Full Product", "AI vs. Traditional Development"] },
   ],
