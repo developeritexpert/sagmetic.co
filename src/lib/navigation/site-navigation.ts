@@ -233,7 +233,7 @@ const exactPaths: Record<string, string> = {
   "Small Business": "/small-business",
   Enterprise: "/enterprise",
   Agriculture: "/industries",
-  Statistics: "/about",
+  Statistics: "/statistics",
   "Real Estate": "/real-estate",
   Automotive: "/automotive",
   "Healthcare & HIPAA": "/healthcare",
