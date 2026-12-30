@@ -71,8 +71,8 @@ const megaMenuMeta: Record<
     ctaLabel: "Request a call",
     ctaHref: "/contact",
     footerLinks: [
-      { label: "OPEN THE COST CALCULATOR", href: "/software-cost-calculator" },
-      { label: "ENGINEERING BLOG", href: "/engineering-blog" },
+      { label: "OPEN THE COST CALCULATOR", href: "/calculator" },
+      { label: "ENGINEERING BLOG", href: "/blog" },
       { label: "TALK TO AN ENGINEER", href: "/contact" },
     ],
   },
