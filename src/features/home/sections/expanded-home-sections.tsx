@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Link from "next/link";
 import { BottomCtaSection } from "@/components/services/process-and-faq";
+import { HomeTestimonialsShowcase } from "./home-testimonials-showcase";
 import {
   WORKFLOW_POINTS,
   WorkflowCompareCard,
@@ -537,6 +538,8 @@ export function ExpandedHomeSections() {
           </div>
         </div>
       </section>
+
+      <HomeTestimonialsShowcase />
 
       {/* 7. FAQ ACCORDION */}
       <section className="border-t border-[#E4E4E2] bg-white py-16 lg:py-24">
